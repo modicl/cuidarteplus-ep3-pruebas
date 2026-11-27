@@ -1,0 +1,51 @@
+{
+ "url": "http://localhost:3333/login",
+ "lighthouse": "13.5.0",
+ "results": [
+  {
+   "rep": 1,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 9016,
+   "lcp_ms": 9301.535,
+   "fcp_ms": 9301.535,
+   "perf_score": 0.56,
+   "runWarnings": []
+  },
+  {
+   "rep": 2,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 4541,
+   "lcp_ms": 4809.387,
+   "fcp_ms": 4809.387,
+   "perf_score": 0.68,
+   "runWarnings": []
+  },
+  {
+   "rep": 3,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 4502,
+   "lcp_ms": 4759.336,
+   "fcp_ms": 4759.336,
+   "perf_score": 0.68,
+   "runWarnings": []
+  },
+  {
+   "rep": 4,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 4520,
+   "lcp_ms": 4767.865,
+   "fcp_ms": 4767.865,
+   "perf_score": 0.68,
+   "runWarnings": []
+  },
+  {
+   "rep": 5,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 4674,
+   "lcp_ms": 5007.086,
+   "fcp_ms": 5007.086,
+   "perf_score": 0.67,
+   "runWarnings": []
+  }
+ ]
+}

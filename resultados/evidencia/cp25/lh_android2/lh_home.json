@@ -1,0 +1,51 @@
+{
+ "url": "http://localhost:3333/home",
+ "lighthouse": "13.5.0",
+ "results": [
+  {
+   "rep": 1,
+   "finalUrl": "http://localhost:3333/home",
+   "load_ms": 4515,
+   "lcp_ms": 5755.515,
+   "fcp_ms": 4917.299,
+   "perf_score": 0.65,
+   "runWarnings": []
+  },
+  {
+   "rep": 2,
+   "finalUrl": "http://localhost:3333/home",
+   "load_ms": 4510,
+   "lcp_ms": 5796.038,
+   "fcp_ms": 4923.075,
+   "perf_score": 0.65,
+   "runWarnings": []
+  },
+  {
+   "rep": 3,
+   "finalUrl": "http://localhost:3333/home",
+   "load_ms": 4589,
+   "lcp_ms": 5880.22,
+   "fcp_ms": 5018.508,
+   "perf_score": 0.64,
+   "runWarnings": []
+  },
+  {
+   "rep": 4,
+   "finalUrl": "http://localhost:3333/home",
+   "load_ms": 4519,
+   "lcp_ms": 5831.28,
+   "fcp_ms": 4944.492,
+   "perf_score": 0.64,
+   "runWarnings": []
+  },
+  {
+   "rep": 5,
+   "finalUrl": "http://localhost:3333/home",
+   "load_ms": 4517,
+   "lcp_ms": 5789.199,
+   "fcp_ms": 4922.202,
+   "perf_score": 0.65,
+   "runWarnings": []
+  }
+ ]
+}

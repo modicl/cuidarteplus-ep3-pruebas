@@ -1,0 +1,42 @@
+{
+ "url": "http://localhost:3333/login",
+ "lighthouse": "13.5.0",
+ "flags": {
+  "port": 9334,
+  "output": "json",
+  "logLevel": "error",
+  "onlyCategories": [
+   "performance"
+  ],
+  "formFactor": "mobile",
+  "screenEmulation": {
+   "mobile": true,
+   "width": 412,
+   "height": 914,
+   "deviceScaleFactor": 2.625,
+   "disabled": false
+  },
+  "emulatedUserAgent": "Mozilla/5.0 (Linux; Android 10; SM-A515F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36",
+  "throttlingMethod": "devtools",
+  "throttling": {
+   "rttMs": 150,
+   "throughputKbps": 1638.4,
+   "requestLatencyMs": 562.5,
+   "downloadThroughputKbps": 1474.56,
+   "uploadThroughputKbps": 675,
+   "cpuSlowdownMultiplier": 6
+  },
+  "disableStorageReset": false
+ },
+ "results": [
+  {
+   "rep": 1,
+   "finalUrl": "http://localhost:3333/login",
+   "load_ms": 4541,
+   "lcp_ms": 4809.387,
+   "fcp_ms": 4809.387,
+   "perf_score": 0.68,
+   "runWarnings": []
+  }
+ ]
+}

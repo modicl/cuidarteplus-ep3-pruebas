@@ -1,0 +1,6 @@
+2026-11-27T00:01:46.777-03:00 | EVENTO inicio: linea base y activacion del monitoreo
+2026-11-27T00:01:52.605-03:00 | EVENTO monitoreo activado: Kuma {'API': 1, 'WEB': 2}, sondeo cada 60 s, 180 chequeos esperados por servicio
+2026-11-27T00:01:54.574-03:00 | Linea base: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:01:54.575-03:00 | Linea base: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.575-03:00 | Linea base: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.576-03:00 | Linea base: columna eliminado_en presente: False

@@ -1,0 +1,8 @@
+2026-11-27T03:01:51.778-03:00 | EVENTO inicio: detener el monitoreo y exportar
+2026-11-27T03:01:59.505-03:00 | Exportacion de Uptime Kuma: 362 latidos
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma API: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma WEB: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:02:16.257-03:00 | Capturas de Uptime Kuma: kuma_panel_eventos.png, kuma_monitor_api.png, kuma_monitor_web.png
+2026-11-27T03:02:21.281-03:00 | $ docker stop cp24-kuma -> codigo 0 en 4.69 s
+2026-11-27T03:02:21.282-03:00 |   cp24-kuma
+2026-11-27T03:02:21.296-03:00 | FIN CP-24. Informe en C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\INFORME_CP24.md

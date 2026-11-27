@@ -1,0 +1,18 @@
+2026-11-27T01:01:51.778-03:00 | EVENTO inicio: caida provocada de la API
+2026-11-27T01:01:56.557-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 106960 -> codigo 0 en 0.69 s
+2026-11-27T01:02:17.068-03:00 | $ docker events --since 1795752110 --until 1795752137 --filter container=cuidarteplus-backend-ev --filter container=cuidarteplus-postgres-ev --filter event=die --filter event=start --filter event=kill --filter event=stop --format {{.TimeNano}} {{.Action}} {{.Actor.Attributes.name}} exit={{.Actor.Attributes.exitCode}} -> codigo 0 en 0.63 s
+2026-11-27T01:02:17.068-03:00 |   1795752116476738062 die cuidarteplus-backend-ev exit=137
+  1795752116636027189 start cuidarteplus-backend-ev exit=<no value>
+2026-11-27T01:02:17.170-03:00 | caida provocada de la API | API /: fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API | BD (select 1): fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 0, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: filas {'auditoria': 35, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: columna eliminado_en presente: False
+2026-11-27T01:02:19.366-03:00 | AVANCE 60 de 180 min | sondeo API 61 chequeos, 1 fallidos | sondeo WEB 61 chequeos, 1 fallidos | Kuma API 61 chequeos, 1 fallidos | Kuma WEB 61 chequeos, 1 fallidos
+2026-11-27T01:16:52.741-03:00 | AVANCE 75 de 180 min | sondeo API 76 chequeos, 1 fallidos | sondeo WEB 76 chequeos, 1 fallidos | Kuma API 76 chequeos, 1 fallidos | Kuma WEB 76 chequeos, 1 fallidos
+2026-11-27T01:31:52.118-03:00 | AVANCE 90 de 180 min | sondeo API 91 chequeos, 1 fallidos | sondeo WEB 91 chequeos, 1 fallidos | Kuma API 91 chequeos, 1 fallidos | Kuma WEB 91 chequeos, 1 fallidos
+2026-11-27T01:46:52.537-03:00 | AVANCE 105 de 180 min | sondeo API 106 chequeos, 1 fallidos | sondeo WEB 106 chequeos, 1 fallidos | Kuma API 106 chequeos, 1 fallidos | Kuma WEB 106 chequeos, 1 fallidos

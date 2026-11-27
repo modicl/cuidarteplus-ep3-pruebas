@@ -1,0 +1,14 @@
+Fuente tipográfica usada: sans-serif
+OK         POST A p95 (3 repeticiones, ms): obtenido [5028, 5037, 5024] | referencia [5028, 5037, 5024]
+OK         PUT A p95 (3 repeticiones, ms): obtenido [5035, 5024, 5030] | referencia [5035, 5024, 5030]
+OK         GET A p95 (ms), rango 19 a 21: obtenido [21, 19, 20] | referencia 19-21
+OK         DELETE A p95 (ms), rango 20 a 26: obtenido [22, 20, 26] | referencia 20-26
+OK         login B p95 (ms): obtenido [6, 6, 6] | referencia 6
+OK         GET B p95 (ms), get_paciente y get_examen: obtenido [4, 4, 4, 4, 4, 4] | referencia 4
+OK         POST B p95 (ms): obtenido [5006, 5006, 5006] | referencia 5006
+OK         Solicitudes totales de la parte F: obtenido 306556 | referencia 306556
+OK         Usuarios virtuales máximos: obtenido 400.0 | referencia 400
+OK         Errores máximos en ventanas de 10 s (%): obtenido 0.0 | referencia 0
+DIFERENCIA Pico de solicitudes por segundo (ventanas de 10 s), referencia 'unas 850': obtenido 891 | referencia ~850
+OK         CPU máxima de la API (%): obtenido 86.63 | referencia 86.6
+OK         CPU máxima de PostgreSQL (%): obtenido 44.82 | referencia 44.8

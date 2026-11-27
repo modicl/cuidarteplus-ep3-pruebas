@@ -1,0 +1,55 @@
+CP-26 (parte automática), resumen de 3 corridas, 2026-11-27 12:25
+
+### Paso 1: versiones
+Playwright ['1.64.1']
+Chromium ['156.0.8078.4']
+Edge ['158.0.4370.45']
+Firefox ['157.0']
+
+### Paso 2: tiempo total por corrida y mediana
+Corrida 1 (inicio 2026-11-27 12:11:17): 4 min 12,5 s (252,5 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+Corrida 2 (inicio 2026-11-27 12:15:34): 4 min 11,9 s (251,9 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+Corrida 3 (inicio 2026-11-27 12:19:50): 4 min 11,9 s (251,9 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+MEDIANA (valor oficial): 4 min 11,9 s (251,9 s)
+Incidentes al cerrar navegadores en estas corridas: 0
+
+Primer intento (3 corridas seguidas, 2026-11-27, versión inicial de cp26.py):
+  Corrida 1: 4 min 12,7 s (252,7 s), 255 de 255 verificaciones correctas.
+  Corrida 2: 4 min 13,7 s (253,7 s), 255 de 255 verificaciones correctas.
+  Corrida 3: FALLÓ (código de salida 1) a las 12:09:48, sin tiempo total.
+    Alcanzó: Chromium completo (83,6 s), Edge completo (83,5 s) y el recorrido de PAC_A en Firefox 1920x1080;
+    180 verificaciones ejecutadas y 180 correctas hasta el corte.
+    Causa: Firefox lanzó un error interno al cerrar el contexto de PAC_A (Browser.removeBrowserContext,
+    "_maybeDontRestoreTabs ... aWindow.__SSi is undefined"). Traza: CP-26_intento1_corrida3_error.txt.
+    Dejó 21 filas nuevas de auditoría (11 LOGIN de PAC_A y 10 de MED1) sin restaurar; se recargó base.dump después.
+Cambio posterior en cp26.py: un error al cerrar un contexto o navegador se anota como incidente y no aborta la corrida.
+No cambió ninguna verificación ni el recorrido. Las 3 corridas de este resumen se ejecutaron después del cambio.
+
+### Paso 3: tiempo por navegador y por tamaño (corridas, mediana)
+Chromium: 83.9 / 83.7 / 83.7 | mediana 1 min 23,7 s (83,7 s)
+Edge: 83.4 / 83.3 / 83.4 | mediana 1 min 23,4 s (83,4 s)
+Firefox: 85.1 / 84.9 / 84.8 | mediana 1 min 24,9 s (84,9 s)
+
+### Paso 4: resultado por navegador y tamaño
+Chromium 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.3 / 17.5 / 17.4 (mediana 17.4)
+Chromium 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 13.6 / 13.4 / 13.5 (mediana 13.5)
+Chromium 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.1 / 17.3 / 17.2 (mediana 17.2)
+Chromium 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.8 / 17.7 / 17.8 (mediana 17.8)
+Chromium 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.9 / 17.8 / 17.8 (mediana 17.8)
+Edge 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.5 / 17.5 / 17.6 (mediana 17.5)
+Edge 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 13.4 / 13.3 / 13.3 (mediana 13.3)
+Edge 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.0 / 17.0 / 17.0 (mediana 17.0)
+Edge 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.6 / 17.6 / 17.6 (mediana 17.6)
+Edge 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.7 / 17.6 / 17.7 (mediana 17.7)
+Firefox 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 18.4 / 18.2 / 18.2 (mediana 18.2)
+Firefox 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 13.6 / 13.5 / 13.5 (mediana 13.5)
+Firefox 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.2 / 17.2 / 17.0 (mediana 17.2)
+Firefox 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.7 / 17.7 / 17.7 (mediana 17.7)
+Firefox 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 17.9 / 17.9 / 18.0 (mediana 17.9)
+
+### Paso 5: errores de consola por navegador (suma de las corridas)
+Chromium: 0 error(es)
+Edge: 0 error(es)
+Firefox: 0 error(es)
+
+La parte de Safari y de dispositivos reales (tablet y smartphone) no se ejecutó y sigue manual.

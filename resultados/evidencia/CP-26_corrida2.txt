@@ -1,0 +1,333 @@
+CP-26 (parte automática), corrida 2, 2026-11-27 12:15:32
+Playwright 1.64.1 | Python 3.13.11 | navegadores sin interfaz (headless), solo se cambia el tamaño de la ventana
+
+### Paso 0: preparación (fuera del tiempo medido): API y web arriba, base recargada
+WEB /login: 200
+API login PAC_A y MED1: True True
+exámenes de PAC_A en la BD: 7 | filas por tabla: {'auditoria': 32, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+
+### Paso 1: recorrido en cada navegador y tamaño de ventana
+
+=== Chromium 156.0.8078.4 ===
+
+-- chromium 1920x1080
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Chromium 1920x1080: 17 verificaciones, 0 fallidas, 0 min 17,5 s (17,5 s)
+
+-- chromium 768x1024
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Chromium 768x1024: 17 verificaciones, 0 fallidas, 0 min 13,4 s (13,4 s)
+
+-- chromium 1024x768
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Chromium 1024x768: 17 verificaciones, 0 fallidas, 0 min 17,3 s (17,3 s)
+
+-- chromium 375x812
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Chromium 375x812: 17 verificaciones, 0 fallidas, 0 min 17,7 s (17,7 s)
+
+-- chromium 360x800
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Chromium 360x800: 17 verificaciones, 0 fallidas, 0 min 17,8 s (17,8 s)
+=== Chromium: 1 min 23,7 s (83,7 s) ===
+
+=== Edge 158.0.4370.45 ===
+
+-- msedge 1920x1080
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Edge 1920x1080: 17 verificaciones, 0 fallidas, 0 min 17,5 s (17,5 s)
+
+-- msedge 768x1024
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Edge 768x1024: 17 verificaciones, 0 fallidas, 0 min 13,3 s (13,3 s)
+
+-- msedge 1024x768
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Edge 1024x768: 17 verificaciones, 0 fallidas, 0 min 17,0 s (17,0 s)
+
+-- msedge 375x812
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Edge 375x812: 17 verificaciones, 0 fallidas, 0 min 17,6 s (17,6 s)
+
+-- msedge 360x800
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Edge 360x800: 17 verificaciones, 0 fallidas, 0 min 17,6 s (17,6 s)
+=== Edge: 1 min 23,3 s (83,3 s) ===
+
+=== Firefox 157.0 ===
+
+-- firefox 1920x1080
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1920 innerWidth=1920 clientWidth=1920
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Firefox 1920x1080: 17 verificaciones, 0 fallidas, 0 min 18,2 s (18,2 s)
+
+-- firefox 768x1024
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=768 innerWidth=768 clientWidth=768
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Firefox 768x1024: 17 verificaciones, 0 fallidas, 0 min 13,5 s (13,5 s)
+
+-- firefox 1024x768
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por la barra superior
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por la barra superior
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=1024 innerWidth=1024 clientWidth=1024
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Firefox 1024x768: 17 verificaciones, 0 fallidas, 0 min 17,2 s (17,2 s)
+
+-- firefox 375x812
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=375 innerWidth=375 clientWidth=375
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Firefox 375x812: 17 verificaciones, 0 fallidas, 0 min 17,7 s (17,7 s)
+
+-- firefox 360x800
+  [OK]    PAC_A: abrir /login
+  [OK]    sin scroll horizontal en login: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: abrir Mis Resultados: 7 exámenes listados (BD: 7), por el menú lateral
+  [OK]    sin scroll horizontal en mis_resultados: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: ver un examen: se ven el diagnóstico y el documento resultado_examen.pdf
+  [OK]    sin scroll horizontal en examen_abierto: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    PAC_A: descargar un documento: documento-8.pdf, 2097152 bytes, SHA-256 igual al original
+  [OK]    PAC_A: cerrar sesión: volvió a /login sin token en localStorage
+  [OK]    MED1: iniciar sesión: llegó a /home
+  [OK]    sin scroll horizontal en home_medico: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir Pacientes: 10 filas con RUT en la primera página, por el menú lateral
+  [OK]    sin scroll horizontal en pacientes: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    MED1: abrir el formulario de registro de paciente: RUT y Primer Nombre editables, botón de envío visible (no se envió)
+  [OK]    sin scroll horizontal en registro_paciente: scrollWidth=360 innerWidth=360 clientWidth=360
+  [OK]    sin errores de consola ni excepciones no capturadas: 0 registrado(s)
+  Firefox 360x800: 17 verificaciones, 0 fallidas, 0 min 17,9 s (17,9 s)
+=== Firefox: 1 min 24,9 s (84,9 s) ===
+
+Verificaciones ejecutadas: 255 (previstas 255) | correctas: 255 | fallidas: 0
+TIEMPO TOTAL de la corrida: 4 min 11,9 s (251,9 s)
+
+### Paso 2: datos que dejó el flujo en la base y recarga (fuera del tiempo medido)
+tablas con cambios (filas antes, después): {'auditoria': (32, 62)}
+filas nuevas de auditoría por usuario y acción:
+usuario_id | accion | count 
+------------+--------+-------
+          3 | LOGIN  |    15
+          4 | LOGIN  |    15
+(2 rows)
+base recargada con base.dump; todas las tablas iguales al estado inicial: True
+
+La parte de Safari y de dispositivos reales (tablet y smartphone) no se ejecutó y sigue manual.

@@ -1,0 +1,196 @@
+2026-11-27T00:00:47.101-03:00 | Windows: SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) durante la prueba
+2026-11-27T00:00:47.103-03:00 | EVENTO inicio: precondiciones
+2026-11-27T00:00:47.197-03:00 | docker-compose.yml: 3 servicios con restart: unless-stopped; politica efectiva {'cuidarteplus-backend-ev': 'unless-stopped', 'cuidarteplus-frontend-ev': 'unless-stopped', 'cuidarteplus-postgres-ev': 'unless-stopped'}
+2026-11-27T00:00:47.726-03:00 | Estado base restaurado desde base.dump (sha256 badbebf5e270c8db62503ec6e4a6ea6a074b810f5b12345e67de4c55d4c00d9a)
+2026-11-27T00:00:47.923-03:00 | Verificacion previa: login HTTP 200, descarga DOC_A1 HTTP 200, SHA-256 cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99, igual al archivo original: True
+2026-11-27T00:00:47.977-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-backend-ev:latest cuidarteplus-ev-cuidarteplus-backend-ev:cp24-previa -> codigo 0 en 0.05 s
+2026-11-27T00:00:48.061-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-frontend-ev:latest cuidarteplus-ev-cuidarteplus-frontend-ev:cp24-previa -> codigo 0 en 0.08 s
+2026-11-27T00:00:48.107-03:00 | $ docker rm -f cp24-demo -> codigo 0 en 0.04 s
+2026-11-27T00:00:48.108-03:00 |   Error response from daemon: No such container: cp24-demo
+2026-11-27T00:00:48.374-03:00 | $ docker run -d --name cp24-demo --restart unless-stopped postgres:15-alpine sleep 900 -> codigo 0 en 0.27 s
+2026-11-27T00:00:48.375-03:00 |   0f0d306bf3b1b9f4cb721d1ff440e8e28e3e8909722bb015868664c6dd5d9bbc
+2026-11-27T00:01:00.612-03:00 | $ docker kill cp24-demo -> codigo 0 en 0.24 s
+2026-11-27T00:01:00.613-03:00 |   cp24-demo
+2026-11-27T00:01:10.913-03:00 | $ docker start cp24-demo -> codigo 0 en 0.26 s
+2026-11-27T00:01:10.913-03:00 |   cp24-demo
+2026-11-27T00:01:23.495-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 92939 -> codigo 0 en 0.55 s
+2026-11-27T00:01:33.748-03:00 | $ docker rm -f cp24-demo -> codigo 0 en 0.22 s
+2026-11-27T00:01:33.749-03:00 |   cp24-demo
+2026-11-27T00:01:33.750-03:00 | Demostracion de metodo: {'docker_kill': {'corriendo_10s_despues': False, 'reinicios': 0}, 'kill_proceso': {'corriendo_10s_despues': True, 'reinicios': 1}}
+2026-11-27T00:01:33.838-03:00 | $ docker rm -f cp24-kuma -> codigo 0 en 0.09 s
+2026-11-27T00:01:33.839-03:00 |   cp24-kuma
+2026-11-27T00:01:33.911-03:00 | $ docker volume rm cp24_kuma_data -> codigo 0 en 0.07 s
+2026-11-27T00:01:33.912-03:00 |   cp24_kuma_data
+2026-11-27T00:01:34.225-03:00 | $ docker run -d --name cp24-kuma --restart unless-stopped --network cuidarteplus-network -p 127.0.0.1:3001:3001 -v cp24_kuma_data:/app/data louislam/uptime-kuma:1 -> codigo 0 en 0.31 s
+2026-11-27T00:01:34.226-03:00 |   79cb1fa132529046500573fecf96608efb1fe8032a84607d16a4493d595173cc
+2026-11-27T00:01:45.748-03:00 | Uptime Kuma operativo en http://localhost:3001, cuenta de prueba creada
+2026-11-27T00:01:46.771-03:00 | Versiones: {'Sistema operativo': 'Microsoft Windows 11 Education 10.0.26300', 'Docker Engine': '29.6.1 (Docker Desktop 4.81.0 (232925))', 'Docker Compose': '5.2.0', 'Uptime Kuma': '1.23.17', 'Imagen de Uptime Kuma': 'louislam/uptime-kuma@sha256:70233f4acb5163fd2a59a49909cf01e44415cecff13dba69e3a86647a2919f83', 'PostgreSQL': 'psql (PostgreSQL) 15.19', 'Python': '3.13.11', 'uptime-kuma-api': '1.2.1'}
+2026-11-27T00:01:46.777-03:00 | EVENTO inicio: linea base y activacion del monitoreo
+2026-11-27T00:01:52.605-03:00 | EVENTO monitoreo activado: Kuma {'API': 1, 'WEB': 2}, sondeo cada 60 s, 180 chequeos esperados por servicio
+2026-11-27T00:01:54.574-03:00 | Linea base: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:01:54.575-03:00 | Linea base: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.575-03:00 | Linea base: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.576-03:00 | Linea base: columna eliminado_en presente: False
+2026-11-27T00:16:51.778-03:00 | EVENTO inicio: actualizacion con migracion (conserva el volumen de PostgreSQL)
+2026-11-27T00:16:51.941-03:00 | AVISO: inicio de la ventana de actualizacion
+2026-11-27T00:16:52.192-03:00 | $ docker exec cuidarteplus-postgres-ev pg_dump -U postgres -Fc cuidarteplus -f /tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.25 s
+2026-11-27T00:16:52.238-03:00 | $ docker cp cuidarteplus-postgres-ev:/tmp/respaldo_cp24_previo.dump C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\respaldo_cp24_previo.dump -> codigo 0 en 0.04 s
+2026-11-27T00:16:52.365-03:00 | Respaldo previo: {'hora': '2026-11-27T00:16:52.359-03:00', 'ruta': 'resultados/cp24/respaldo_cp24_previo.dump', 'bytes': 44761, 'sha256': '4acc6ae8d3b1224f328c2ce7b2886b8a9a53cc40cca9441040512e5bc768ace8', 'tablas_con_datos': 8}
+2026-11-27T00:17:03.103-03:00 | $ docker-compose stop cuidarteplus-frontend-ev cuidarteplus-backend-ev -> codigo 0 en 10.74 s
+2026-11-27T00:17:03.104-03:00 |   Container cuidarteplus-frontend-ev Stopping 
+   Container cuidarteplus-frontend-ev Stopped 
+   Container cuidarteplus-backend-ev Stopping 
+   Container cuidarteplus-backend-ev Stopped
+2026-11-27T00:18:37.370-03:00 | $ docker-compose build --no-cache cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 94.27 s
+2026-11-27T00:18:37.370-03:00 |   17 high)
+  #29 8.634 
+  #29 8.634 To address all issues, run:
+  #29 8.634   npm audit fix
+  #29 8.634 
+  #29 8.634 Run `npm audit` for details.
+  #29 DONE 8.7s
+  
+  #30 [cuidarteplus-frontend-ev builder 7/7] RUN npm run build
+  #30 0.663 
+  #30 0.663 > cuidarteplus-frontend@0.0.0 build
+  #30 0.663 > vite build
+  #30 0.663 
+  #30 0.812 vite v7.2.4 building client environment for production...
+  #30 0.971 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+  #30 1.026 transforming...
+  #30 1.333 Browserslist: browsers data (caniuse-lite) is 12 months old. Please run:
+  #30 1.333   npx update-browserslist-db@latest
+  #30 1.333   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+  #30 3.724 ✓ 1421 modules transformed.
+  #30 4.183 rendering chunks...
+  #30 4.197 computing gzip size...
+  #30 4.231 dist/index.html                           1.01 kB │ gzip:   0.50 kB
+  #30 4.231 dist/assets/logo-jewhTedI.svg             9.37 kB │ gzip:   3.16 kB
+  #30 4.231 dist/assets/logo-duoc-De4w_Kc5.svg      176.29 kB │ gzip:  54.34 kB
+  #30 4.231 dist/assets/bg-registro-B4WOSE2g.jpg    263.26 kB
+  #30 4.231 dist/assets/index-BY5Enl6a.css           12.55 kB │ gzip:   3.28 kB
+  #30 4.231 dist/assets/index-By9vwUoL.js         1,402.68 kB │ gzip: 414.82 kB
+  #30 4.231 
+  #30 4.231 (!) Some chunks are larger than 500 kB after minification. Consider:
+  #30 4.231 - Using dynamic import() to code-split the application
+  #30 4.231 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+  #30 4.231 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  #30 4.232 ✓ built in 3.40s
+  #30 DONE 4.3s
+  
+  #31 [cuidarteplus-frontend-ev stage-1 2/3] COPY --from=builder /app/dist /usr/share/nginx/html
+  #31 DONE 0.0s
+  
+  #32 [cuidarteplus-frontend-ev stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+  #32 DONE 0.0s
+  
+  #33 [cuidarteplus-frontend-ev] exporting to image
+  #33 exporting layers 0.1s done
+  #33 exporting manifest sha256:c81908f1d4c52b4337a9fd76040b3d667e71a4655ad76abd7474299b40ba1291 0.0s done
+  #33 exporting config sha256:0ffc8883caa18faefcb534dc89840b478170b6658314d13e3a1a0c7e174d1bce 0.0s done
+  #33 exporting attestation manifest sha256:30e3f682a936fc9eaa165a11fa6cf573e6064573ca40519ea95d4829bfaed81e 0.0s done
+  #33 exporting manifest list sha256:c32161a534d4d6ad4b99d142a963e241cabcd05163902b54019f6afc190822f5 0.0s done
+  #33 naming to docker.io/library/cuidarteplus-ev-cuidarteplus-frontend-ev:latest done
+  #33 unpacking to docker.io/library/cuidarteplus-ev-cuidarteplus-frontend-ev:latest 0.0s done
+  #33 DONE 0.2s
+  
+  #34 [cuidarteplus-frontend-ev] resolving provenance for metadata file
+  #34 DONE 0.0s
+   Image cuidarteplus-ev-cuidarteplus-frontend-ev Building 
+   Image cuidarteplus-ev-cuidarteplus-backend-ev Building 
+   Image cuidarteplus-ev-cuidarteplus-backend-ev Built 
+   Image cuidarteplus-ev-cuidarteplus-frontend-ev Built
+2026-11-27T00:18:37.426-03:00 | $ docker cp C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\migracion.sql cuidarteplus-postgres-ev:/tmp/migracion.sql -> codigo 0 en 0.05 s
+2026-11-27T00:18:37.541-03:00 | $ docker exec cuidarteplus-postgres-ev psql -U postgres -d cuidarteplus -v ON_ERROR_STOP=1 --single-transaction -f /tmp/migracion.sql -> codigo 0 en 0.11 s
+2026-11-27T00:18:37.542-03:00 |   ALTER TABLE
+2026-11-27T00:18:38.418-03:00 | $ docker-compose up -d --no-deps cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 0.88 s
+2026-11-27T00:18:38.419-03:00 |   Container cuidarteplus-postgres-ev Running 
+   Container cuidarteplus-backend-ev Recreate 
+   Container cuidarteplus-backend-ev Recreated 
+   Container cuidarteplus-frontend-ev Recreate 
+   Container cuidarteplus-frontend-ev Recreated 
+   Container cuidarteplus-backend-ev Starting 
+   Container cuidarteplus-backend-ev Started 
+   Container cuidarteplus-frontend-ev Starting 
+   Container cuidarteplus-frontend-ev Started
+2026-11-27T00:18:38.972-03:00 | Actualizacion: sin servicio 106.27 s (por servicio {'API': 106.02, 'WEB': 106.27}), construccion 94.27 s, volumen conservado: True
+2026-11-27T00:18:41.090-03:00 | Despues de actualizar: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.092-03:00 | Despues de actualizar: columna eliminado_en presente: True
+2026-11-27T00:18:41.093-03:00 | Comparacion despues_actualizar contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+2026-11-27T00:18:41.208-03:00 | AVANCE 17 de 180 min | sondeo API 17 chequeos, 1 fallidos | sondeo WEB 17 chequeos, 1 fallidos | Kuma API 17 chequeos, 1 fallidos | Kuma WEB 17 chequeos, 1 fallidos
+2026-11-27T00:31:52.573-03:00 | AVANCE 30 de 180 min | sondeo API 31 chequeos, 1 fallidos | sondeo WEB 31 chequeos, 1 fallidos | Kuma API 31 chequeos, 1 fallidos | Kuma WEB 31 chequeos, 1 fallidos
+2026-11-27T00:46:51.778-03:00 | EVENTO inicio: volver atras: pg_restore del respaldo y version anterior
+2026-11-27T00:47:02.516-03:00 | $ docker-compose stop cuidarteplus-frontend-ev cuidarteplus-backend-ev -> codigo 0 en 10.64 s
+2026-11-27T00:47:02.517-03:00 |   Container cuidarteplus-frontend-ev Stopping 
+   Container cuidarteplus-frontend-ev Stopped 
+   Container cuidarteplus-backend-ev Stopping 
+   Container cuidarteplus-backend-ev Stopped
+2026-11-27T00:47:02.566-03:00 | $ docker cp C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\respaldo_cp24_previo.dump cuidarteplus-postgres-ev:/tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.05 s
+2026-11-27T00:47:02.845-03:00 | $ docker exec cuidarteplus-postgres-ev pg_restore -U postgres -d cuidarteplus --clean --if-exists --single-transaction --exit-on-error /tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.28 s
+2026-11-27T00:47:02.916-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-backend-ev:cp24-previa cuidarteplus-ev-cuidarteplus-backend-ev:latest -> codigo 0 en 0.07 s
+2026-11-27T00:47:03.008-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-frontend-ev:cp24-previa cuidarteplus-ev-cuidarteplus-frontend-ev:latest -> codigo 0 en 0.09 s
+2026-11-27T00:47:03.822-03:00 | $ docker-compose up -d --no-deps --no-build --force-recreate cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 0.81 s
+2026-11-27T00:47:03.823-03:00 |   Container cuidarteplus-postgres-ev Running 
+   Container cuidarteplus-backend-ev Recreate 
+   Container cuidarteplus-backend-ev Recreated 
+   Container cuidarteplus-frontend-ev Recreate 
+   Container cuidarteplus-frontend-ev Recreated 
+   Container cuidarteplus-backend-ev Starting 
+   Container cuidarteplus-backend-ev Started 
+   Container cuidarteplus-frontend-ev Starting 
+   Container cuidarteplus-frontend-ev Started
+2026-11-27T00:47:04.348-03:00 | Volver atras: 12.24 s en total, pg_restore 0.28 s
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: columna eliminado_en presente: False
+2026-11-27T00:47:06.415-03:00 | Comparacion despues_volver_atras contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+2026-11-27T00:47:06.533-03:00 | AVANCE 45 de 180 min | sondeo API 46 chequeos, 1 fallidos | sondeo WEB 46 chequeos, 1 fallidos | Kuma API 46 chequeos, 1 fallidos | Kuma WEB 46 chequeos, 1 fallidos
+2026-11-27T01:01:51.778-03:00 | EVENTO inicio: caida provocada de la API
+2026-11-27T01:01:56.557-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 106960 -> codigo 0 en 0.69 s
+2026-11-27T01:02:17.068-03:00 | $ docker events --since 1795752110 --until 1795752137 --filter container=cuidarteplus-backend-ev --filter container=cuidarteplus-postgres-ev --filter event=die --filter event=start --filter event=kill --filter event=stop --format {{.TimeNano}} {{.Action}} {{.Actor.Attributes.name}} exit={{.Actor.Attributes.exitCode}} -> codigo 0 en 0.63 s
+2026-11-27T01:02:17.068-03:00 |   1795752116476738062 die cuidarteplus-backend-ev exit=137
+  1795752116636027189 start cuidarteplus-backend-ev exit=<no value>
+2026-11-27T01:02:17.170-03:00 | caida provocada de la API | API /: fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API | BD (select 1): fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 0, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: filas {'auditoria': 35, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: columna eliminado_en presente: False
+2026-11-27T01:02:19.366-03:00 | AVANCE 60 de 180 min | sondeo API 61 chequeos, 1 fallidos | sondeo WEB 61 chequeos, 1 fallidos | Kuma API 61 chequeos, 1 fallidos | Kuma WEB 61 chequeos, 1 fallidos
+2026-11-27T01:16:52.741-03:00 | AVANCE 75 de 180 min | sondeo API 76 chequeos, 1 fallidos | sondeo WEB 76 chequeos, 1 fallidos | Kuma API 76 chequeos, 1 fallidos | Kuma WEB 76 chequeos, 1 fallidos
+2026-11-27T01:31:52.118-03:00 | AVANCE 90 de 180 min | sondeo API 91 chequeos, 1 fallidos | sondeo WEB 91 chequeos, 1 fallidos | Kuma API 91 chequeos, 1 fallidos | Kuma WEB 91 chequeos, 1 fallidos
+2026-11-27T01:46:52.537-03:00 | AVANCE 105 de 180 min | sondeo API 106 chequeos, 1 fallidos | sondeo WEB 106 chequeos, 1 fallidos | Kuma API 106 chequeos, 1 fallidos | Kuma WEB 106 chequeos, 1 fallidos
+2026-11-27T02:01:51.778-03:00 | EVENTO inicio: caida provocada de la base de datos
+2026-11-27T02:01:56.789-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 88752 -> codigo 0 en 0.89 s
+2026-11-27T02:02:16.947-03:00 | $ docker events --since 1795755710 --until 1795755737 --filter container=cuidarteplus-backend-ev --filter container=cuidarteplus-postgres-ev --filter event=die --filter event=start --filter event=kill --filter event=stop --format {{.TimeNano}} {{.Action}} {{.Actor.Attributes.name}} exit={{.Actor.Attributes.exitCode}} -> codigo 0 en 0.63 s
+2026-11-27T02:02:16.948-03:00 |   1795755716642756977 die cuidarteplus-postgres-ev exit=137
+  1795755716784964068 die cuidarteplus-backend-ev exit=1
+  1795755716862186207 start cuidarteplus-postgres-ev exit=<no value>
+  1795755716984129921 start cuidarteplus-backend-ev exit=<no value>
+2026-11-27T02:02:17.064-03:00 | caida provocada de la base de datos | API /: fallo observado True, responde de nuevo 1.94 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.97 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos | BD (select 1): fallo observado True, responde de nuevo 1.77 s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 1, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T02:02:19.312-03:00 | Despues de la caida provocada de la base de datos: filas {'auditoria': 36, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.314-03:00 | Despues de la caida provocada de la base de datos: columna eliminado_en presente: False
+2026-11-27T02:02:19.429-03:00 | AVANCE 120 de 180 min | sondeo API 121 chequeos, 1 fallidos | sondeo WEB 121 chequeos, 1 fallidos | Kuma API 121 chequeos, 1 fallidos | Kuma WEB 121 chequeos, 1 fallidos
+2026-11-27T02:16:52.802-03:00 | AVANCE 135 de 180 min | sondeo API 136 chequeos, 1 fallidos | sondeo WEB 136 chequeos, 1 fallidos | Kuma API 136 chequeos, 1 fallidos | Kuma WEB 136 chequeos, 1 fallidos
+2026-11-27T02:31:52.212-03:00 | AVANCE 150 de 180 min | sondeo API 151 chequeos, 1 fallidos | sondeo WEB 151 chequeos, 1 fallidos | Kuma API 151 chequeos, 1 fallidos | Kuma WEB 151 chequeos, 1 fallidos
+2026-11-27T02:46:52.593-03:00 | AVANCE 165 de 180 min | sondeo API 166 chequeos, 1 fallidos | sondeo WEB 166 chequeos, 1 fallidos | Kuma API 166 chequeos, 1 fallidos | Kuma WEB 166 chequeos, 1 fallidos
+2026-11-27T03:01:51.778-03:00 | EVENTO inicio: detener el monitoreo y exportar
+2026-11-27T03:01:59.505-03:00 | Exportacion de Uptime Kuma: 362 latidos
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma API: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma WEB: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:02:16.257-03:00 | Capturas de Uptime Kuma: kuma_panel_eventos.png, kuma_monitor_api.png, kuma_monitor_web.png
+2026-11-27T03:02:21.281-03:00 | $ docker stop cp24-kuma -> codigo 0 en 4.69 s
+2026-11-27T03:02:21.282-03:00 |   cp24-kuma
+2026-11-27T03:02:21.296-03:00 | FIN CP-24. Informe en C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\INFORME_CP24.md

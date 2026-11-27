@@ -1,0 +1,97 @@
+{
+ "exportado": "2026-11-27T03:01:58.980-03:00",
+ "monitores": {
+  "API": {
+   "id": 1,
+   "nombre": "API GET /",
+   "url": "http://host.docker.internal:4444/",
+   "intervalo_s": 60,
+   "reintentos": 0,
+   "disponibilidad_segun_kuma": {
+    "24": 0.9944444444444445,
+    "720": 0.9944444444444445
+   },
+   "latencia_media_ms": 5
+  },
+  "WEB": {
+   "id": 2,
+   "nombre": "WEB GET /",
+   "url": "http://host.docker.internal:3333/",
+   "intervalo_s": 60,
+   "reintentos": 0,
+   "disponibilidad_segun_kuma": {
+    "24": 0.9944444444444445,
+    "720": 0.9944444444444445
+   },
+   "latencia_media_ms": 4
+  }
+ },
+ "eventos_importantes": [
+  {
+   "id": "1",
+   "monitor_id": "1",
+   "name": "API GET /",
+   "time": "2026-11-27 03:01:52.145",
+   "status": "1",
+   "ping": "7",
+   "important": "1",
+   "duration": "0",
+   "msg": "200 - OK"
+  },
+  {
+   "id": "2",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-11-27 03:01:52.556",
+   "status": "1",
+   "ping": "5",
+   "important": "1",
+   "duration": "0",
+   "msg": "200 - OK"
+  },
+  {
+   "id": "33",
+   "monitor_id": "1",
+   "name": "API GET /",
+   "time": "2026-11-27 03:17:49.742",
+   "status": "0",
+   "ping": "",
+   "important": "1",
+   "duration": "59",
+   "msg": "connect ECONNREFUSED 192.168.65.254:4444"
+  },
+  {
+   "id": "34",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-11-27 03:17:50.131",
+   "status": "0",
+   "ping": "",
+   "important": "1",
+   "duration": "59",
+   "msg": "connect ECONNREFUSED 192.168.65.254:3333"
+  },
+  {
+   "id": "35",
+   "monitor_id": "1",
+   "name": "API GET /",
+   "time": "2026-11-27 03:18:49.585",
+   "status": "1",
+   "ping": "5",
+   "important": "1",
+   "duration": "59",
+   "msg": "200 - OK"
+  },
+  {
+   "id": "36",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-11-27 03:18:49.975",
+   "status": "1",
+   "ping": "4",
+   "important": "1",
+   "duration": "59",
+   "msg": "200 - OK"
+  }
+ ]
+}

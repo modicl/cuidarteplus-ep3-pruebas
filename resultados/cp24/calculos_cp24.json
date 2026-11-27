@@ -1,0 +1,159 @@
+{
+ "resultado": "APRUEBA",
+ "criterios": [
+  {
+   "criterio": "1. No se pierde ni altera ninguna fila en la actualización",
+   "evaluacion": "Cumple",
+   "dato": "8 tablas, 187 filas en la línea base; tablas con distinta cantidad: 0; tablas con distinta huella md5: 0; SHA-256 de DOC_A1 igual: sí"
+  },
+  {
+   "criterio": "2. Tiempo sin servicio de la actualización de 30 min o menos",
+   "evaluacion": "Cumple",
+   "dato": "106,27 s sin servicio (1,77 min)"
+  },
+  {
+   "criterio": "3. Volver atrás funciona",
+   "evaluacion": "Cumple",
+   "dato": "Filas y huellas iguales a la línea base: sí; columna eliminado_en presente: no; esquema igual: sí; imágenes de la versión anterior: sí; login HTTP 200; descarga HTTP 200; SHA-256 igual: sí"
+  },
+  {
+   "criterio": "4. Disponibilidad de 99,5 % o más (0,9 min de caída como máximo en 3 h), sin actualización, volver atrás ni caídas provocadas",
+   "evaluacion": "Cumple",
+   "dato": "Uptime Kuma API: 100,00 % (0 fallidos de 180, 0,00 min); Uptime Kuma WEB: 100,00 % (0 fallidos de 180, 0,00 min); Sondeo API: 100,00 % (0 fallidos de 179, 0,00 min); Sondeo WEB: 100,00 % (0 fallidos de 179, 0,00 min)"
+  },
+  {
+   "criterio": "5. Recuperación automática en 60 s o menos después de cada caída",
+   "evaluacion": "Cumple",
+   "dato": "API: API / 1,17 s, API datos (GET /tipo-examen) 1,17 s (automática) [Cumple]. Base de datos: BD (select 1) 1,77 s, API datos (GET /tipo-examen) 1,97 s (automática) [Cumple]"
+  }
+ ],
+ "estadisticas": {
+  "Uptime Kuma": {
+   "API": {
+    "esperados": 180,
+    "registrados": 181,
+    "fallidos": 1,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      1
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 180,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 99.4475138121547,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 1.0,
+    "caidas": [
+     {
+      "inicio": 1795749469.742,
+      "chequeos": 1,
+      "detalle": "connect ECONNREFUSED 192.168.65.254:4444",
+      "motivo": "ventana de actualización",
+      "fin": 1795749529.585,
+      "duracion": 59.84299993515015
+     }
+    ],
+    "huecos": []
+   },
+   "WEB": {
+    "esperados": 180,
+    "registrados": 181,
+    "fallidos": 1,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      1
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 180,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 99.4475138121547,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 1.0,
+    "caidas": [
+     {
+      "inicio": 1795749470.131,
+      "chequeos": 1,
+      "detalle": "connect ECONNREFUSED 192.168.65.254:3333",
+      "motivo": "ventana de actualización",
+      "fin": 1795749529.975,
+      "duracion": 59.8439998626709
+     }
+    ],
+    "huecos": []
+   }
+  },
+  "Sondeo": {
+   "API": {
+    "esperados": 180,
+    "registrados": 180,
+    "fallidos": 1,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      1
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 179,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 99.44444444444444,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 1.0,
+    "caidas": [
+     {
+      "inicio": 1795749471.778,
+      "chequeos": 1,
+      "detalle": "HTTP 0",
+      "motivo": "ventana de actualización",
+      "fin": 1795749531.779,
+      "duracion": 60.00099992752075
+     }
+    ],
+    "huecos": []
+   },
+   "WEB": {
+    "esperados": 180,
+    "registrados": 180,
+    "fallidos": 1,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      1
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 179,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 99.44444444444444,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 1.0,
+    "caidas": [
+     {
+      "inicio": 1795749471.778,
+      "chequeos": 1,
+      "detalle": "HTTP 0",
+      "motivo": "ventana de actualización",
+      "fin": 1795749531.778,
+      "duracion": 60.0
+     }
+    ],
+    "huecos": []
+   }
+  }
+ },
+ "hallazgos": [
+  "Al caer la base de datos, el proceso de la API terminó por un error no controlado y Docker lo reinició (reinicios: 1). La recuperación dependió de la política de reinicio: sin ella la API habría quedado detenida. Línea de error en su log: `2026-11-27T05:01:56.225840353Z Error: Connection terminated unexpectedly`.",
+  "Ni Uptime Kuma ni el sondeo registraron chequeos fallidos durante la caída de la base de datos, aunque en el muestreo de 0,25 s fallaron GET /tipo-examen y GET /. El corte fue más corto que el intervalo de 60 s; además, GET / responde sin consultar la base, así que una falla de la base que no derribe la API no se vería en estos monitores.",
+  "Volver atrás con pg_restore descarta lo escrito después del respaldo. Filas de auditoría perdidas: 1 (login de verificación posterior a la actualización). En un uso real se perderían también los datos clínicos ingresados en ese intervalo.",
+  "Reconstruir sin cambios de código produce imágenes distintas. El Dockerfile del frontend borra package-lock.json y ejecuta npm install, por lo que cada construcción sin caché puede resolver otras versiones de las dependencias. Para volver atrás fue necesario conservar las imágenes anteriores con otra etiqueta.",
+  "`docker kill` no activa restart unless-stopped: en la demostración el contenedor seguía detenido 10 s después (0 reinicios). Docker lo trata como una detención manual."
+ ]
+}

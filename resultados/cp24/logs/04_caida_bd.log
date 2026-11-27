@@ -1,0 +1,20 @@
+2026-11-27T02:01:51.778-03:00 | EVENTO inicio: caida provocada de la base de datos
+2026-11-27T02:01:56.789-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 88752 -> codigo 0 en 0.89 s
+2026-11-27T02:02:16.947-03:00 | $ docker events --since 1795755710 --until 1795755737 --filter container=cuidarteplus-backend-ev --filter container=cuidarteplus-postgres-ev --filter event=die --filter event=start --filter event=kill --filter event=stop --format {{.TimeNano}} {{.Action}} {{.Actor.Attributes.name}} exit={{.Actor.Attributes.exitCode}} -> codigo 0 en 0.63 s
+2026-11-27T02:02:16.948-03:00 |   1795755716642756977 die cuidarteplus-postgres-ev exit=137
+  1795755716784964068 die cuidarteplus-backend-ev exit=1
+  1795755716862186207 start cuidarteplus-postgres-ev exit=<no value>
+  1795755716984129921 start cuidarteplus-backend-ev exit=<no value>
+2026-11-27T02:02:17.064-03:00 | caida provocada de la base de datos | API /: fallo observado True, responde de nuevo 1.94 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.97 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos | BD (select 1): fallo observado True, responde de nuevo 1.77 s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 1, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T02:02:19.312-03:00 | Despues de la caida provocada de la base de datos: filas {'auditoria': 36, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.314-03:00 | Despues de la caida provocada de la base de datos: columna eliminado_en presente: False
+2026-11-27T02:02:19.429-03:00 | AVANCE 120 de 180 min | sondeo API 121 chequeos, 1 fallidos | sondeo WEB 121 chequeos, 1 fallidos | Kuma API 121 chequeos, 1 fallidos | Kuma WEB 121 chequeos, 1 fallidos
+2026-11-27T02:16:52.802-03:00 | AVANCE 135 de 180 min | sondeo API 136 chequeos, 1 fallidos | sondeo WEB 136 chequeos, 1 fallidos | Kuma API 136 chequeos, 1 fallidos | Kuma WEB 136 chequeos, 1 fallidos
+2026-11-27T02:31:52.212-03:00 | AVANCE 150 de 180 min | sondeo API 151 chequeos, 1 fallidos | sondeo WEB 151 chequeos, 1 fallidos | Kuma API 151 chequeos, 1 fallidos | Kuma WEB 151 chequeos, 1 fallidos
+2026-11-27T02:46:52.593-03:00 | AVANCE 165 de 180 min | sondeo API 166 chequeos, 1 fallidos | sondeo WEB 166 chequeos, 1 fallidos | Kuma API 166 chequeos, 1 fallidos | Kuma WEB 166 chequeos, 1 fallidos

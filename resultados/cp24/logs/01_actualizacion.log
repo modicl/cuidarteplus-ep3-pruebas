@@ -1,0 +1,90 @@
+2026-11-27T00:16:51.778-03:00 | EVENTO inicio: actualizacion con migracion (conserva el volumen de PostgreSQL)
+2026-11-27T00:16:51.941-03:00 | AVISO: inicio de la ventana de actualizacion
+2026-11-27T00:16:52.192-03:00 | $ docker exec cuidarteplus-postgres-ev pg_dump -U postgres -Fc cuidarteplus -f /tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.25 s
+2026-11-27T00:16:52.238-03:00 | $ docker cp cuidarteplus-postgres-ev:/tmp/respaldo_cp24_previo.dump C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\respaldo_cp24_previo.dump -> codigo 0 en 0.04 s
+2026-11-27T00:16:52.365-03:00 | Respaldo previo: {'hora': '2026-11-27T00:16:52.359-03:00', 'ruta': 'resultados/cp24/respaldo_cp24_previo.dump', 'bytes': 44761, 'sha256': '4acc6ae8d3b1224f328c2ce7b2886b8a9a53cc40cca9441040512e5bc768ace8', 'tablas_con_datos': 8}
+2026-11-27T00:17:03.103-03:00 | $ docker-compose stop cuidarteplus-frontend-ev cuidarteplus-backend-ev -> codigo 0 en 10.74 s
+2026-11-27T00:17:03.104-03:00 |   Container cuidarteplus-frontend-ev Stopping 
+   Container cuidarteplus-frontend-ev Stopped 
+   Container cuidarteplus-backend-ev Stopping 
+   Container cuidarteplus-backend-ev Stopped
+2026-11-27T00:18:37.370-03:00 | $ docker-compose build --no-cache cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 94.27 s
+2026-11-27T00:18:37.370-03:00 |   17 high)
+  #29 8.634 
+  #29 8.634 To address all issues, run:
+  #29 8.634   npm audit fix
+  #29 8.634 
+  #29 8.634 Run `npm audit` for details.
+  #29 DONE 8.7s
+  
+  #30 [cuidarteplus-frontend-ev builder 7/7] RUN npm run build
+  #30 0.663 
+  #30 0.663 > cuidarteplus-frontend@0.0.0 build
+  #30 0.663 > vite build
+  #30 0.663 
+  #30 0.812 vite v7.2.4 building client environment for production...
+  #30 0.971 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+  #30 1.026 transforming...
+  #30 1.333 Browserslist: browsers data (caniuse-lite) is 12 months old. Please run:
+  #30 1.333   npx update-browserslist-db@latest
+  #30 1.333   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+  #30 3.724 ✓ 1421 modules transformed.
+  #30 4.183 rendering chunks...
+  #30 4.197 computing gzip size...
+  #30 4.231 dist/index.html                           1.01 kB │ gzip:   0.50 kB
+  #30 4.231 dist/assets/logo-jewhTedI.svg             9.37 kB │ gzip:   3.16 kB
+  #30 4.231 dist/assets/logo-duoc-De4w_Kc5.svg      176.29 kB │ gzip:  54.34 kB
+  #30 4.231 dist/assets/bg-registro-B4WOSE2g.jpg    263.26 kB
+  #30 4.231 dist/assets/index-BY5Enl6a.css           12.55 kB │ gzip:   3.28 kB
+  #30 4.231 dist/assets/index-By9vwUoL.js         1,402.68 kB │ gzip: 414.82 kB
+  #30 4.231 
+  #30 4.231 (!) Some chunks are larger than 500 kB after minification. Consider:
+  #30 4.231 - Using dynamic import() to code-split the application
+  #30 4.231 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+  #30 4.231 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+  #30 4.232 ✓ built in 3.40s
+  #30 DONE 4.3s
+  
+  #31 [cuidarteplus-frontend-ev stage-1 2/3] COPY --from=builder /app/dist /usr/share/nginx/html
+  #31 DONE 0.0s
+  
+  #32 [cuidarteplus-frontend-ev stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+  #32 DONE 0.0s
+  
+  #33 [cuidarteplus-frontend-ev] exporting to image
+  #33 exporting layers 0.1s done
+  #33 exporting manifest sha256:c81908f1d4c52b4337a9fd76040b3d667e71a4655ad76abd7474299b40ba1291 0.0s done
+  #33 exporting config sha256:0ffc8883caa18faefcb534dc89840b478170b6658314d13e3a1a0c7e174d1bce 0.0s done
+  #33 exporting attestation manifest sha256:30e3f682a936fc9eaa165a11fa6cf573e6064573ca40519ea95d4829bfaed81e 0.0s done
+  #33 exporting manifest list sha256:c32161a534d4d6ad4b99d142a963e241cabcd05163902b54019f6afc190822f5 0.0s done
+  #33 naming to docker.io/library/cuidarteplus-ev-cuidarteplus-frontend-ev:latest done
+  #33 unpacking to docker.io/library/cuidarteplus-ev-cuidarteplus-frontend-ev:latest 0.0s done
+  #33 DONE 0.2s
+  
+  #34 [cuidarteplus-frontend-ev] resolving provenance for metadata file
+  #34 DONE 0.0s
+   Image cuidarteplus-ev-cuidarteplus-frontend-ev Building 
+   Image cuidarteplus-ev-cuidarteplus-backend-ev Building 
+   Image cuidarteplus-ev-cuidarteplus-backend-ev Built 
+   Image cuidarteplus-ev-cuidarteplus-frontend-ev Built
+2026-11-27T00:18:37.426-03:00 | $ docker cp C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\migracion.sql cuidarteplus-postgres-ev:/tmp/migracion.sql -> codigo 0 en 0.05 s
+2026-11-27T00:18:37.541-03:00 | $ docker exec cuidarteplus-postgres-ev psql -U postgres -d cuidarteplus -v ON_ERROR_STOP=1 --single-transaction -f /tmp/migracion.sql -> codigo 0 en 0.11 s
+2026-11-27T00:18:37.542-03:00 |   ALTER TABLE
+2026-11-27T00:18:38.418-03:00 | $ docker-compose up -d --no-deps cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 0.88 s
+2026-11-27T00:18:38.419-03:00 |   Container cuidarteplus-postgres-ev Running 
+   Container cuidarteplus-backend-ev Recreate 
+   Container cuidarteplus-backend-ev Recreated 
+   Container cuidarteplus-frontend-ev Recreate 
+   Container cuidarteplus-frontend-ev Recreated 
+   Container cuidarteplus-backend-ev Starting 
+   Container cuidarteplus-backend-ev Started 
+   Container cuidarteplus-frontend-ev Starting 
+   Container cuidarteplus-frontend-ev Started
+2026-11-27T00:18:38.972-03:00 | Actualizacion: sin servicio 106.27 s (por servicio {'API': 106.02, 'WEB': 106.27}), construccion 94.27 s, volumen conservado: True
+2026-11-27T00:18:41.090-03:00 | Despues de actualizar: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.092-03:00 | Despues de actualizar: columna eliminado_en presente: True
+2026-11-27T00:18:41.093-03:00 | Comparacion despues_actualizar contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+2026-11-27T00:18:41.208-03:00 | AVANCE 17 de 180 min | sondeo API 17 chequeos, 1 fallidos | sondeo WEB 17 chequeos, 1 fallidos | Kuma API 17 chequeos, 1 fallidos | Kuma WEB 17 chequeos, 1 fallidos
+2026-11-27T00:31:52.573-03:00 | AVANCE 30 de 180 min | sondeo API 31 chequeos, 1 fallidos | sondeo WEB 31 chequeos, 1 fallidos | Kuma API 31 chequeos, 1 fallidos | Kuma WEB 31 chequeos, 1 fallidos

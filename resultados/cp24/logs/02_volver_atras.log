@@ -1,0 +1,27 @@
+2026-11-27T00:46:51.778-03:00 | EVENTO inicio: volver atras: pg_restore del respaldo y version anterior
+2026-11-27T00:47:02.516-03:00 | $ docker-compose stop cuidarteplus-frontend-ev cuidarteplus-backend-ev -> codigo 0 en 10.64 s
+2026-11-27T00:47:02.517-03:00 |   Container cuidarteplus-frontend-ev Stopping 
+   Container cuidarteplus-frontend-ev Stopped 
+   Container cuidarteplus-backend-ev Stopping 
+   Container cuidarteplus-backend-ev Stopped
+2026-11-27T00:47:02.566-03:00 | $ docker cp C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp24\respaldo_cp24_previo.dump cuidarteplus-postgres-ev:/tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.05 s
+2026-11-27T00:47:02.845-03:00 | $ docker exec cuidarteplus-postgres-ev pg_restore -U postgres -d cuidarteplus --clean --if-exists --single-transaction --exit-on-error /tmp/respaldo_cp24_previo.dump -> codigo 0 en 0.28 s
+2026-11-27T00:47:02.916-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-backend-ev:cp24-previa cuidarteplus-ev-cuidarteplus-backend-ev:latest -> codigo 0 en 0.07 s
+2026-11-27T00:47:03.008-03:00 | $ docker tag cuidarteplus-ev-cuidarteplus-frontend-ev:cp24-previa cuidarteplus-ev-cuidarteplus-frontend-ev:latest -> codigo 0 en 0.09 s
+2026-11-27T00:47:03.822-03:00 | $ docker-compose up -d --no-deps --no-build --force-recreate cuidarteplus-backend-ev cuidarteplus-frontend-ev -> codigo 0 en 0.81 s
+2026-11-27T00:47:03.823-03:00 |   Container cuidarteplus-postgres-ev Running 
+   Container cuidarteplus-backend-ev Recreate 
+   Container cuidarteplus-backend-ev Recreated 
+   Container cuidarteplus-frontend-ev Recreate 
+   Container cuidarteplus-frontend-ev Recreated 
+   Container cuidarteplus-backend-ev Starting 
+   Container cuidarteplus-backend-ev Started 
+   Container cuidarteplus-frontend-ev Starting 
+   Container cuidarteplus-frontend-ev Started
+2026-11-27T00:47:04.348-03:00 | Volver atras: 12.24 s en total, pg_restore 0.28 s
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: columna eliminado_en presente: False
+2026-11-27T00:47:06.415-03:00 | Comparacion despues_volver_atras contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+2026-11-27T00:47:06.533-03:00 | AVANCE 45 de 180 min | sondeo API 46 chequeos, 1 fallidos | sondeo WEB 46 chequeos, 1 fallidos | Kuma API 46 chequeos, 1 fallidos | Kuma WEB 46 chequeos, 1 fallidos

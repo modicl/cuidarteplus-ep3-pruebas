@@ -1,0 +1,11 @@
+Primer intento (3 corridas seguidas, 2026-11-27, versión inicial de cp26.py):
+  Corrida 1: 4 min 12,7 s (252,7 s), 255 de 255 verificaciones correctas.
+  Corrida 2: 4 min 13,7 s (253,7 s), 255 de 255 verificaciones correctas.
+  Corrida 3: FALLÓ (código de salida 1) a las 12:09:48, sin tiempo total.
+    Alcanzó: Chromium completo (83,6 s), Edge completo (83,5 s) y el recorrido de PAC_A en Firefox 1920x1080;
+    180 verificaciones ejecutadas y 180 correctas hasta el corte.
+    Causa: Firefox lanzó un error interno al cerrar el contexto de PAC_A (Browser.removeBrowserContext,
+    "_maybeDontRestoreTabs ... aWindow.__SSi is undefined"). Traza: CP-26_intento1_corrida3_error.txt.
+    Dejó 21 filas nuevas de auditoría (11 LOGIN de PAC_A y 10 de MED1) sin restaurar; se recargó base.dump después.
+Cambio posterior en cp26.py: un error al cerrar un contexto o navegador se anota como incidente y no aborta la corrida.
+No cambió ninguna verificación ni el recorrido. Las 3 corridas de este resumen se ejecutaron después del cambio.

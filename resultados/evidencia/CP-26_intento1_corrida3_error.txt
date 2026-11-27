@@ -1,0 +1,35 @@
+﻿python.exe : Traceback (most recent call last):
+En línea: 1 Carácter: 796
++ ...  in 1,2,3){ & C:\Users\Villa\qa-browsers\pw1641\Scripts\python.exe cp ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp26.py", line 371, in <module>
+    resumen() if arg == "resumen" else corrida(arg)
+                                       ~~~~~~~^^^^^
+  File "C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp26.py", line 276, in corrida
+    ck, errores, http = combinacion(b, e, kind, w, h, n_examenes, sha_original)
+                        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\cp26.py", line 209, in combinacion
+    c.close()
+    ~~~~~~~^^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\sync_api\_generated.py", line 2201, in close
+    self._sync(self._impl_obj.close(reason=reason))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_browser_context.py", line 574, in close
+    await self._channel.send("close", None, {"reason": reason})
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_connection.py", line 78, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_connection.py", line 636, in 
+wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: : Protocol error (Browser.removeBrowserContext): can't access property 
+"_maybeDontRestoreTabs", this[#windows][aWindow.__SSi] is undefined

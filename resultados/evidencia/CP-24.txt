@@ -1,0 +1,63 @@
+CP-24 2026-11-27 00:00 
+2026-11-27T00:00:47.101-03:00 | Windows: SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) durante la prueba
+
+### Paso 0: precondiciones
+2026-11-27T00:00:47.197-03:00 | docker-compose.yml: 3 servicios con restart: unless-stopped; politica efectiva {'cuidarteplus-backend-ev': 'unless-stopped', 'cuidarteplus-frontend-ev': 'unless-stopped', 'cuidarteplus-postgres-ev': 'unless-stopped'}
+2026-11-27T00:00:47.726-03:00 | Estado base restaurado desde base.dump (sha256 badbebf5e270c8db62503ec6e4a6ea6a074b810f5b12345e67de4c55d4c00d9a)
+2026-11-27T00:00:47.923-03:00 | Verificacion previa: login HTTP 200, descarga DOC_A1 HTTP 200, SHA-256 cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99, igual al archivo original: True
+2026-11-27T00:01:33.750-03:00 | Demostracion de metodo: {'docker_kill': {'corriendo_10s_despues': False, 'reinicios': 0}, 'kill_proceso': {'corriendo_10s_despues': True, 'reinicios': 1}}
+2026-11-27T00:01:45.748-03:00 | Uptime Kuma operativo en http://localhost:3001, cuenta de prueba creada
+2026-11-27T00:01:46.771-03:00 | Versiones: {'Sistema operativo': 'Microsoft Windows 11 Education 10.0.26300', 'Docker Engine': '29.6.1 (Docker Desktop 4.81.0 (232925))', 'Docker Compose': '5.2.0', 'Uptime Kuma': '1.23.17', 'Imagen de Uptime Kuma': 'louislam/uptime-kuma@sha256:70233f4acb5163fd2a59a49909cf01e44415cecff13dba69e3a86647a2919f83', 'PostgreSQL': 'psql (PostgreSQL) 15.19', 'Python': '3.13.11', 'uptime-kuma-api': '1.2.1'}
+
+### Paso 1: linea base y activacion del monitoreo
+2026-11-27T00:01:52.605-03:00 | EVENTO monitoreo activado: Kuma {'API': 1, 'WEB': 2}, sondeo cada 60 s, 180 chequeos esperados por servicio
+2026-11-27T00:01:54.574-03:00 | Linea base: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:01:54.575-03:00 | Linea base: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.575-03:00 | Linea base: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:01:54.576-03:00 | Linea base: columna eliminado_en presente: False
+
+### Paso 2: actualizacion con migracion (conserva el volumen de PostgreSQL)
+2026-11-27T00:16:51.941-03:00 | AVISO: inicio de la ventana de actualizacion
+2026-11-27T00:16:52.365-03:00 | Respaldo previo: {'hora': '2026-11-27T00:16:52.359-03:00', 'ruta': 'resultados/cp24/respaldo_cp24_previo.dump', 'bytes': 44761, 'sha256': '4acc6ae8d3b1224f328c2ce7b2886b8a9a53cc40cca9441040512e5bc768ace8', 'tablas_con_datos': 8}
+2026-11-27T00:18:38.972-03:00 | Actualizacion: sin servicio 106.27 s (por servicio {'API': 106.02, 'WEB': 106.27}), construccion 94.27 s, volumen conservado: True
+2026-11-27T00:18:41.090-03:00 | Despues de actualizar: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.091-03:00 | Despues de actualizar: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:18:41.092-03:00 | Despues de actualizar: columna eliminado_en presente: True
+2026-11-27T00:18:41.093-03:00 | Comparacion despues_actualizar contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+
+### Paso 4: volver atras: pg_restore del respaldo y version anterior
+2026-11-27T00:47:04.348-03:00 | Volver atras: 12.24 s en total, pg_restore 0.28 s
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: filas {'auditoria': 34, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T00:47:06.412-03:00 | Despues de volver atras: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T00:47:06.413-03:00 | Despues de volver atras: columna eliminado_en presente: False
+2026-11-27T00:47:06.415-03:00 | Comparacion despues_volver_atras contra linea_base: {'filas_distintas': {}, 'huellas_distintas': [], 'sha_bd_igual': True, 'sha_descarga_igual': True}
+
+### Paso 5: caida provocada de la API
+2026-11-27T01:02:17.170-03:00 | caida provocada de la API | API /: fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.17 s despues del comando
+2026-11-27T01:02:17.171-03:00 | caida provocada de la API | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API | BD (select 1): fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T01:02:17.172-03:00 | caida provocada de la API: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 0, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: filas {'auditoria': 35, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T01:02:19.258-03:00 | Despues de la caida provocada de la API: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T01:02:19.259-03:00 | Despues de la caida provocada de la API: columna eliminado_en presente: False
+
+### Paso 5: caida provocada de la base de datos
+2026-11-27T02:02:17.064-03:00 | caida provocada de la base de datos | API /: fallo observado True, responde de nuevo 1.94 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.97 s despues del comando
+2026-11-27T02:02:17.065-03:00 | caida provocada de la base de datos | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos | BD (select 1): fallo observado True, responde de nuevo 1.77 s despues del comando
+2026-11-27T02:02:17.066-03:00 | caida provocada de la base de datos: automatica True, reinicios {'cuidarteplus-backend-ev': 1, 'cuidarteplus-postgres-ev': 1, 'cuidarteplus-frontend-ev': 0}
+2026-11-27T02:02:19.312-03:00 | Despues de la caida provocada de la base de datos: filas {'auditoria': 36, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.313-03:00 | Despues de la caida provocada de la base de datos: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-11-27T02:02:19.314-03:00 | Despues de la caida provocada de la base de datos: columna eliminado_en presente: False
+
+### Paso 6: detener el monitoreo y exportar
+2026-11-27T03:01:59.505-03:00 | Exportacion de Uptime Kuma: 362 latidos
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma API: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:01:59.506-03:00 | Uptime Kuma WEB: disponibilidad segun Kuma {'24': 0.9944444444444445, '720': 0.9944444444444445}
+2026-11-27T03:02:16.257-03:00 | Capturas de Uptime Kuma: kuma_panel_eventos.png, kuma_monitor_api.png, kuma_monitor_web.png
