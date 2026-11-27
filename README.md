@@ -1,5 +1,9 @@
 # Bienvenido/a
 
+> **Nota: ejercicio académico**
+>
+> Este repositorio es un ejercicio académico. Todas las contraseñas, claves y tokens que aparezcan o puedan verse en el código, la configuración, los respaldos de la base de datos o la evidencia son ficticios y existen solo para pruebas. No los reutilices en ningún sistema real.
+
 Este proyecto fue desarrollado para la asignatura ISY1102 - Calidad y seguridad en el desarrollo de software. En este repositorio se incluye un Frontend y Backend asociados al Caso A de la asignatura llamado "Sistema de Gestión Cuidarte+".
 
 Cuidarte+ permitirá a médicos registrar pacientes y exámenes médicos, a pacientes visualizar su información clínica y a administradores supervisar, auditar y administrar usuarios y datos del sistema, adicionalmente se debe garantizar el cumplimiento de normativa de protección de datos y estándares de seguridad.
