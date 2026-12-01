@@ -1,0 +1,4177 @@
+{
+ "corrida": 1,
+ "inicio": "2026-12-01 14:11:07",
+ "versiones": {
+  "python": "3.13.11",
+  "playwright": "1.64.1",
+  "lighthouse": "13.5.0",
+  "axe-core": "4.14.0",
+  "node": "v25.2.1",
+  "chromium": "156.0.8078.4"
+ },
+ "pantallas": [
+  {
+   "pantalla": "login",
+   "ruta": "/login",
+   "cuenta": "sin sesión",
+   "tiempos": {
+    "carga": 1.7847221000120044,
+    "tamanos_lang": 0.0024698000634089112,
+    "axe": 0.12195839988999069,
+    "captura": 0.10192970000207424,
+    "lighthouse": 9.806303700082935,
+    "total": 11.817414699937217
+   },
+   "url_final": "/login",
+   "redirige": false,
+   "texto_esperado": "Iniciar Sesión",
+   "texto_presente": true,
+   "encabezados": [
+    "Iniciar Sesión"
+   ],
+   "lang": "en",
+   "fuente_min": 12.25,
+   "fuente_min_ejemplo": {
+    "px": 12.25,
+    "efectivo": 12.25,
+    "tag": "label",
+    "texto": "Nombre de usuario"
+   },
+   "fuente_efectiva_min": 12.25,
+   "fuente_efectiva_ejemplo": {
+    "px": 12.25,
+    "efectivo": 12.25,
+    "tag": "label",
+    "texto": "Nombre de usuario"
+   },
+   "textos": 7,
+   "textos_menores_12": 0,
+   "controles": 5,
+   "controles_menores_44": 4,
+   "menores_por_clase": {
+    "boton": 1,
+    "enlace": 1,
+    "campo": 2
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "nombre_usuario",
+     "ancho": 336,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "password",
+     "ancho": 336,
+     "alto": 37
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Regístrate",
+     "ancho": 64.27,
+     "alto": 17
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Guía inicial",
+     "ancho": 138.14,
+     "alto": 35.64
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "nombre_usuario",
+     "ancho": 336,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "password",
+     "ancho": 336,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Entrar",
+     "ancho": 336,
+     "alto": 45.5
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Regístrate",
+     "ancho": 64.27,
+     "alto": 17
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Guía inicial",
+     "ancho": 138.14,
+     "alto": 35.64
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 3
+       }
+      ],
+      "nodos": 3
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".py-3",
+      "razon": 3.98,
+      "exigida": "4.5:1",
+      "texto": "#ffffff",
+      "fondo": "#c5652c",
+      "fuente": "11.8pt (15.75px)"
+     },
+     {
+      "selector": "a",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".bottom-6",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#ffffff",
+      "fondo": "#3293ba",
+      "fuente": "10.5pt (14px)"
+     }
+    ],
+    "contraste_sin_determinar": 0,
+    "incompletas": []
+   },
+   "lighthouse": {
+    "puntaje": 96,
+    "url_final": "http://localhost:3333/login",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 3
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_login.webp"
+   }
+  },
+  {
+   "pantalla": "registro",
+   "ruta": "/registro",
+   "cuenta": "sin sesión",
+   "tiempos": {
+    "carga": 1.5835208999924362,
+    "tamanos_lang": 0.002027599955908954,
+    "axe": 0.11604830005671829,
+    "captura": 0.09311289992183447,
+    "lighthouse": 9.869733500061557,
+    "total": 11.664458899991587
+   },
+   "url_final": "/registro",
+   "redirige": false,
+   "texto_esperado": "Registr",
+   "texto_presente": true,
+   "encabezados": [
+    "Registro de Paciente"
+   ],
+   "lang": "en",
+   "fuente_min": 12.25,
+   "fuente_min_ejemplo": {
+    "px": 12.25,
+    "efectivo": 12.25,
+    "tag": "label",
+    "texto": "Nombre de usuario *"
+   },
+   "fuente_efectiva_min": 12.25,
+   "fuente_efectiva_ejemplo": {
+    "px": 12.25,
+    "efectivo": 12.25,
+    "tag": "label",
+    "texto": "Nombre de usuario *"
+   },
+   "textos": 9,
+   "textos_menores_12": 0,
+   "controles": 6,
+   "controles_menores_44": 5,
+   "menores_por_clase": {
+    "boton": 0,
+    "enlace": 1,
+    "campo": 4
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "nombre_usuario",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "correo",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "rut",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "password",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicia sesión",
+     "ancho": 77.14,
+     "alto": 17
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "nombre_usuario",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "correo",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "rut",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "password",
+     "ancho": 532,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Crear cuenta",
+     "ancho": 532,
+     "alto": 45.5
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicia sesión",
+     "ancho": 77.14,
+     "alto": 17
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 2
+       }
+      ],
+      "nodos": 2
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": "button",
+      "razon": 1.14,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#c5652c",
+      "fuente": "11.8pt (15.75px)"
+     },
+     {
+      "selector": "a",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 0,
+    "incompletas": []
+   },
+   "lighthouse": {
+    "puntaje": 95,
+    "url_final": "http://localhost:3333/registro",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 2
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_registro.webp"
+   }
+  },
+  {
+   "pantalla": "home",
+   "ruta": "/home",
+   "cuenta": "PAC_A",
+   "tiempos": {
+    "carga": 1.5815035999985412,
+    "tamanos_lang": 0.007061999989673495,
+    "axe": 0.17244719993323088,
+    "captura": 0.06647650001104921,
+    "lighthouse": 9.889782099984586,
+    "total": 11.717286700033583
+   },
+   "url_final": "/home",
+   "redirige": false,
+   "texto_esperado": "Bienvenid",
+   "texto_presente": true,
+   "encabezados": [
+    "Bienvenido, paciente",
+    "7",
+    "Ver Exámenes",
+    "Editar Cuenta"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "textos": 59,
+   "textos_menores_12": 15,
+   "controles": 23,
+   "controles_menores_44": 22,
+   "menores_por_clase": {
+    "boton": 10,
+    "enlace": 12,
+    "campo": 0
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver Mis Exámenes",
+     "ancho": 166.89,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Editar Cuenta",
+     "ancho": 140.52,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver Mis Exámenes",
+     "ancho": 166.89,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Editar Cuenta",
+     "ancho": 140.52,
+     "alto": 33.44
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "Buscar por fecha, tipo de examen...",
+     "ancho": 1155,
+     "alto": 53.13,
+     "caja_ancho": 1198,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver",
+     "ancho": 64,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 9
+       }
+      ],
+      "nodos": 9
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-1n5khr6.MuiGrid-root.MuiGrid-direction-xs-row:nth-child(1) > .css-15fdns.MuiPaper-rounded.MuiPaper-elevation1 > .MuiCardContent-root.css-15q2cw4 > .css-1ov46kg.MuiStack-root > .MuiButton-contained.MuiButton-containedPrimary.MuiButton-containedSizeMedium",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#ffffff",
+      "fondo": "#3293ba",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".css-1n5khr6.MuiGrid-root.MuiGrid-direction-xs-row:nth-child(2) > .css-15fdns.MuiPaper-rounded.MuiPaper-elevation1 > .MuiCardContent-root.css-15q2cw4 > .css-1ov46kg.MuiStack-root > .MuiButton-contained.MuiButton-containedPrimary.MuiButton-containedSizeMedium",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#ffffff",
+      "fondo": "#3293ba",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(1) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(2) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(3) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(4) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(5) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(6) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     },
+     {
+      "selector": ".css-8czmn4:nth-child(7) > td:nth-child(3) > .css-6opsw",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "8.5pt (11.375px)"
+     }
+    ],
+    "contraste_sin_determinar": 3,
+    "incompletas": [
+     {
+      "id": "color-contrast",
+      "nodos": 3
+     }
+    ]
+   },
+   "lighthouse": {
+    "puntaje": 94,
+    "url_final": "http://localhost:3333/home",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 9
+     },
+     {
+      "id": "heading-order",
+      "peso": 3,
+      "elementos": 1
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_home.webp"
+   }
+  },
+  {
+   "pantalla": "examenes",
+   "ruta": "/examenes",
+   "cuenta": "PAC_A",
+   "tiempos": {
+    "carga": 6.57491540000774,
+    "tamanos_lang": 0.005396499997004867,
+    "axe": 0.18677320005372167,
+    "captura": 0.05750109988730401,
+    "lighthouse": 14.999675800092518,
+    "total": 21.82427739992272
+   },
+   "url_final": "/examenes",
+   "redirige": false,
+   "texto_esperado": "Mis Exámenes Médicos",
+   "texto_presente": true,
+   "encabezados": [
+    "Mis Exámenes Médicos",
+    "Enlaces Rápidos",
+    "Información",
+    "Contacto"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "textos": 52,
+   "textos_menores_12": 8,
+   "controles": 30,
+   "controles_menores_44": 29,
+   "menores_por_clase": {
+    "boton": 16,
+    "enlace": 12,
+    "campo": 1
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 169.61,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Tipo de Examen ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Diagnóstico ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Fecha ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "Filas por página",
+     "ancho": 40,
+     "alto": 29.13,
+     "caja_ancho": 40,
+     "caja_alto": 29.13
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Regresar a la pagina anterior",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la página siguiente",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 169.61,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": "tab",
+     "nombre": "LISTAR EXÁMENES",
+     "ancho": 166.38,
+     "alto": 44
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Tipo de Examen ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Diagnóstico ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Fecha ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ver detalles del examen",
+     "ancho": 27.5,
+     "alto": 27.5
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "Filas por página",
+     "ancho": 40,
+     "alto": 29.13,
+     "caja_ancho": 40,
+     "caja_alto": 29.13
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Regresar a la pagina anterior",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la página siguiente",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 2
+       }
+      ],
+      "nodos": 2
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-19kme2m",
+      "razon": 3.13,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#edf4f4",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".MuiTab-root",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 3,
+    "incompletas": [
+     {
+      "id": "aria-prohibited-attr",
+      "nodos": 5
+     },
+     {
+      "id": "color-contrast",
+      "nodos": 3
+     }
+    ]
+   },
+   "lighthouse": {
+    "puntaje": 93,
+    "url_final": "http://localhost:3333/examenes",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 2
+     },
+     {
+      "id": "target-size",
+      "peso": 7,
+      "elementos": 3
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_examenes.webp"
+   }
+  },
+  {
+   "pantalla": "examen_detalle",
+   "ruta": "/examenes/2",
+   "cuenta": "PAC_A",
+   "tiempos": {
+    "carga": 1.611364800017327,
+    "tamanos_lang": 0.004434000002220273,
+    "axe": 0.15207130007911474,
+    "captura": 0.06357949995435774,
+    "lighthouse": 9.89207850000821,
+    "total": 11.72354360006284
+   },
+   "url_final": "/examenes/2",
+   "redirige": false,
+   "texto_esperado": "Diagnóstico",
+   "texto_presente": true,
+   "encabezados": [
+    "Detalle del Examen Médico",
+    "Tipo de Examen",
+    "Paciente",
+    "Diagnóstico"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "textos": 39,
+   "textos_menores_12": 8,
+   "controles": 15,
+   "controles_menores_44": 15,
+   "menores_por_clase": {
+    "boton": 3,
+    "enlace": 12,
+    "campo": 0
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 169.61,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Volver",
+     "ancho": 78.88,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "resultado_examen.pdf",
+     "ancho": 1182,
+     "alto": 33.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 169.61,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Volver",
+     "ancho": 78.88,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "resultado_examen.pdf",
+     "ancho": 1182,
+     "alto": 33.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 3
+       }
+      ],
+      "nodos": 3
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-19kme2m",
+      "razon": 3.13,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#edf4f4",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".css-1ehh52h",
+      "razon": 3.2,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#f5f5f5",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".MuiButton-outlined",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 0,
+    "incompletas": []
+   },
+   "lighthouse": {
+    "puntaje": 95,
+    "url_final": "http://localhost:3333/examenes/2",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 3
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_examen_detalle.webp"
+   }
+  },
+  {
+   "pantalla": "mis_resultados",
+   "ruta": "/mis-resultados",
+   "cuenta": "PAC_A",
+   "tiempos": {
+    "carga": 1.6263749999925494,
+    "tamanos_lang": 0.005338400020264089,
+    "axe": 0.1693736999295652,
+    "captura": 0.05811450001783669,
+    "lighthouse": 9.930567699950188,
+    "total": 11.789788100053556
+   },
+   "url_final": "/mis-resultados",
+   "redirige": false,
+   "texto_esperado": "Mis Resultados",
+   "texto_presente": true,
+   "encabezados": [
+    "Mis Resultados Médicos",
+    "Hemograma completo\n\nFecha: 24-10-2026\n\nCompletado",
+    "Hemograma completo",
+    ""
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "textos": 51,
+   "textos_menores_12": 15,
+   "controles": 20,
+   "controles_menores_44": 13,
+   "menores_por_clase": {
+    "boton": 1,
+    "enlace": 12,
+    "campo": 0
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 146.14,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 146.14,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Hemograma completo Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Hemograma completo Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Hemograma completo Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Glicemia Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Hemograma completo Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Glicemia Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Hemograma completo Fecha: 24-10-2026 Completado",
+     "ancho": 1230,
+     "alto": 69.52
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 1
+       }
+      ],
+      "nodos": 1
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-19kme2m",
+      "razon": 3.13,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#edf4f4",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 0,
+    "incompletas": []
+   },
+   "lighthouse": {
+    "puntaje": 93,
+    "url_final": "http://localhost:3333/mis-resultados",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 1
+     },
+     {
+      "id": "heading-order",
+      "peso": 3,
+      "elementos": 7
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_mis_resultados.webp"
+   }
+  },
+  {
+   "pantalla": "ayuda",
+   "ruta": "/ayuda",
+   "cuenta": "PAC_A",
+   "tiempos": {
+    "carga": 1.5856894999742508,
+    "tamanos_lang": 0.004664900014176965,
+    "axe": 0.17208829999435693,
+    "captura": 0.05754849989898503,
+    "lighthouse": 9.934049400035292,
+    "total": 11.754057400044985
+   },
+   "url_final": "/ayuda",
+   "redirige": false,
+   "texto_esperado": "Ayuda",
+   "texto_presente": true,
+   "encabezados": [
+    "Centro de Ayuda",
+    "Preguntas Frecuentes Generales",
+    "¿Cómo cambio mi contraseña?",
+    "¿Cómo accedo a mis exámenes médicos?"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "paciente"
+   },
+   "textos": 41,
+   "textos_menores_12": 8,
+   "controles": 21,
+   "controles_menores_44": 14,
+   "menores_por_clase": {
+    "boton": 2,
+    "enlace": 12,
+    "campo": 0
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Volver",
+     "ancho": 78.88,
+     "alto": 33.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Mis Resultados",
+     "ancho": 141.47,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Volver",
+     "ancho": 78.88,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Cómo cambio mi contraseña?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Cómo accedo a mis exámenes médicos?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Puedo descargar mis documentos médicos?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Cómo busco un examen específico?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Cómo veo mis resultados de exámenes?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Puedo ver documentos de mis exámenes?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "¿Cómo busco un examen por fecha?",
+     "ancho": 1166,
+     "alto": 48
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mis Resultados",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 1
+       }
+      ],
+      "nodos": 1
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-3yiehi",
+      "razon": 3.2,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#f5f5f5",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 0,
+    "incompletas": []
+   },
+   "lighthouse": {
+    "puntaje": 93,
+    "url_final": "http://localhost:3333/ayuda",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 1
+     },
+     {
+      "id": "heading-order",
+      "peso": 3,
+      "elementos": 3
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_ayuda.webp"
+   }
+  },
+  {
+   "pantalla": "pacientes",
+   "ruta": "/pacientes",
+   "cuenta": "MED1",
+   "tiempos": {
+    "carga": 6.641269499901682,
+    "tamanos_lang": 0.008493900066241622,
+    "axe": 0.25516109995078295,
+    "captura": 0.06337710004299879,
+    "lighthouse": 15.041840599966235,
+    "total": 22.010157500044443
+   },
+   "url_final": "/pacientes",
+   "redirige": false,
+   "texto_esperado": "Gestión de Pacientes",
+   "texto_presente": true,
+   "encabezados": [
+    "Gestión de Pacientes",
+    "Enlaces Rápidos",
+    "Información",
+    "Contacto"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "medico"
+   },
+   "fuente_efectiva_min": 11,
+   "fuente_efectiva_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "medico"
+   },
+   "textos": 95,
+   "textos_menores_12": 9,
+   "controles": 51,
+   "controles_menores_44": 49,
+   "menores_por_clase": {
+    "boton": 35,
+    "enlace": 13,
+    "campo": 1
+   },
+   "campos_menores_con_caja_de_44": 0,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Pacientes",
+     "ancho": 115.75,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Nombre Completo ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por RUT ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Email ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Teléfono descendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Fecha de Nacimiento ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "Filas por página",
+     "ancho": 40,
+     "alto": 29.13,
+     "caja_ancho": 40,
+     "caja_alto": 29.13
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la primera página",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Regresar a la pagina anterior",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la página siguiente",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la última página",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Pacientes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Exámenes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Pacientes",
+     "ancho": 115.75,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": "tab",
+     "nombre": "LISTAR PACIENTES",
+     "ancho": 167.97,
+     "alto": 44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": "tab",
+     "nombre": "REGISTRAR PACIENTE",
+     "ancho": 186.5,
+     "alto": 44
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Nombre Completo ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por RUT ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Email ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Teléfono descendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "span",
+     "rol": "button",
+     "nombre": "Ordenar por Fecha de Nacimiento ascendente",
+     "ancho": 26,
+     "alto": 18
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Columna de acciones",
+     "ancho": 28,
+     "alto": 28
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "Filas por página",
+     "ancho": 40,
+     "alto": 29.13,
+     "caja_ancho": 40,
+     "caja_alto": 29.13
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la primera página",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Regresar a la pagina anterior",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la página siguiente",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Ir a la última página",
+     "ancho": 31,
+     "alto": 31
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Pacientes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Exámenes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "axe": {
+    "por_impacto": {
+     "critical": {
+      "reglas": [
+       {
+        "id": "button-name",
+        "nodos": 20
+       }
+      ],
+      "nodos": 20
+     },
+     "serious": {
+      "reglas": [
+       {
+        "id": "color-contrast",
+        "nodos": 2
+       }
+      ],
+      "nodos": 2
+     }
+    },
+    "contraste_fallas": [
+     {
+      "selector": ".css-19kme2m",
+      "razon": 3.13,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#edf4f4",
+      "fuente": "9.2pt (12.25px)"
+     },
+     {
+      "selector": ".MuiTab-root.MuiTab-labelIcon.MuiTab-textColorPrimary:nth-child(1)",
+      "razon": 3.48,
+      "exigida": "4.5:1",
+      "texto": "#3293ba",
+      "fondo": "#ffffff",
+      "fuente": "9.2pt (12.25px)"
+     }
+    ],
+    "contraste_sin_determinar": 15,
+    "incompletas": [
+     {
+      "id": "aria-prohibited-attr",
+      "nodos": 9
+     },
+     {
+      "id": "color-contrast",
+      "nodos": 15
+     }
+    ]
+   },
+   "lighthouse": {
+    "puntaje": 88,
+    "url_final": "http://localhost:3333/pacientes",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "button-name",
+      "peso": 10,
+      "elementos": 20
+     },
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 2
+     },
+     {
+      "id": "target-size",
+      "peso": 7,
+      "elementos": 5
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_pacientes.webp"
+   }
+  },
+  {
+   "pantalla": "pacientes_nuevo",
+   "ruta": "/pacientes/nuevo",
+   "cuenta": "MED1",
+   "tiempos": {
+    "carga": 1.5987575999461114,
+    "tamanos_lang": 0.0059111000737175345,
+    "captura": 0.06147730001248419,
+    "lighthouse": 9.983435500063933,
+    "total": 11.649600499891676
+   },
+   "url_final": "/pacientes/nuevo",
+   "redirige": false,
+   "texto_esperado": "Paciente",
+   "texto_presente": true,
+   "encabezados": [
+    "Registrar nuevo paciente",
+    "1. Información Personal",
+    "2. Información de Contacto",
+    "Contacto de Emergencia"
+   ],
+   "lang": "en",
+   "fuente_min": 11,
+   "fuente_min_ejemplo": {
+    "px": 11,
+    "efectivo": 11,
+    "tag": "span",
+    "texto": "medico"
+   },
+   "fuente_efectiva_min": 10.5,
+   "fuente_efectiva_ejemplo": {
+    "px": 14,
+    "efectivo": 10.5,
+    "tag": "label",
+    "texto": "Fecha de Nacimiento"
+   },
+   "textos": 57,
+   "textos_menores_12": 9,
+   "controles": 37,
+   "controles_menores_44": 21,
+   "menores_por_clase": {
+    "boton": 3,
+    "enlace": 13,
+    "campo": 5
+   },
+   "campos_menores_con_caja_de_44": 4,
+   "detalle_menores_44": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Pacientes",
+     "ancho": 115.75,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "direccion",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "tiene_convenio",
+     "ancho": 39,
+     "alto": 39
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "alergias",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "enfermedades_cronicas",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "discapacidades",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Cancelar",
+     "ancho": 88.89,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Registrar Paciente",
+     "ancho": 168.64,
+     "alto": 33.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Pacientes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Exámenes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "detalle_controles": [
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 180,
+     "alto": 36.92
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a undefined",
+     "ancho": 64,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Pacientes",
+     "ancho": 115.75,
+     "alto": 37.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ir a Exámenes Médicos",
+     "ancho": 164.89,
+     "alto": 37.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Menú de usuario",
+     "ancho": 37,
+     "alto": 37
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "rut",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "primer_nombre",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "apellido_paterno",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "apellido_materno",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "fecha_nacimiento",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "​",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "nacionalidad",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "​",
+     "ancho": 285,
+     "alto": 53.13,
+     "caja_ancho": 285,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "email",
+     "ancho": 586,
+     "alto": 53.13,
+     "caja_ancho": 586,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "telefono",
+     "ancho": 586,
+     "alto": 53.13,
+     "caja_ancho": 586,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "direccion",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "contacto_emergencia_nombre",
+     "ancho": 385.33,
+     "alto": 53.13,
+     "caja_ancho": 385.33,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "contacto_emergencia_telefono",
+     "ancho": 385.34,
+     "alto": 53.13,
+     "caja_ancho": 385.34,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "contacto_emergencia_relacion",
+     "ancho": 385.33,
+     "alto": 53.13,
+     "caja_ancho": 385.33,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "tipo_prevision",
+     "ancho": 1025.3,
+     "alto": 53.13,
+     "caja_ancho": 1025.3,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "input",
+     "rol": null,
+     "nombre": "tiene_convenio",
+     "ancho": 39,
+     "alto": 39
+    },
+    {
+     "clase": "campo",
+     "tag": "div",
+     "rol": "combobox",
+     "nombre": "​",
+     "ancho": 1188,
+     "alto": 53.13,
+     "caja_ancho": 1188,
+     "caja_alto": 53.13
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "alergias",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "enfermedades_cronicas",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "discapacidades",
+     "ancho": 1160,
+     "alto": 40,
+     "caja_ancho": 1188,
+     "caja_alto": 73
+    },
+    {
+     "clase": "campo",
+     "tag": "textarea",
+     "rol": null,
+     "nombre": "observaciones_medicas_generales",
+     "ancho": 1160,
+     "alto": 60,
+     "caja_ancho": 1188,
+     "caja_alto": 93
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Cancelar",
+     "ancho": 88.89,
+     "alto": 33.44
+    },
+    {
+     "clase": "boton",
+     "tag": "button",
+     "rol": null,
+     "nombre": "Registrar Paciente",
+     "ancho": 168.64,
+     "alto": 33.44
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Logo del Sistema Médico",
+     "ancho": 140,
+     "alto": 28.72
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Inicio",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Pacientes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Exámenes",
+     "ancho": 101.53,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Acerca de",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Ayuda",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Mi Cuenta",
+     "ancho": 76.34,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Política de Privacidad",
+     "ancho": 139.77,
+     "alto": 27.91
+    },
+    {
+     "clase": "enlace",
+     "tag": "a",
+     "rol": null,
+     "nombre": "Términos de Uso",
+     "ancho": 111.13,
+     "alto": 27.91
+    }
+   ],
+   "lighthouse": {
+    "puntaje": 92,
+    "url_final": "http://localhost:3333/pacientes/nuevo",
+    "en_la_pantalla_pedida": true,
+    "fallas": [
+     {
+      "id": "aria-input-field-name",
+      "peso": 7,
+      "elementos": 3
+     },
+     {
+      "id": "color-contrast",
+      "peso": 7,
+      "elementos": 7
+     }
+    ],
+    "emulacion": {
+     "mobile": false,
+     "width": 1350,
+     "height": 940,
+     "deviceScaleFactor": 1,
+     "disabled": false
+    },
+    "avisos": [],
+    "captura": "CP-27_lh_pacientes_nuevo.webp"
+   }
+  }
+ ],
+ "errores": [],
+ "arranque_navegador_s": 0.08575970004312694,
+ "errores_consola": [],
+ "verificaciones": {
+  "axe": 8,
+  "lighthouse": 9,
+  "fuente": 9,
+  "controles_44": 9,
+  "lang": 9,
+  "total": 44
+ },
+ "inicio_sesion_s": {
+  "PAC_A": 1.7083137000445276,
+  "MED1": 6.632992499973625
+ },
+ "segundos": 134.88868800003547,
+ "bloques": {
+  "axe": 1.3459214998874813,
+  "lighthouse": 99.34746680024546,
+  "tamanos_y_lang": 0.04579820018261671
+ },
+ "otros": {
+  "arranque_navegador": 0.08575970004312694,
+  "inicio_de_sesion": 8.341306200018153,
+  "carga_de_pantallas": 24.588118399842642,
+  "capturas": 0.6231170997489244,
+  "resto (importaciones, versiones, escritura y cierre)": 0.5112001000670716
+ }
+}
