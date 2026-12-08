@@ -1,0 +1,55 @@
+CP-13 paso 3 repetido 2026-12-07 21:15
+URL: http://localhost:3334/politica-privacidad | caracteres: 3450
+  menciona 'finalidad': False
+  menciona 'responsable': False
+  menciona 'derechos': True
+  menciona 'datos personales': True
+  menciona 'consentimiento': True
+  menciona 'Ley': True
+  menciona 'acceso': True
+  menciona 'rectific': False
+  menciona 'supresi': False
+  menciona 'oposici': False
+  menciona 'portabilidad': False
+  menciona 'bloqueo': False
+Texto de la política (primeros 1500 caracteres):
+Exámenes Médicos
+Mis Resultados
+
+paciente
+
+Paciente
+Volver
+Política de Privacidad
+
+Última actualización: 07-12-2026
+
+1. Introducción
+
+cuidarteplus ("nosotros", "nuestro" o "la plataforma") se compromete a proteger la privacidad y seguridad de la información personal de nuestros usuarios. Esta Política de Privacidad describe cómo recopilamos, usamos, almacenamos y protegemos su información cuando utiliza nuestro sistema de gestión de exámenes médicos.
+
+2. Información que Recopilamos
+
+Recopilamos la siguiente información:
+
+Información de cuenta: nombre de usuario, correo electrónico y contraseña.
+Datos de pacientes: información personal, médica y de contacto de los pacientes registrados en el sistema.
+Datos de exámenes médicos: resultados, diagnósticos, tratamientos y documentos asociados.
+Datos de uso: registros de acceso, acciones realizadas y actividad en el sistema (auditoría).
+3. Uso de la Información
+
+Utilizamos la información recopilada para:
+
+Proporcionar y mejorar nuestros servicios de gestión médica.
+Gestionar cuentas de usuario y autenticación.
+Mantener registros médicos seguros y accesibles.
+Cumplir con obligaciones legales y regulatorias.
+Realizar auditorías y mantener la seguridad del sistema.
+4. Protección de Datos
+
+Implementamos medidas de seguridad técnicas y organizativas para proteger su información:
+
+Encriptación de datos sensibles en tránsito y en reposo.
+Control de acceso basado en roles y permisos.
+Registros de auditoría para rastrear el acceso a informac
+Consentimiento en la BD: tablas/columnas con 'consent': 0 (ver CP-13.txt)

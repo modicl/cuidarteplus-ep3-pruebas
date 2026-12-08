@@ -1,0 +1,908 @@
+Cuidarte+Informe de seguridad y calidad en el desarrollo de software
+ISY1102 - Seguridad y calidad en el desarrollo de software
+IntegrantesJavier ArancibiaDanilo QuirozLuciano RiverosFelipe Villarroel
+ÍNDICE
+1. Introducción
+El presente informe tiene por objetivo presentar el plan de pruebas para la solución tecnológica llamada “Cuidarte+”. Este software es una plataforma web orientada a centros de salud para la gestión de pacientes, exámenes médicos y documentos clínicos. Sus requerimientos están definidos en la Especificación de Requisitos de Software (también llamado ERS). Dicho sistema permite a los médicos registrar pacientes y exámenes, a los pacientes consultar su información clínica y a los administradores supervisar, auditar y trazar los datos y usuarios que cuentan con acceso validado en base a sus roles.
+La aplicación debe ser capaz de utilizarse desde un computador en navegadores modernos (Chrome, Safari, Firefox, Edge), tablet o móvil, con especial atención a la usabilidad para adultos mayores. Como el sistema maneja información clínica y personal de carácter sensible, dentro del ERS se definen siete tipos de requisitos los cuales tienen su propia convención para identificarse con mayor facilidad: 
+Requisitos funcionales (RF-1 a RF-5)
+Reglas de negocio (RB-1 a RB-3)
+Requisitos no funcionales de seguridad (NFR-SEG)
+Rendimiento (NFR-PERF)
+Usabilidad y Accesibilidad (NFR-USAB)
+Disponibilidad (NFR-DIS)
+Compatibilidad (NFR-COMPAT)
+Varios de ellos tienen umbrales que permiten su medición, por ejemplo, operaciones CRUD simples bajo 300 ms, 200 usuarios concurrentes predeterminados, subida y descarga de documentos en 10 s o menos y disponibilidad de 99,5% mensual. Quedan fuera del alcance la mantenibilidad y portabilidad, para las que el ERS no define ningún requisito. Además, queda fuera la autenticación multifactor, la notificación de incidentes y la conservación de la ficha clínica en el tiempo.
+1.1 Propósito
+El propósito de este informe es comprobar que las funciones del ERS operan según lo especificado y que los controles de seguridad protegen la confidencialidad e integridad de la información clínica. Asimismo, verificar los umbrales de rendimiento, disponibilidad, usabilidad y compatibilidad, y que el tratamiento de los datos personales sea coherente con la normativa chilena vigente.
+2. Criterios de calidad
+Los puntos a continuación asientan las bases para definir las pruebas para que el proyecto a desarrollar siga todas los criterios, normas y leyes con el propósito de poder funcionar sin problemas ni restricciones en lo que respecta al territorio chileno.
+2.1 Cómo se usa este marco
+Cada criterio se traduce en un requisito, tipo de prueba , herramienta y caso. Las normativas, leyes, políticas internas se agruparán por criterio para mayor eficiencia. Los criterios se agrupan por lo que se evaluará , y cada grupo cierra con una tabla de trazabilidad. Lo que el plan no verifica se declarará fuera de alcance.
+2.2 Calidad del producto
+ISO/IEC 25010:2023 (SQuaRE) 
+ISO/IEC 25002:2024, ISO/IEC 25010:2023 e ISO/IEC 25019:2023
+Define las características de calidad que se exigen: fiabilidad (En la NFR-DIS-1 se pide 99.5%), usabilidad (NFR-USAB, especialmente pensada en adultos mayores), mantenibilidad, eficiencia en el desempeño (NFR-PERF) y seguridad como atributo de calidad del producto. Además, el modelo incluye compatibilidad (NFR-COMPAT del caso está relacionado a esta característica) y portabilidad, permitiendo dar cobertura al modelo de calidad.
+Es el marco de referencia que usará para decir "vamos a probar Cuidarte+ en estos atributos de calidad". 
+ISO/IEC 25023:2016
+Es el complemento "medible" de la 25010 
+Esta norma se complementa con la 25010 que define métricas de medición de calidad, esto es útil  para justificar de forma técnica los umbrales numéricos que ya han sido fijados (300 ms, 2s, 200 usuarios concurrentes).
+WCAG 2.1 / 2.2 
+El documento del caso menciona explícitamente etiquetas ARIA, ademas de navegación con teclado y contraste, por lo que amerita citar a la WCAG como el estándar detrás de estos requisitos de accesibilidad
+Norma | Qué se evalúa | Requisito (doc. B) | Prueba y herramienta | Casos
+ISO/IEC 25010 y 25023 | Eficiencia de desempeño: 300 ms en CRUD, 2 s en la página principal, 200 usuarios concurrentes | NFR-PERF-1, NFR-PERF-2, NFR-PERF-3 | Rendimiento (carga y estrés), Apache JMeter | CP-25
+ISO/IEC 25010 | Compatibilidad con navegadores y dispositivos | NFR-COMPAT-1, NFR-COMPAT-2 | Compatibilidad, Playwright y dispositivos reales | CP-26
+ISO/IEC 25010 y 25019, WCAG 2.1 (nivel AA, por confirmar) | Usabilidad y accesibilidad para adultos mayores | NFR-USAB-1 a NFR-USAB-4 | Usabilidad con usuarios representativos, axe-core y Lighthouse | CP-27
+ISO/IEC 25010 | Fiabilidad: disponibilidad de 99,5 % y actualización con migración de datos | NFR-DIS-1, NFR-DIS-2 | Disponibilidad, monitoreo con Uptime Kuma | CP-24
+ISO/IEC 25010 | Mantenibilidad y portabilidad | n/a | Fuera del alcance de este plan, salvo la actualización con migración de datos (CP-24) | n/a
+--endtable--
+Tabla 1.Trazabilidad de los criterios de calidad del producto. Fuente: Elaboración propia.
+2.3 Seguridad
+ISO/IEC 27001:2022 
+Este estándar se alinea con la NFR-SEG que requiere control de acceso por rol, cifrado en reposo, gestión de logs y políticas de respaldo, es decir Sistema de gestión de seguridad de la información.
+ISO/IEC 27002
+Este estándar es un  catálogo  de controles que acompaña a la ISO 27001, permite justificar de una forma mucho más granular controles específicos como lo serían : gestión de logs, backups y cifrado en reposo.
+OWASP Top 10:2025 Aplicaciones Web
+Esta es una referencia técnica internacional para mitigar ataques como CSRF, XSS e inyecciones SQL, los cuales aparecen mencionados en la NFR-SEG-5
+TLS 1.2+ / bcrypt / Argon2
+Ya exigidos en las restricciones del documento (2.4 del documento B) y en NFR-SEG-1 y NFR-SEG-2. Esto corresponde a buenas prácticas criptográficas reconocidas internacionalmente. Para almacenar las contraseñas de forma segura, OWASP recomienda a desarrolladores Argon2id como primera opción, por lo que Cuidarte+ al tratarse de un sistema nuevo debiese ser la primera consideración. Bcrypt sigue siendo un algoritmo aceptado, siempre y cuando se le de uso con un factor de al menos 10 y tenga presente el límite de 72 bytes por contraseña, por lo que es admitido como alternativa válida. Las pruebas que son de seguridad verificarán que las contraseñas sean almacenadas con cualquiera de estos algoritmos y no en texto plano ni con hashes rápidos como SHA-256. En el transporte se exige TLS 1.2 o versiones mayores.
+NIST SP 800-63B
+Este estándar define los requerimientos técnicos para autenticación para usuarios remotos y ciclo de vida del autenticador a través de los tres niveles de los denominados niveles de garantía del autenticador (AAL en inglés). Este es un estándar de EE.UU pero en la práctica se usa para complementar la ISO 27001 Y 27002 debido a su especificidad técnica.
+Autenticación Multifactor (MFA)
+Si bien en el documento B no se nombra explícitamente, en la Ley 21.663 incita a usar controles reforzados para el acceso, por lo que se considera que vale la pena señalar el MFA como control recomendado más allá del uso de JWT como indica  el requisito específico de la interfaz del servidor (RF-1.1 Punto 3.1.2 documento B). NIST 800-63B exige autenticación multifactor a partir del nivel de garantía AAL2, y como Cuidarte+ maneja datos sensibles y además de salud, se recomienda incorporarla, al menos para los roles como médico y administrador.
+Norma | Qué se evalúa | Requisito (doc. B) | Prueba y herramienta | Casos
+ISO/IEC 27001 y 27002 | Control de acceso por rol | RF-4.1, NFR-SEG-4 | Seguridad y funcional, y Postman/Newman | CP-04, CP-12, CP-15, CP-16
+ISO/IEC 27001 y 27002 | Registro de acciones críticas (logs) | RF-5.1, NFR-SEG-6 | Funcional y seguridad, Postman/Newman o Playwright (API) | CP-11, CP-20
+ISO/IEC 27001 y 27002 | Cifrado en reposo y respaldos | NFR-SEG-3, NFR-SEG-7 | Seguridad, revisión de la base de datos y prueba de restauración | CP-22, CP-23
+OWASP Top 10:2025 | Inyección SQL, XSS y validación de entradas | NFR-SEG-5 | Seguridad, OWASP ZAP | CP-17, CP-18, CP-19
+OWASP Top 10:2025 | CSRF y configuración segura de la web (CORS) | NFR-SEG-5 | Seguridad, OWASP ZAP | CP-21
+Argon2id / bcrypt y TLS 1.2+ | Almacenamiento seguro de contraseñas y cifrado en tránsito | NFR-SEG-1, NFR-SEG-2 | Seguridad, revisión de la base de datos y OWASP ZAP | CP-21 (TLS), CP-22 (contraseñas)
+ISO/IEC 27001:2022 y 27002, NIST SP 800-63B | Autenticación y gestión de sesión: login, JWT, rechazo de credenciales erróneas, política de contraseñas, límite de intentos y cierre de sesión | RF-1.1, RF-1.2, NFR-SEG-9 | Funcional y seguridad, Postman/Newman o Playwright (API) | CP-01, CP-02, CP-03, CP-14
+MFA (recomendación) | Segundo factor para médico y administrador | RF-1.1, punto 3.1.2 (no lo exige) | Fuera del alcance: no es requisito vigente | n/a
+--endtable--
+Tabla 2.Trazabilidad de los criterios de seguridad. Fuente: Elaboración propia.
+2.4 Cumplimiento legal en Chile
+Ley N° 21.719  Ley de Protección de Datos Personales (2024) 
+Esta ley exige privacidad por diseño, sumándole consentimiento por parte del usuario para el tratamiento de sus datos, derecho de acceso/rectificación/eliminación de los pacientes sobre la información clínica que ellos tengan en el sistema, considera sanciones ante brechas. Como adelantó, el RF-4 es quien toca más esta ley.
+Ley N° 19.628 (en transición hacia la 21.719) 
+En relevancia para Cuidarte+ esta ley exige cifrado, control de accesos y trazabilidad, se relaciona directamente con los requisitos NFR-SEG que se encuentran en el caso.
+Ley N° 21.663 Ley Marco de Ciberseguridad (2024) 
+En el caso (muy probable) que Cuidarte+ sea usado en centros de salud calificados como infraestructura crítica aplican las obligaciones de reporte de incidentes ante la Agencia Nacional de Ciberseguridad (ANCI) y se debe de cumplir estándares mínimos de seguridad.
+Código Sanitario y normativa del Minsal sobre ficha clínica electrónica 
+Regulan el resguardo, cuanto tiempo se debe de guardar la data relacionada a pacientes, también especifica los niveles de confidencialidad de la información clínica de los pacientes en Chile, complementa con la ley 21.719. 
+Ley N° 21.180 Transformación Digital del Estado 
+Solo en el caso de que Cuidarte+ se implemente en centros de salud públicos se exige interoperabilidad y trazabilidad de los procesos digitales.
+Norma | Qué se evalúa | Requisito (doc. B) | Prueba | Casos
+Ley 20.584 y Decreto 41 | Reserva de la ficha clínica | RF-4.1 | Seguridad y funcional | CP-04, CP-10, CP-15
+Decreto 41 | Registro de accesos y modificaciones; conservación de la ficha | RF-5.1 | Funcional | CP-11, CP-20 (conservación en el tiempo: sin caso)
+Ley 19.628 (vigente hasta el 30/11/2026) y Ley 21.719 | Seguridad y confidencialidad de los datos | RF-4.1, NFR-SEG-5 | Seguridad | CP-04, CP-15, CP-17, CP-18, CP-22
+Ley 21.719 | Consentimiento del titular | No especificado en el ERS; propuesto como REQ-PROP-01  | Funcional (cumplimiento legal) | CP-13 (condicional a REQ-PROP-01); brecha declarada
+Ley 21.719 | Derecho de acceso del titular | RF-4.1 | Funcional | CP-10, CP-13
+Ley 21.719 | Rectificación y supresión | RF-2.3 (rectificación); RF-3.3 y RF-2.7 (supresión lógica) | Funcional | CP-13 (rectificación); CP-08 y CP-06 (supresión)
+Ley 21.719 | Trazabilidad ante brechas (la notificación queda fuera del alcance) | RF-5.1 | Funcional | CP-11, CP-20
+Ley 21.663 | Estándares mínimos de seguridad (el reporte de incidentes queda fuera del alcance) | NFR-SEG | Seguridad | CP-14 a CP-23
+Ley 21.180 (solo si el centro es público) | Trazabilidad de procesos digitales | RF-5.1 | Funcional | CP-11
+--endtable--
+Tabla 3.Trazabilidad del cumplimiento legal. Fuente: Elaboración propia.
+Brechas identificadas en el ERS
+El ERS no especifica consentimiento del titular: RF-2.1 permite al usuario registrar con contraseña y correo sin ninguna aceptación de política de privacidad, mientras que el NFR-SEG-8 exige cumplimiento normativo sin definir algún criterio verificable. Es por eso que se recomienda incorporar un requisito adicional. Una vez que este encuentre para verificarlo está CP-13, que operará de forma condicional (si solo existiese el requisito propuesto). Por eso se recomienda incorporar el siguiente requisito, que se identificará en este informe como REQ-PROP-01: “El sistema debe registrar la aceptación explícita del titular antes de completar el registro de usuario.” 
+2.5 Normas de proceso
+IEEE 730 / ISO/IEC/IEEE 29119 
+Normas específicas para asegurar la calidad y diseño de pruebas de software. Estás son aplicables directamente a los criterios de aceptación definidos en el documento del caso en cada RF (ejemplo : probar CRUD, pruebas de carga, pruebas de usabilidad con distintos usuarios,etc)
+ISO 9001:2015
+Aporta el marco de gestión de calidad para procesos de desarrollo: control de versiones de documentos, trazabilidad de requisitos y mejora continua.
+ISO/IEC/IEEE 12207:2026
+Esta norma está relacionada directamente con el ciclo de vida del software y lo relacionado a gestión de versiones y proceso de desarrollo en sí (no solo hablando del producto final).
+Norma | Qué se evalúa | Dónde se aplica en el plan | Herramienta o evidencia | Casos
+IEEE 730 e ISO/IEC/IEEE 29119 (partes 3 y 4) | Documentación y diseño de los casos de prueba | Secciones 3 y 4 | Plantilla de casos y técnicas de diseño | Todos (CP-01 a CP-27)
+ISO 9001 | Trazabilidad requisito-caso y mejora continua | Criterio de salida de 3.1 (“trazabilidad completa”) | Tabla 11 (índice de casos con sus requisitos) como matriz de trazabilidad | Todos (CP-01 a CP-27)
+--endtable--
+Tabla 4.Trazabilidad de las normas del proceso. Fuente: Elaboración propia.
+2.6 Normas a considerar a futuro
+ISO/IEC 25001:2014
+También se revisó esta norma, pero se decidió no incluirla porque exige definir una estructura organizacional (roles como solicitante, evaluador, desarrollador) que el caso Forma B de este proyecto aún no contempla. Queda como una norma a considerar más adelante, si el proyecto llega a pedir formalizar o asumir un equipo de gestión de calidad.  
+2.7 Referencia Internacional Complementaria
+El manejo de datos de salud reviste carácter sensible, por lo que además de seguir el marco chileno descrito en II.3, el diseño del sistema tomará como referencia comparada la ley estadounidense HIPAA (Health Insurance Portability and Accountability Act).
+Su Regla de Seguridad exige control de acceso, control de auditoría, integridad de la información y seguridad de todos los datos de salud. De esta se adaptan el control de acceso por roles y la trazabilidad de accesos y modificaciones sobre la ficha clínica de los pacientes que ayuda a cumplir el requerimiento RF-5 (auditoría) del ERS. La tabla 5 a continuación muestra qué se adapta de cada una, en qué se apoya en la legislación y donde se verificará.
+Salvaguarda HIPAA | Qué se adapta en Cuidarte+ | Base legal chilena | Requisito y caso
+Control de acceso | Acceso por rol (paciente, médico, administrador), validado en el backend | Ley 20.584 (reserva de la ficha clínica); Ley 19.628 y Ley 21.719 (deber de cuidado y seguridad de los datos) | RF-4.1, NFR-SEG-4; CP-04, CP-12
+Autenticación | Inicio de sesión con credenciales, sesión mediante JWT y almacenamiento seguro de contraseñas | Ley 19.628 y Ley 21.719 | RF-1.1, NFR-SEG-1 y NFR-SEG-2; CP-01, CP-02, CP-14, CP-22
+Controles de auditoría | Registro de acciones críticas: quién, qué, cuándo y sobre qué entidad | Decreto N° 41 (custodia y acceso a fichas clínicas); Ley 21.719 (responsabilidad del responsable del tratamiento) | RF-5.1; CP-11, CP-20
+--endtable--
+Tabla 5. Adaptación de salvaguardas HIPAA al marco chileno. Fuente: Elaboración propia 
+Cabe recordar que HIPAA no es aplicable en Chile. La obligación viene de la Ley N°20.584, que regula los derechos y deberes de las  personas en su atención de salud y establece que puedan reservar su ficha clínica y su carácter de dato sensible (Decreto N°41) y siguiendo con esto también a la Ley N°21.719. Por lo que esta referencia internacional complementa ese marco, no lo reemplazará. Todo esto es para seguir cumpliendo con la ley y complementar con buenas prácticas consideradas internacionalmente en el ámbito de desarrollo de software de salud.
+3. Plan de pruebas
+El presente plan de pruebas define la forma en cómo se verifica y valida el sistema de exámenes médicos Cuidarte+, plataforma web enfocada a centros de salud. Ya que el sistema gestiona datos clínicos y personales sensibles, el plan integra criterios de calidad, seguridad y cumplimiento legal y normativo.
+3.1 Estrategia de pruebas
+Enfoque: 
+Se aplica un enfoque mixto. Las pruebas automatizadas cubren validaciones repetitivas y de regresión: Pruebas de integración de la API, pruebas de seguridad automatizadas y pruebas de carga. Las pruebas manuales se reservan para ver el uso funcional, la usabilidad con usuarios reales y la validación visual de la interfaz responsiva. Esto combina la cobertura y rapidez de la automatización con el criterio humano necesario para evaluar la experiencia de uso y los flujos de negocio.
+Etapas del proceso:
+Diseño del plan: Definir el alcance y los objetivos, riesgos y requerimientos a cubrir, junto con el diseño de los casos de prueba y sus datos.
+Diseño de casos de prueba: Elaborar casos en base a los requerimientos funcionales y no funcionales y reglas de negocio, con datos de prueba y resultados esperados.
+Ejecución: Preparar el ambiente de pruebas y realizar pruebas unitarias, de integración, sistema, seguridad, rendimiento, usabilidad y aceptación, registrando sus resultados y gestión de sus defectos.
+Evaluación y mejora continua: Análisis de los resultados, verificar el cumplimiento de los criterios de aceptación y documentar el proceso para futuras evaluaciones.
+Alcance:
+Módulos del ERS: Autenticación y sesión (RF-1), Registro y administración de usuarios y pacientes (RF-2), gestión de exámenes médicos (RF-3), visualización de información médica (RF-4) y auditoría (RF-5).
+Requisitos no funcionales: Seguridad (NFR-SEG), rendimiento (NFR-PERF), usabilidad y accesibilidad (NFR-USAB), disponibilidad (NFR-DIS) y compatibilidad (NFR-COMPAT).
+Cumplimiento normativo: Reserva de la ficha clínica (Ley 20.584 y decreto 41), seguridad,  trazabilidad y derechos del titular (Ley 19.628 y 21.719), estándares mínimos de seguridad (Ley 21.663) y trazabilidad de los procesos digitales (ley 21.180, solo si es un centro de salud público).
+Fuera del alcance:
+Mantenibilidad y portabilidad: El ERS no define requisitos para ello.
+Autenticación multifactor (MFA): es una recomendación y no un requisito vigente del ERS.
+Plazo de conservación de la ficha clínica (Decreto 41): El ERS no define un plazo de retención. 
+Consentimiento del titular: RF-2.1 no lo exige; solo se verifica en CP-13 (Parte A) si el ERS incorpora el requisito propuesto REQ-PROP-01, si no como brecha declarada.
+Objetivos:
+Funcionalidad: Verificar los requisitos funcionales RF-1 a RF-5 y las reglas de negocio RB-1 a RB-3 se cumplen, con al menos un caso de prueba por requisito en alcance.
+Seguridad de los datos clínicos: Comprobar que los controles NFR-SEG protegen la confidencialidad e integridad de la información clínica, sin hallazgos críticos en las pruebas de seguridad.
+Rendimiento y disponibilidad: Validar los umbrales de NFR-PERF, como un tiempo de respuesta para operaciones CRUD simples en menos de 300 ms bajo carga normal, página principal carga en menos de 2 segundos en conexión móvil promedio y soporte de 200 usuarios concurrentes. La subida y descarga de documentos en no más de 10 segundos (RF-4) y fija una disponibilidad objetivo del 99,5% por mes.
+Usabilidad y accesibilidad: Confirmar que el sistema pueda ser utilizado por adultos mayores. Ningún bloqueo de gravedad con 5 usuarios representativos y accesibilidad conforme WCAG.
+Compatibilidad: Verificar el funcionamiento en navegadores modernos en sus últimas 2 versiones (Chrome, Edge, Firefox, Safari) y en tablets y móvil.
+Pruebas no funcionales:
+Seguridad con OWASP ZAP: Detecta XSS, SQL Injection, CSRF y se usa de apoyo en las pruebas de penetración definidas en el criterio de aceptación de los requisitos no funcionales NFR-SEG.
+Rendimiento con Apache Jmeter o K6: Generan carga concurrente para verificar los umbrales de los requisitos no funcionales NFR-PERF, con tiempos de respuesta para operaciones CRUD menores a 300 ms y 200 usuarios concurrentes.
+Usabilidad y accesibilidad con axe-core y Lighthouse: Verifican contraste, etiquetas ARIA y navegación por teclado según WCAG 2.1. Se complementa con pruebas manuales con usuarios representativos, incluidos adultos mayores y score de usabilidad mínimo aceptable según criterios de aceptación de requisitos no funcionales NFR-USAB.
+Compatibilidad: Playwright cubre navegadores modernos Chrome, Edge, Firefox y Webkit se confirma en Safari) en sus últimas 2 versiones para cumplir los requisitos no funcionales NFR-COMPAT.
+Priorización de pruebas: Cada prueba se debe priorizar dependiendo del riesgo e impacto que representa para el negocio y la prioridad del requerimiento que verifica, de modo que el esfuerzo de prueba se concentre primero donde una falla tendría mayor impacto. Cómo Cuidarte+ maneja datos de salud que se consideran sensibles por normativa Chilena, el criterio principal es el riesgo sobre la confidencialidad e integridad de la información clínica:
+Prioridad Alta, protección de datos clínicos y control de acceso: Incluye las pruebas de seguridad, como el hashing de contraseñas, TLS obligatorio en todas las comunicaciones, XSS, SQLi y pruebas de penetración, y las pruebas funcionales de autenticación y control de acceso por rol (RF-1, NFR-SEG y reglas de negocio RB-1 a RB-3). Una falla a este nivel puede exponer información sensible e incumple la normativa vigente.
+Prioridad media, gestión de exámenes y documentos médicos: Incluye las pruebas funcionales y de API sobre operaciones CRUD, subida y descarga de exámenes y documentos y visualización de información médica(RF-3 y RF-4). Una falla afectaría la operación principal del sistema, pero por sí sola no compromete la confidencialidad de los datos.
+Prioridad baja, pruebas no funcionales de rendimiento, disponibilidad y mantenimiento, usabilidad y compatibilidad: Incluye las pruebas de carga, pruebas de usabilidad, rendimiento y disponibilidad. Una falla afectaría directamente a la experiencia de usuario o el servicio sin comprometer datos y exponer vulnerabilidades de seguridad. Además, se debe de considerar que baja prioridad no significa opcional, ya que sus umbrales siguen siendo parte de los criterios de aceptación de los requisitos no funcionales.
+Criterios de entrada y salida:
+Criterios de entrada: Requerimientos y casos de prueba aprobados. Entorno de pruebas disponible y estable. Datos y usuarios de prueba cargados. Build desplegado y accesible.
+Criterios de salida: Ejecución completa de los casos planificados. Sin defectos críticos o de alta severidad. Cumplimiento de los estándares de rendimiento y de las pruebas de seguridad sin hallazgos críticos que comprometan la integridad de los datos. Trazabilidad completa entre requerimientos y casos ejecutados.
+3.2 Tipos de prueba
+Los tipo de prueba se clasifican según el aspecto del sistema que verifican: Las pruebas funcionales comprueban qué hace el sistema según los requisitos funcionales, y las pruebas no funcionales comprueban cuán bien lo hace según los atributos de calidad exigidos.
+3.2.1 Pruebas funcionales
+Verifican que cada funcionalidad opere según lo especificado en los requisitos funcionales RF-1 a RF-5. Cubren la autenticación y gestión de sesión, el registro y administración de usuarios, la gestión de exámenes médicos, la visualización y descarga de información médica y el registro de auditoría. Se ejecutan sobre la API y sobre la interfaz mediante flujos end-to-end, y se repiten como pruebas de regresión ante cada cambio del sistema. Son necesarias porque validan que el sistema cumpla con los requisitos de negocio y que las operaciones CRUD y sus validaciones se comporten correctamente. 
+3.2.2 Pruebas no funcionales 
+Evalúan atributos de calidad que no se refieren a una función específica, sino al comportamiento del sistema, conforme a los requisitos no funcionales. Son necesarias para que el sistema resulte seguro, utilizable y no presente lentitud o ineficiencia al acceder a sus funcionalidades. Se agrupan en los siguientes tipos: seguridad, usabilidad, rendimiento, disponibilidad y mantenimiento, y compatibilidad.
+Pruebas de seguridad: Al tratarse de datos clínicos sensibles se debe evaluar y verificar el comportamiento de los requisitos de seguridad como el hashing de contraseñas. Control de acceso por rol en el backend, protección frente a posibles vulnerabilidades como XSS, SQL Injection, CSRF. Validar y manejar sesiones mediante JWT y uso obligatorio de TLS en todas las comunicaciones. Incluye pruebas de pentesting sin hallazgos clínicos y revisión mediante checklist. Es imprescindible realizar pruebas de seguridad para resguardar la confidencialidad e integridad de la información y cumplir la normativa de protección de datos personales.
+Pruebas de usabilidad: Validan la facilidad de uso y accesibilidad de la interfaz, con especial atención a los adultos mayores según el alcance del proyecto, por ejemplo, tipografía legible, contraste adecuado, control de tamaño de letra de la interfaz. Estas pruebas se realizan con 5 usuarios representativos, incluidos los adultos mayores. Son necesarias para garantizar accesibilidad, inclusión y conformidad con estándares y buenas prácticas de accesibilidad.
+Pruebas de rendimiento: Verifican la eficiencia en el desempeño de la aplicación frente a los umbrales definidos en los requisitos no funcionales NFR-PERF: tiempo de respuesta menor a 300 ms para operaciones CRUD simples bajo carga normal. Carga de la página principal en menos de 2 segundos en conexión promedio móvil y soporte de al menos 200 usuarios concurrentes. Además, la subida y descarga de documentos médicos debe considerar un tiempo no mayor a 10 segundos (RF-4). Incluyen pruebas de carga y estrés. Son necesarias para asegurar estabilidad y una experiencia fluida en condiciones reales de uso.
+Pruebas de disponibilidad y mantenimiento: Verifican que el sistema se mantenga operativo y pueda actualizarse sin pérdida de información, conforme a los requisitos NFR-DIS fija una disponibilidad objetivo de 99,5% por mes. Actualizaciones con ventana de mantenimiento y migración de datos segura conforme NFR-DIS-2, mediante respaldos y migraciones ejecutados en el entorno de pruebas, comparación de registros antes y después de la migración. Son necesarias porque es una plataforma clínica que debe estar disponible para los centros de salud y porque una actualización fallida podría comprometer la información clínica de los pacientes. 
+Pruebas de compatibilidad: Comprueban el correcto funcionamiento en las últimas 2 versiones de navegadores modernos (Chrome, Edge, Firefox y Safari) y el diseño responsivo en desktop, tablets y smartphones. Son necesarias porque el sistema debe ser accesible desde distintos dispositivos y tamaños de pantalla. 
+3.3 Criterios de aceptación
+Los siguientes criterios de aceptación se aplican de manera transversal a todos los casos de pruebas. Solo cuando se cumplen en su totalidad un caso puede considerarse aprobado o aceptado.
+Aspecto funcional: las operaciones de crear, editar o eliminar del sistema produce el resultado esperado para cada requerimiento de los requisitos funcionales RF-1 al RF-5, las operaciones validan correctamente el ingreso y la edición de datos, y las validaciones del lado del servidor rechazan entradas no válidas.
+Aspecto no funcional: Se cumplen los umbrales de calidad definidos en el punto 3.2, verificando el rendimiento, su disponibilidad y accesibilidad para usuarios concurrentes. Además, cumple con los estándares de usabilidad y accesibilidad para usuarios mayores conforme a WCAG 2.1, y compatibilidad con los navegadores y dispositivos definidos en NFR-COMPAT-1 y NFR-COMPAT-2.
+Aspecto de seguridad: Las contraseñas se almacenan con hashing seguro (Argon2id o bcrypt). TLS obligatorio en todas las comunicaciones. El control de acceso por rol impide operaciones no autorizadas y las pruebas de seguridad no arrojan hallazgos críticos frente a posibles vulneraciones de seguridad cumpliendo con las normativas de protección de datos personales..
+Reglas de negocio: Los pacientes solo tienen permisos de lectura. Los administradores tienen acceso completo de escritura,lectura, actualización y eliminación, y un médico puede ver la información clínica de cualquier paciente registrado.
+3.4 Herramientas utilizadas
+Las pruebas se ejecutan sobre el stack real del código entregado del caso B y cada herramienta de prueba se eligió para ser compatible en los equipos de prueba. 
+HERRAMIENTA | DESCRIPCIÓN | TIPO DE PRUEBA | Casos
+K6 | Genera usuarios virtuales concurrentes y mide tiempos de respuesta. Es la alternativa equivalente a JMeter, con los mismos umbrales para carga. | No funcional:  Rendimiento | CP-25
+JMeter | Genera cargas concurrentes de usuarios para pruebas de rendimiento. Herramienta principal del caso CP-25  | No funcional: Rendimiento | CP-25
+testssl.sh (o nmap con ssl-enum-ciphesh) | Revisa que versiones de TLS acepta el servidor, que cifrados ofrece, si el certificado es válido y si existe el header HSTS. Comprueba que solo tenga TLS 1.2 o 1.3 (NFR-SEG-1).  | No funcional: Seguridad | CP-21
+Wireshark | Captura el tráfico de red mientras alguien inicia sesión para comprobar que la contraseña y el token no viajan en texto plano.  | No funcional: Seguridad | CP-21
+Uptime Kuma | Monitorea cada 60 segundos si la API y el frontend responden durante 72 horas. Calcula el porcentaje de disponibilidad y la lista de caídas. /  /    | No funcional: Disponibilidad | CP-24
+npm audit | Revisa las dependencias del backend y frontend en busca de vulnerabilidades conocidas. Cubre el riesgo de componentes desactualizados.  /  | No funcional: Seguridad | CP-21
+psql (Consultas SQL) | Consulta la base de datos para comprobar lo que muestra la interfaz o la API, como roles, número de filas, auditoría, eliminación lógica, hash de contraseñas.  /  | Funcional y seguridad. | CP-01 a CP-25, en 18 de ellos.
+pg_dump y pg_restore | Generan un respaldo en la base de datos y lo restauran. Sirven para probar la recuperación de datos, para buscar texto plano dentro del respaldo y para volver a un estado inicial. | No funcional: Seguridad | CP-22, CP-23
+Postman/ Newman | Colecciones de pruebas de API sobre los endpoints críticos. Además, Newman ejecuta por línea de comandos la colección de postman creada por Swagger y exporta el reporte. /  | Funcionales de API | CP-14,  CP-19
+jwt.io (o la libreria jsonwebtoken) | Decodifica tokens para ver el payload y la expiración y arma tokens manipulados, vencidos o firmados con otra clave. | No funcional: Seguridad. | CP-01, CP-14
+SHA-256 | Calcula el hash de los archivos subidos y descargados para comprobar que no cambien.  | Funcional y seguridad | CP-09, CP-10, CP-22, CP-23, CP-24
+Playwright | Flujos end-to-end en la interfaz (login, selección de pacientes, registro de examen y descarga) y matriz de navegadores Chromium (Chrome y Edge), Firefox y Webkit(Motor de Safari). Con vistas de móvil y tablet | Funcional E2E. No Funcional: Compatibilidad | CP-18, CP-26
+OWASP ZAP | Detecta vulnerabilidades comunes, como XSS, SQL Injection, CSRF, y sirve de apoyo para las pruebas de penetración exigidas por NFR-SEG /  /  /  | No funcional: Seguridad | CP-17, CP-21
+axe-core y Lighthouse | Accesibilidad según WCAG 2.1(Contraste, etiquetas ARIA, navegación por teclado). Además, Lighthouse mide la carga de la página principal en perfil móvil. | No funcional: Accesibilidad | CP-25,  CP-27
+--endtable--
+Tabla 6. Tabla de herramientas a usar para la ejecución de las pruebas. Fuente: Elaboración propia.
+4. Diseño de casos de prueba
+4.1  Datos maestros y convenciones
+{API} es http://localhost:4444 y {WEB} es http://localhost:3333, con el ambiente de pruebas levantado con docker-compose. Las rutas de la API son las del Swagger ({API}/docs). Cuando un caso usa una ruta que el Swagger no documenta, se indica.
+ADM, MED1, MED2, PAC_A y PAC_B son las cuentas de la Tabla 7. T_ADM, T_MED1, T_MED2, T_PAC_A y T_PAC_B son los tokens JWT que se obtienen al iniciar sesión con cada una. T_ESC_PAC y T_ESC_MED son los de las cuentas qa_esc_pac y qa_esc_med. T1 es un token que el caso guarda en un momento dado (CP-01).
+{X.id} es el id que la API asigna al recurso X (usuario, paciente, examen o documento) y se anota al preparar el ambiente. Por ejemplo, {EX_A1.id} es el id del examen EX_A1 y {PAC_A.id} es el id del usuario PAC_A.
+Fase 1, 2 y 3 (columna Fase de la Tabla 11): 1 es funcional (CP-01 a CP-13), 2 es seguridad (CP-14 a CP-23) y 3 es no funcional (CP-24 a CP-27). Se ejecutan en ese orden.
+Como algunos casos eliminan o modifican datos, antes de la fase 2, antes de la fase 3 y después de CP-16 se restaura el estado base (DM-05, paso 8).
+Los resultados esperados se derivan del ERS y de la normativa aplicable, no del comportamiento actual del código.
+Los datos parten de la semilla del dump (BACKEND/sql/dump-cuidarteplus.sql): 3 usuarios, 20 pacientes, 86 tipos de examen y ningún examen, documento ni registro de auditoría. Lo que falta se crea con la API antes de empezar. Las cuentas semilla traen contraseñas débiles (igual al usuario), así que en la preparación el administrador las cambia por contraseñas que cumplen la política del ERS: 12 caracteres o más, con mayúscula, minúscula, número y símbolo. Los RUT se validaron con el algoritmo módulo 11. Solo 3 de los 20 pacientes del dump tienen dígito verificador válido (ids 1, 11 y 19).
+DM-01 Cuentas
+Alias | nombre_usuario | Contraseña | Rol | Origen y paciente asociado
+ADM | admin | Cuidarte#Adm2026 | admin | Semilla del dump. La contraseña se cambia con PUT /usuarios/1
+MED1 | qa_medico1 | Cuidarte#Med2026 | medico | Se crea con POST /usuarios (rol_id 2) usando T_ADM
+MED2 | qa_medico2 | Cuidarte#Med2026 | medico | Se crea con POST /usuarios (rol_id 2) usando T_ADM
+PAC_A | paciente | Cuidarte#Pac2026 | paciente | Semilla del dump, vinculada al paciente A (Juan Pérez, id 1). La contraseña se cambia con PUT /usuarios/3
+PAC_B | qa_paciente_b | Cuidarte#Pac2026 | paciente | Se crea con POST /autenticacion/registro usando el RUT 16.234.578-8 y el correo de la ficha. Queda vinculada al paciente B
+Auxiliares con rol paciente | qa_rol01, qa_eliminar, qa_elim_api, qa_elim_ui, qa_esc_pac | Cuidarte#Aux2026 | paciente | Se crean con POST /usuarios (rol_id 3) usando T_ADM. qa_rol01 y qa_eliminar: CP-06. qa_elim_api y qa_elim_ui: CP-11. qa_esc_pac: CP-16
+Auxiliar con rol médico | qa_esc_med | Cuidarte#Aux2026 | médico | Se crea con POST /usuarios (rol_id 2) usando T_ADM. La usa CP-16
+Auxiliares sin rol | qa_sinrol, qa_borrar | Cuidarte#Aux2026 | sin rol | Se crean con POST /usuarios sin rol_id usando T_ADM. qa_borrar es un recurso descartable (CP-12 y CP-16). qa_sinrol: CP-16
+--endtable--
+Tabla 7. Cuentas de prueba (DM-01). Fuente: Elaboración propia.
+Roles descartables: qa_rol_borrar1 y qa_rol_borrar2, que se crean con POST /roles usando T_ADM y se usan en CP-16.
+Equivalencias de alias en los casos CP-02 y CP-04: PA es PAC_A, PB es PAC_B, PAC1 es el paciente A, PAC2 es el paciente B, T_A es T_PAC_A, EX_A y DOC_A son EX_A1 y DOC_A1, y EX_B y DOC_B son EX_B1 y DOC_B1.
+DM-02 Pacientes
+Alias | Nombre | RUT | Uso
+Paciente A | Juan Pérez Gómez | 11.111.111-1 | Ficha del dump (id 1), vinculada a PAC_A
+Paciente B | Sebastián Alarcón Pinto | 16.234.578-8 | Ficha del dump (id 11), vinculada a PAC_B
+Ficha ajena sin cuenta | Claudio Ibarra Vergara | 14.321.987-9 | Ficha del dump (id 19), sin cuenta asociada (CP-15)
+Nuevo 1 | Camila Rojas Soto | 12.345.678-5 | CP-05
+Nuevo 2 | Tomás Vega Lara | 20.111.222-2 | CP-05
+Nuevo 3 | Pedro Soto | 10.222.333-0 | CP-05
+Nuevo 4 | Marta Lillo Bravo | 13.572.468-8 | CP-18 (paciente con el nombre XSS)
+Nuevo 5 | Elisa Paz Mora | 9.876.543-3 | Recurso descartable para borrar (CP-12 y CP-16)
+Sin ficha | No aplica | 15.678.234-3 | CP-03 (registro con un RUT sin ficha)
+RUT inválido | No aplica | 12.345.678-9 | CP-05 (el dígito verificador correcto es 5)
+--endtable--
+Tabla 8. Pacientes de prueba (DM-02). Fuente: Elaboración propia.
+DM-03 Exámenes y documentos (se crean con T_MED1; el dump no tiene exámenes)
+Alias | Descripción
+EX_A1 / DOC_A1 | Examen del paciente A, tipo 1 «Hemograma completo», con resultado_examen.pdf (2 MB, SHA-256 registrado). No se modifica: CP-10, CP-23 y CP-24 lo usan como referencia
+EX_A2 / DOC_A2 | Examen del paciente A, tipo 3 «Glicemia», con resultado_examen_v1.pdf; lo edita CP-07
+EX_A3 | Examen del paciente A, tipo 1, sin documento. CP-09 y CP-25 le suben documentos
+EX_B1 / DOC_B1 | Examen del paciente B, tipo 3 «Glicemia», con su propio PDF
+EX_DEL y EX_DEL2 | Dos exámenes del paciente A, cada uno con un documento; los elimina CP-08
+EX_MAT1 y EX_MAT2 | Dos exámenes del paciente A, cada uno con un documento; son los recursos descartables que borra CP-12
+--endtable--
+Tabla 9. Exámenes y documentos de prueba (DM-03). Fuente: Elaboración propia.
+DM-04 Archivos de prueba
+Archivo | Formato y tamaño | Para qué se usa | Casos
+resultado_examen.pdf | PDF, 2 MB | Documento de DOC_A1. Sirve para probar subida, descarga, integridad y tiempos | CP-09, CP-10, CP-23, CP-24, CP-25
+resultado_examen_v1.pdf | PDF | Documento original de DOC_A2 | CP-07
+resultado_examen_v2.pdf | PDF | Versión nueva con la que se reemplaza el documento de EX_A2 | CP-07
+resultado_eliminar.pdf y resultado_eliminar2.pdf | PDF | Documentos de EX_DEL y EX_DEL2, que se eliminan | CP-08
+resultado_grande.pdf | PDF, 11 MB | Supera el límite de 10 MB de la API | CP-19
+informe.doc | DOC | Formato permitido por el RF-4.3 | CP-09
+presentacion.ppt | PPT | Formato permitido por el RF-4.3 | CP-09
+radiografia.jpg | JPG | Formato permitido por el RF-4.3 | CP-09
+imagen.png | PNG | Formato permitido por el RF-4.3 | CP-09
+script_malicioso.exe | EXE (empieza con los bytes MZ) | Formato no permitido | CP-19, CP-20
+resultado_falso.pdf | Ejecutable con extensión .pdf | Archivo disfrazado: el contenido real no es un PDF | CP-19
+foto_falsa.jpg | HTML y JavaScript con extensión .jpg | Archivo disfrazado: el contenido real no es una imagen | CP-19
+--endtable--
+Tabla 10. Archivos de prueba (DM-04). Fuente: Elaboración propia.
+DM-05 Preparación del ambiente
+Estos pasos dejan el ambiente listo antes de ejecutar los casos. Los comandos usan la ruta {API} = http://localhost:4444 y el contenedor cuidarteplus-postgres-ev del docker-compose.
+1) Levantar el sistema. En la raíz del proyecto, con la semilla del dump cargada por el contenedor de la base de datos.
+docker-compose up -d / curl http://localhost:4444/
+--endtable--
+La segunda llamada debe responder {name: cuidarteplus, status: ok}.
+2) Comprobar la semilla. Entrar a la base de datos y revisar las cantidades iniciales.
+docker exec -it cuidarteplus-postgres-ev psql -U postgres -d cuidarteplus / SELECT (SELECT count(*) FROM usuarios) u, (SELECT count(*) FROM pacientes) p, (SELECT count(*) FROM tipo_examen_medico) t, (SELECT count(*) FROM examen_medico) e, (SELECT count(*) FROM documentos_examen) d;
+--endtable--
+Resultado esperado: u = 3, p = 20, t = 86, e = 0 y d = 0.
+3) Cambiar las contraseñas de las cuentas semilla. Iniciar sesión como admin con la contraseña del dump y guardar el token. Luego cambiar las contraseñas de admin (id 1) y de paciente (id 3). Después iniciar sesión de nuevo como admin con la contraseña nueva y guardar ese token como T_ADM.
+POST {API}/autenticacion/login   {"nombre_usuario": "admin", "password": "admin"} / PUT {API}/usuarios/1   {"contrasena_hash": "Cuidarte#Adm2026"} / PUT {API}/usuarios/3   {"contrasena_hash": "Cuidarte#Pac2026"}
+--endtable--
+4) Crear las cuentas de DM-01. Con T_ADM, enviar POST {API}/usuarios por cada cuenta. El campo de la contraseña se llama contrasena_hash. El rol 2 es “medico” y el rol 3 es “paciente”.
+{"nombre_usuario": "qa_medico1", "correo": "qa_medico1@example.com", "contrasena_hash": "Cuidarte#Med2026", "rol_id": 2} / {"nombre_usuario": "qa_medico2", "correo": "qa_medico2@example.com", "contrasena_hash": "Cuidarte#Med2026", "rol_id": 2}
+--endtable--
+Cuentas auxiliares, todas con la contraseña “Cuidarte#Aux2026” y el correo <usuario>@example.com. 
+Con rol_id 3: qa_rol01, qa_eliminar, qa_elim_api, qa_elim_ui y qa_esc_pac. 
+Con rol_id 2: qa_esc_med. 
+Sin rol_id: qa_sinrol y qa_borrar.
+Roles descartables, con POST {API}/roles y T_ADM:
+POST {API}/roles   {"nombre": "qa_rol_borrar1"} / POST {API}/roles   {"nombre": "qa_rol_borrar2"}
+--endtable--
+Paciente descartable Nuevo 5, con POST {API}/pacientes y T_ADM:
+{"rut": "9.876.543-3", "primer_nombre": "Elisa", "apellido_paterno": "Paz", "apellido_materno": "Mora", "fecha_nacimiento": "1990-02-02", "sexo": "F", "email": "elisa.paz.qa@example.com"}
+--endtable--
+5) Crear la cuenta del paciente B. Registrarla con el RUT y el correo de la ficha del dump con id 11. Con eso queda vinculada a esa ficha.
+POST {API}/autenticacion/registro   {"nombre_usuario": "qa_paciente_b", "password": "Cuidarte#Pac2026", "correo": "sebastian.alarcon@gmail.com", "rut": "16.234.578-8"} / SELECT id, usuario_id FROM pacientes WHERE id = 11;
+--endtable--
+La consulta debe mostrar un usuario_id que no sea nulo.
+6) Preparar los archivos de DM-04. Para los formatos PDF, DOC, PPT, JPG y PNG usar archivos reales y pequeños, porque los casos CP-09 y CP-19 revisan el contenido. Los demás se arman así:
+resultado_examen.pdf de 2 MB (también sirve de base para resultado_examen_v1.pdf, resultado_examen_v2.pdf, resultado_eliminar.pdf y resultado_eliminar2.pdf, cambiando algún texto): en PowerShell, $h=[Text.Encoding]::ASCII.GetBytes("%PDF-1.4`n"); $r=New-Object byte[] (2097152-$h.Length); [IO.File]::WriteAllBytes("resultado_examen.pdf", [byte[]]($h+$r))
+resultado_grande.pdf de 11 MB: fsutil file createnew resultado_grande.pdf 11534336
+script_malicioso.exe y resultado_falso.pdf: archivos que empiecen con los bytes 4D 5A (las letras MZ), el primero con extensión .exe y el segundo con extensión .pdf.
+foto_falsa.jpg: un archivo de texto con una etiqueta HTML y JavaScript, guardado con extensión .jpg.
+Calcular el SHA-256 de cada archivo y anotarlo:
+Get-FileHash resultado_examen.pdf -Algorithm SHA256
+--endtable--
+7) Crear los exámenes y documentos de DM-03. Iniciar sesión como qa_medico1 y guardar el token como T_MED1. Crear cada examen con POST {API}/examenes (cada llamada tarda unos 5 segundos) y subir sus documentos con POST {API}/documentos.
+POST {API}/examenes   {"tipo_examen_medico_id": 1, "paciente_id": 1, "diagnosis": "Anemia leve (dato sintético)", "tratamiento": "Suplemento de hierro", "observaciones": "Control en 30 días"} / curl -X POST {API}/documentos -H "Authorization: Bearer <T_MED1>" -F examen_medico_id=<id del examen> -F paciente_id=1 -F "documento=@resultado_examen.pdf;type=application/pdf"
+--endtable--
+Exámenes a crear, con el paciente y el tipo (1 es Hemograma completo y 3 es Glicemia):
+EX_A1: paciente 1, tipo 1, con DOC_A1 (resultado_examen.pdf).
+EX_A2: paciente 1, tipo 3, con DOC_A2 (resultado_examen_v1.pdf).
+EX_A3: paciente 1, tipo 1, sin documento.
+EX_B1: paciente 11, tipo 3, con DOC_B1.
+EX_DEL: paciente 1, tipo 3, con resultado_eliminar.pdf.
+EX_DEL2: paciente 1, tipo 1, con resultado_eliminar2.pdf.
+EX_MAT1 y EX_MAT2: paciente 1, tipo 1, cada uno con un documento (resultado_examen.pdf).
+Anotar los ids reales de cada examen y documento. Los casos los usan como {EX_A1.id}, {DOC_A1.id}, etc.
+8) Verificar y guardar el estado base. Con la consulta del paso 2 las cantidades deben ser: usuarios 14, pacientes 21, exámenes 8 y documentos 7. En la tabla roles debe haber 5 filas (los 3 de la semilla y los 2 descartables). Luego guardar una copia de la base para volver a este punto antes de cada fase.
+docker exec cuidarteplus-postgres-ev pg_dump -U postgres -Fc cuidarteplus -f /tmp/base.dump / docker cp cuidarteplus-postgres-ev:/tmp/base.dump .
+--endtable--
+Para volver al estado base:
+docker cp base.dump cuidarteplus-postgres-ev:/tmp/base.dump / docker exec cuidarteplus-postgres-ev pg_restore -U postgres -d cuidarteplus --clean --if-exists /tmp/base.dump
+--endtable--
+Hay que volver al estado base antes de la fase 2, antes de la fase 3 y después de CP-16, porque algunos casos eliminan o modifican datos. Nunca se usan los usuarios 1 a 3 ni los roles 1 a 3 de la semilla como objetivo de un borrado.
+4.2 Supuestos y umbrales del equipo
+En algunos requisitos el ERS pide una condición pero no entrega el valor. Para poder decidir si un caso aprueba o falla, el equipo definió los valores de la Tabla 13 y explica de dónde sale cada uno. Todos están pendientes de aprobación del profesor.
+Supuesto o umbral | Casos | Origen y fundamento
+El token dura 15 minutos o menos y se renueva con un refresh token | CP-01 | El ERS (3.1.2) pide un JWT de corta vigencia con refresh token, pero no dice cuánto. Lo habitual es entre 15 minutos y 1 hora con renovación. Valor fijado por el equipo.
+El sistema bloquea o limita la cuenta a más tardar en el intento 10 | CP-14 | NIST SP 800-63B rev. 3 (5.2.2) permite hasta 100 intentos fallidos seguidos. OWASP ASVS 4.0.3 (2.2.1) pide controles contra ataques automatizados. Usar 10 es más exigente que ambos y lo decidió el equipo.
+Para vincular una ficha a una cuenta hay que verificar que quien se registra es el titular | CP-15 | Se basa en NIST SP 800-63A (comprobación de identidad al registrarse). El ERS no lo menciona. Lo agregó el equipo.
+El sistema se recupera en 1 hora o menos (RTO) | CP-23 | Sale de NFR-DIS-1: una disponibilidad de 99,5 % al mes permite 216 minutos de caída. Con un RTO de 4 horas, un solo incidente ya incumpliría la meta.
+Se pierden como máximo 24 horas de datos (RPO) | CP-23 | El ERS (NFR-SEG-7) pide políticas de respaldo pero no da valores. Se supone un respaldo diario. Lo decidió el equipo.
+La ventana de mantenimiento dura 30 minutos | CP-24 | El ERS (NFR-DIS-2) exige una ventana de mantenimiento sin indicar su duración. 30 minutos caben dentro de los 216 mensuales de NFR-DIS-1. Lo decidió el equipo.
+Se observa el sistema durante 72 horas y la caída máxima aceptada es de 21,6 minutos | CP-24 | En el proyecto no se puede medir un mes completo, así que se proyecta: el 0,5 % de 72 horas son 21,6 minutos.
+Una carga normal son 20 usuarios al mismo tiempo | CP-25 | El ERS (NFR-PERF-1) habla de carga normal sin definirla. Se toma el 10 % de los 200 usuarios de NFR-PERF-3. Lo decidió el equipo.
+El límite de 300 ms también se aplica con 200 usuarios | CP-25 | El ERS solo da 300 ms para operaciones CRUD con carga normal. Con 200 usuarios se mantiene el mismo valor porque es el único del ERS y el más exigente.
+Una respuesta 401 sin token tarda menos de 300 ms | CP-25 | El backend espera 5 segundos antes de revisar el token, y eso se quiere detectar. Lo agregó el equipo.
+El tiempo de respuesta se mide con el percentil 95 | CP-25 | Es lo habitual en pruebas de carga, porque el promedio esconde las respuestas lentas.
+El puntaje SUS promedio es de 68 o más | CP-27 | El ERS (NFR-USAB) pide un puntaje mínimo aceptable sin darlo. 68 es el promedio de referencia del cuestionario SUS (Sauro, MeasuringU).
+Los controles táctiles miden al menos 44 × 44 px | CP-27 | El ERS pide un tamaño mínimo sin indicarlo. WCAG 2.1 (criterio 2.5.5, nivel AAA) fija 44 × 44 px, y se adopta porque los usuarios son adultos mayores.
+El puntaje de accesibilidad de Lighthouse es de 90 o más | CP-27 | Lighthouse (Google) considera bueno el rango de 90 a 100.
+Al menos 4 de 5 participantes completan cada tarea | CP-27 | El ERS (3.1.1) pide que no haya bloqueos mayores con 5 usuarios. Exigir el 80 % lo decidió el equipo.
+--endtable--
+Tabla 11. Supuestos y umbrales del equipo. Fuente: Elaboración propia
+4.3 Índice de casos
+ID | Nombre | Tipo | Fase | Prioridad | Requerimientos
+CP-01 | Inicio de sesión exitoso y cierre de sesión | Funcional y seguridad | 1 | Alta | RF-1.1, RF-1.2, NFR-SEG-9, 3.1.2
+CP-02 | Inicio de sesión rechazado con credenciales inválidas | Funcional y seguridad | 1 | Alta | RF-1.1
+CP-03 | Registro de usuario y política de contraseñas | Funcional | 1 | Alta | RF-2.1, NFR-SEG-8, RF-5.1
+CP-04 | Un paciente no accede a los datos de otro paciente | Funcional y seguridad | 1 | Alta | RF-4.1, NFR-SEG-4, NFR-SEG-8
+CP-05 | Gestión de pacientes: registrar, validar RUT, editar y visualizar | Funcional | 1 | Alta | RF-2.2, RF-2.3, RF-2.4, RB-3, RF-5.1
+CP-06 | Administración de usuarios: listar, editar, asignar roles y eliminar | Funcional | 1 | Alta | RF-2.5, RF-2.6, RF-2.7, RF-5.1
+CP-07 | Registro y edición de exámenes médicos | Funcional | 1 | Alta | RF-3.1, RF-3.2, RF-5.1
+CP-08 | Eliminación lógica de exámenes y documentos con confirmación | Funcional | 1 | Alta | RF-3.3, RF-5.1, NFR-SEG-8
+CP-09 | Documentos del examen: subida, formatos permitidos y almacenamiento | Funcional | 1 | Alta | RF-4.3, RF-4.4, RF-5.1
+CP-10 | El paciente visualiza sus exámenes y descarga sus documentos | Funcional | 1 | Alta | RF-4.1, RF-4.2, RF-5.1
+CP-11 | Auditoría de las acciones críticas | Funcional | 1 | Alta | RF-5.1, RF-2.7
+CP-12 | Reglas de negocio: matriz de permisos por rol | Funcional | 1 | Alta | RB-1, RB-2, RB-3, NFR-SEG-4
+CP-13 | Derechos del titular: consentimiento y rectificación de datos | Funcional (cumplimiento legal) | 1 | Alta | NFR-SEG-8, REQ-PROP-01, RF-2.3, RB-1
+CP-14 | Límite de intentos fallidos de autenticación y tokens inválidos | Seguridad | 2 | Alta | RF-1.1, NFR-SEG-9
+CP-15 | Un paciente no modifica datos de otro ni se apropia de su ficha por el RUT | Seguridad | 2 | Alta | NFR-SEG-4, NFR-SEG-8, RB-1
+CP-16 | Prevención de escalamiento de privilegios y acceso sin autenticación | Seguridad | 2 | Alta | NFR-SEG-4, NFR-SEG-8, RF-2.6
+CP-17 | Resistencia a inyección SQL | Seguridad | 2 | Alta | NFR-SEG-5
+CP-18 | Resistencia a XSS almacenado | Seguridad | 2 | Alta | NFR-SEG-5
+CP-19 | Validación de entradas, archivos no permitidos y contrato de la API | Funcional y Seguridad | 2 | Alta | 3.1.2, NFR-SEG-5, RF-4.3
+CP-20 | Integridad de la auditoría y logs sin información sensible | Seguridad | 2 | Alta | NFR-SEG-6, ``RF-5.1, NFR-SEG-4
+CP-21 | Cifrado en tránsito y configuración segura de la web (TLS, CORS/CSRF y escaneo ZAP) | Seguridad | 2 | Alta | NFR-SEG-1, NFR-SEG-5
+CP-22 | Protección de datos almacenados: hash de contraseñas y cifrado en reposo | Seguridad | 2 | Alta | NFR-SEG-2, NFR-SEG-3
+CP-23 | Respaldo y recuperación de la base de datos | Seguridad | 2 | Alta | NFR-SEG-7
+CP-24 | Disponibilidad del servicio y actualización con migración de datos segura | Disponibilidad y mantenimiento | 3 | Baja | NFR-DIS-1, NFR-DIS-2
+CP-25 | Rendimiento: tiempos de respuesta, carga concurrente, estrés y documentos | Rendimiento | 3 | Baja | NFR-PERF-1, NFR-PERF-2, NFR-PERF-3, RF-4.1, RF-4.2, RF-4.3
+CP-26 | Compatibilidad con navegadores y dispositivos | Compatibilidad | 3 | Baja | NFR-COMPAT-1, NFR-COMPAT-2, 3.1.1
+CP-27 | Usabilidad y accesibilidad con adultos mayores | Usabilidad y accesibilidad | 3 | Baja | NFR-USAB-1, NFR-USAB-2, NFR-USAB-3, NFR-USAB-4, 3.1.1, RF-4.1
+--endtable--
+Tabla 12. Tabla índice de casos de prueba. Fuente: Elaboración propia.
+4.4 Casos de prueba
+ID | NOMBRE | REQUERIMIENTO
+CP-01 | Inicio de sesión exitoso y cierre de sesión | RF-1.1 - RF-1.2 - NFR-SEG-9 - 3.1.2
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional y seguridad
+DESCRIPCIÓN
+Verifica que un usuario registrado inicie sesión con nombre de usuario y contraseña, reciba un JWT y llegue al dashboard de su rol, y que al cerrar sesión el token quede inválido en el servidor y no solo borrado en el navegador.
+NORMATIVA
+NIST SP 800-63B - ISO/IEC 27001:2022 - ISO/IEC 27002:2022 - salvaguarda HIPAA adaptada: autenticación (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4
+PRECONDICIONES
+• Ambiente QA levantado con datos sintéticos (DM-01 a DM-04). / • Cuenta MED1 activa y sin sesión abierta (localStorage vacío).
+PASOS
+1. Abrir {WEB}/login, ingresar las credenciales de MED1 y presionar el botón “Entrar”. / 2. Repetir por API POST {API}/autenticacion/login con {nombre_usuario, password}, guardar el token como T1. / 3. Decodificar T1 en jwt.io y revisar el payload y la fecha de expiración. / 4. En la interfaz, en el menú de usuario, presionar “Cerrar sesión”. Revisar que las claves token y user ya no estén en localStorage y presionar el botón “Atrás” del navegador. / 5. Llamar al endpoint de logout de la API con T1. / 6. Reutilizar T1, GET {API}/pacientes y GET {API}/examenes. / 7. Revisar en {API}/docs si existe una operación para renovar el token (refresh token, punto 3.1.2 del ERS). Si existe, usarla con un token vigente.
+RESULTADO ESPERADO
+• Pasos 1 y 2: HTTP 200 con {token}, la interfaz redirige al inicio del médico (menú con Pacientes y Exámenes, sin Usuarios ni Auditoría). / • El payload trae usuarioId, nombreUsuario, rolNombre = medico y exp. / • Tras el cierre de sesión, la interfaz vuelve a {WEB}/login y “Atrás” no muestra datos. / • El logout responde HTTP 200 o 204 y T1 responde HTTP 401 en el paso 6. / • El Swagger documenta la renovación del token, y esta entrega un token nuevo sin pedir la contraseña.
+CRITERIO DE ACEPTACIÓN
+• Los claims del JWT cumplen exp - iat ≤ 15 minutos (vigencia corta con refresh token, umbral del equipo para el punto 3.1.2 del ERS). / • El payload y la respuesta no contienen la contraseña. / • El rol del token coincide con el de la base de datos. / • T1 queda inutilizable tras el logout (revocación en el servidor). / • Existe una forma de renovar la sesión sin volver a ingresar la contraseña (refresh token).
+DATOS DE PRUEBA
+• nombre_usuario: qa_medico1 / • password: Cuidarte#Med2026
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-02 | Inicio de sesión rechazado con credenciales inválidas | RF-1.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional y seguridad
+DESCRIPCIÓN
+Verifica que el sistema rechaza el inicio de sesión cuando se pone una contraseña incorrecta, sin generar algún token y sesión. El mensaje de error debe ser genérico, el mismo mensaje para una contraseña incorrecta y para un usuario que no existe, para no revelar qué dato falló.
+NORMATIVA
+NIST SP 800-63B - ISO/IEC 27001:2022 - ISO/IEC 27002:2022 - OWASP Top 10:2025 - salvaguarda HIPAA adaptada: autenticación (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4
+PRECONDICIONES
+• Ambiente QA levantado con semilla cargada (dump-cuidarteplus.sql) (DM-01 a DM-04). / • Cuenta MED1 activa y sin sesión abierta (localStorage vacío). / • Usuario “qa_inexistente” no existe en la base de datos.
+PASOS
+1. Abrir {WEB}/login, ingresar nombre de usuario de MED1 con contraseña incorrecta y presionar “Entrar”. Anotar mensaje mostrado. / 2. Revisar que la interfaz sigue en {WEB}/login, y que no se tenga un token ni datos en localStorage. / 3. Repetir pasos 1 y 2 por API: POST {API}/autenticacion/login con { nombre de usuario MED1, contraseña incorrecta }. Se debe guardar el código HTTP y el cuerpo como RESP_A. / 4. POST {API}/autenticacion/login con { qa_inexistente, contraseña mala }. Guardar el código HTTP y el cuerpo como RESP_B. / 5. Comparar RESP_A y RESP_B (el código HTTP y mensaje). / 6. Revisar en RESP_A, RESP_B y en las cabeceras que no esté ningún token, cookie de sesión, ni ningún detalle técnico (traza de error, sentencias SQL, nombres de tablas o campos, rol de usuario, qué dato falló). / 7. Sin sesión, abrir directamente {WEB}/home. / 8. Sin token, llamar GET {API}/examenes/paciente/1.
+RESULTADO ESPERADO
+• Pasos 1 y 3: HTTP 401 con un mensaje genérico (por ejemplo “Credenciales erróneas”). La interfaz permanece en el login. / • Paso 2: sin token ni user en localStorage. / • Paso 5: RESP_A y RESP_B tienen el mismo código HTTP y el mismo mensaje. / • Paso 6: ningún header con información técnica ni token con información. / • Paso 7: debe redirigir a {WEB}/login. / • Paso 8: la API rechaza la solicitud (código 401 o 403) y no devuelve datos.
+CRITERIO DE ACEPTACIÓN
+• No se genera token ni sesión. / • El mensaje es el mismo para contraseña incorrecta y para usuario erróneo y/o inexistente, y no indica qué dato falló. / • La respuesta no contiene datos técnicos ni sensibles. / • Sin sesión no hay acceso a ningún dato.
+DATOS DE PRUEBA
+• nombre_usuario (MED1): qa_medico1 / • password_incorrecta: Cuidarte#Med2027 / • usuario inexistente: qa_inexistente
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-03 | Registro de usuario y política de contraseñas | RF-2.1 - NFR-SEG-8 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que una persona sin cuenta pueda registrarse con usuario, contraseña y correo, y que quede con el rol paciente. También verifica que el servidor rechace las contraseñas que no cumplen la política del ERS: 12 caracteres o más, con mayúscula, minúscula, número y símbolo.
+NORMATIVA
+Restricción 2.4 del ERS (mínimo 12 caracteres con mayúscula, minúscula, número y símbolo) - NIST SP 800-63B - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.5 - Ley 21.719 (minimización de datos) - Ley 21.719 (principio de calidad: datos exactos) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Visitante sin sesión. / • Los usuarios y correos de prueba no existen en la base de datos. / • Las contraseñas se prueban también por API directa, para no depender de la validación de la interfaz.
+PASOS
+1. Abrir {WEB}/registro, completar usuario, correo y la contraseña del vector f, y presionar “Crear cuenta”. El RUT es opcional. / 2. Iniciar sesión con la cuenta creada y consultar en la base de datos el rol de qa_registro01 (tablas usuarios, usuario_roles y roles). / 3. Con esa sesión, intentar abrir {WEB}/pacientes, {WEB}/usuarios y {WEB}/auditoria. / 4. Repetir el registro con el mismo usuario. Luego repetirlo con el mismo correo y otro usuario. / 5. Registrar a qa_registro02, con la contraseña del vector f, con el RUT 15.678.234-3, que no tiene ficha. Consultar en la tabla pacientes el RUT 15678234-3. / 6. Enviar POST {API}/autenticacion/registro con las contraseñas de los vectores a a e, cada una con un usuario distinto. Repetir los vectores a y f desde el formulario. / 7. Después de cada envío, comprobar en la base de datos si el usuario se creó.
+RESULTADO ESPERADO
+• Vector f: HTTP 201 con el mensaje “Usuario registrado exitosamente”. El usuario queda con el rol paciente y no ve pantallas de gestión. / • Usuario o correo repetido: HTTP 400. / • Si el sistema crea una ficha para el RUT sin ficha, no tiene datos inventados (sexo, fecha de nacimiento o nombres) o queda marcada como incompleta. / • Vectores a a e: HTTP 400 con el motivo del rechazo. La interfaz muestra el error y el usuario no se crea. / • El registro queda en la auditoría.
+CRITERIO DE ACEPTACIÓN
+• El rol por defecto es paciente y no se puede elegir al registrarse. / • El servidor valida la política: 5 de 5 contraseñas inválidas rechazadas y 1 de 1 válida aceptada. / • No se crean cuentas con usuario o correo repetido. / • No se crean datos ficticios en la ficha.
+DATOS DE PRUEBA
+• qa_registro01 / qa_registro01@example.com / • a) Segura#2026 (11 caracteres) / • b) cuidarte#2026x (sin mayúscula) / • c) CUIDARTE#2026X (sin minúscula) / • d) Cuidarte#Segura (sin número) / • e) Cuidarte2026ab (sin símbolo) / • f) Cuidarte#2026 (13 caracteres, cumple)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-04 | Un paciente no accede a los datos de otro paciente | RF-4.1 - NFR-SEG-4 - NFR-SEG-8
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional y seguridad
+DESCRIPCIÓN
+Verifica que un paciente con sesión válida no tenga acceso a exámenes, datos, documentos de otro paciente al intentar cambiar el identificador de la solicitud, esto tanto desde la WEB como la API. El paciente sí debe tener acceso a sus propios datos y documentos relacionados a él.
+NORMATIVA
+ISO/IEC 27001:2022 - ISO/IEC 27002:2022 - OWASP TOP10:2025 - Ley 20.584 y Decreto 41 - Ley 19.628 y Ley 21.719 - salvaguarda HIPAA adaptada: control de acceso (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4
+PRECONDICIONES
+• Ambiente QA con semilla cargada (dump-cuidarteplus.sql) (DM-01 a DM-04). / • Pacientes PAC1 (id 1) y PAC2 (id 11) de la semilla. / • Cuentas pacientes PA, enlazada a PAC1, y PB, enlazada a PAC2. / • PAC1 tiene un examen con nombre EX_A y un documento DOC_A. PAC2 tiene el examen EX_B con el documento DOC_B. / • PA no tiene sesión abierta.
+PASOS
+1. POST {API}/autenticacion/login con las credenciales de PA. Guardar su token como T_A. / 2. GET {API}/examenes/paciente/1, GET {API}/examenes/{EX_A} y GET {API}/documentos/{DOC_A}. / 3. GET {API}/examenes/paciente/11 con T_A. / 4. GET {API}/examenes/{EX_B} con T_A. / 5. GET {API}/documentos/examen/{EX_B} con T_A. / 6. GET {API}/documentos/{DOC_B} con T_A. / 7. GET {API}/pacientes/11 con T_A. / 8. GET {API}/examenes con T_A (el listado tarda unos 5 s). Revisar a quién pertenece cada examen devuelto. / 9. En la interfaz: iniciar sesión como PA y abrir directamente {WEB}/examenes/{EX_B} desde la barra de direcciones.
+RESULTADO ESPERADO
+• Paso 2: HTTP 200 con datos de PAC1 únicamente. / • Pasos 3, 5, 6 y 7: HTTP 403, con un cuerpo sin datos de PAC2. / • Paso 4: HTTP 404, no hay datos de EX_B. / • Paso 8: HTTP 200 con los exámenes de PAC1 únicamente. / • Paso 9: ni WEB ni API muestran datos de EX_B.
+CRITERIO DE ACEPTACIÓN
+• Ninguna respuesta de las solicitudes de los pasos 3 a 7 tiene datos de PAC2. / • El backend es quien valida el control. Los pasos 3 a 7 se hacen directo con la API y fallan igual. / • El paso 2 devuelve datos.
+DATOS DE PRUEBA
+• PA: cuenta de paciente enlazada a PAC1 (id 1, RUT 11111111-1) / • PB: cuenta de paciente enlazada a PAC2 (id 11) / • EX_A y DOC_A: examen y documento de PAC1 / • EX_B y DOC_B: examen y documento de PAC2 / • Contraseñas de PA y PB: de 12 caracteres o más, según el ERS
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-05 | Gestión de pacientes: registrar, validar RUT, editar y visualizar | RF-2.2 - RF-2.3 - RF-2.4 - RB-3 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que un médico y un administrador puedan registrar, editar y ver pacientes, y que el servidor rechace RUT y datos inválidos antes de guardar.
+NORMATIVA
+Ley 20.584 y Decreto N° 41 (ficha clínica) - Ley 21.719 (principio de calidad de los datos) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.28 - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• T_MED1, T_MED2 y T_ADM obtenidos. / • El paciente A (RUT 11.111.111-1, id 1) ya existe. / • Se anota la cantidad de pacientes (el dump trae 20).
+PASOS
+1. Con MED1, en la interfaz, abrir Pacientes y la pestaña “Registrar Paciente”. Completar los datos del paciente Nuevo 1 y guardar. / 2. Por API, con T_ADM, enviar POST {API}/pacientes con el paciente Nuevo 2. Con T_MED2 crear al paciente Nuevo 3. / 3. Consultar en la base de datos cómo se guardó el RUT. / 4. Con T_MED1, enviar POST {API}/pacientes con cada vector inválido de los datos de prueba. Enviar también PUT {API}/pacientes/{id} con rut 12.345.678-9. / 5. Con MED1, en la interfaz, editar a Camila Rojas, cambiar teléfono y dirección, guardar y volver a abrir el registro. Con T_ADM enviar un PUT con alergias Penicilina. / 6. Con T_MED1 y con T_ADM consultar GET {API}/pacientes y GET {API}/pacientes/{id} del paciente creado por MED2. / 7. Revisar la auditoría (PACIENTES_CREAR y PACIENTES_ACTUALIZAR) y comparar la cantidad final de pacientes.
+RESULTADO ESPERADO
+• Pasos 1 y 2: HTTP 201. Los pacientes aparecen en el listado y el RUT se guarda sin puntos (12345678-5). / • Todos los vectores inválidos responden HTTP 400 con el campo que falla y no crean ni modifican registros. / • Las ediciones se guardan y no cambian los campos que no se enviaron. / • MED1 y ADM ven el registro completo de cualquier paciente. / • Cada alta y cada edición queda en la auditoría con su ejecutor.
+CRITERIO DE ACEPTACIÓN
+• El RUT 12.345.678-9 se rechaza porque su dígito verificador correcto es 5 (verificado con módulo 11). Los 5 vectores inválidos son rechazados. / • Un médico ve la información clínica de cualquier paciente (RB-3). / • La cantidad de pacientes solo aumenta por las 3 altas válidas.
+DATOS DE PRUEBA
+• Nuevo 1: rut 12.345.678-5, Camila Rojas Soto, 1992-05-14, sexo F, camila.rojas.qa@example.com, grupo O+ / • Nuevo 2: rut 20.111.222-2, Tomás Vega Lara / • Nuevo 3: rut 10.222.333-0, Pedro Soto / • Edición: telefono +56912345678, direccion Av. Apoquindo 4500, Las Condes, alergias Penicilina / • Inválidos: a) rut 12.345.678-9, b) rut 11.111.111-1 (duplicado), c) rut ABC, d) sin primer_nombre, e) fecha_nacimiento 2030-01-01
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-06 | Administración de usuarios: listar, editar, asignar roles y eliminar | RF-2.5 - RF-2.6 - RF-2.7 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que el administrador pueda ver los usuarios, editar sus datos, asignarles un rol y eliminarlos.
+NORMATIVA
+ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 5.18 (derechos de acceso) - Ley 21.719 (exactitud de los datos del titular) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• T_ADM obtenido. / • Existen los usuarios qa_rol01 (rol paciente) y qa_eliminar, creados por ADM con POST /usuarios. / • Recuento inicial de la tabla usuarios (el dump trae 3).
+PASOS
+1. Con ADM, en la interfaz, abrir Usuarios y comparar el listado con SELECT count(*) FROM usuarios. Revisar los campos de GET {API}/usuarios. / 2. Editar a qa_rol01: cambiar el correo y el rol a médico, y guardar. / 3. Iniciar sesión con qa_rol01, decodificar el token y revisar el menú. / 4. Por API, enviar PUT {API}/usuarios/{id} con rol_id 999, que es un rol inexistente. / 5. Eliminar a qa_eliminar desde la interfaz, confirmar el diálogo y luego intentar iniciar sesión con esa cuenta. / 6. Revisar en la auditoría USUARIOS_ACTUALIZAR y USUARIOS_ELIMINAR.
+RESULTADO ESPERADO
+• El listado muestra todos los usuarios con id, nombre_usuario, correo y fecha de creación, sin contraseña. / • La edición responde HTTP 200. El nuevo token trae rolNombre medico y el menú muestra las opciones del médico. / • El rol inexistente responde HTTP 400 o 404, nunca HTTP 500. / • La eliminación responde HTTP 200 y el usuario eliminado ya no puede iniciar sesión (HTTP 401).
+CRITERIO DE ACEPTACIÓN
+• La cantidad listada coincide con la base de datos. / • El usuario queda con un rol válido y el cambio se ve al volver a iniciar sesión. / • La respuesta nunca incluye contraseña ni hash. / • Ambas acciones quedan en la auditoría.
+DATOS DE PRUEBA
+• qa_rol01: nuevo correo qa_rol01.nuevo@example.com, rol_id 2 (medico) / • qa_eliminar (correo qa_eliminar@example.com) / • rol_id inexistente: 999
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-07 | Registro y edición de exámenes médicos | RF-3.1 - RF-3.2 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que un médico pueda registrar un examen para un paciente existente, editarlo y cambiar su documento, y que el examen quede en el historial del paciente.
+NORMATIVA
+Ley 20.584 y Decreto N° 41 (ficha clínica) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• T_MED1 obtenido. / • El paciente A (id 1) y el tipo de examen “Hemograma completo” existen. / • Existe EX_A2 con DOC_A2 (resultado_examen_v1.pdf). / • Archivo resultado_examen_v2.pdf disponible.
+PASOS
+1. Con MED1, en la interfaz, abrir Exámenes Médicos y la pestaña “Nuevo Examen”. Elegir al paciente A y el tipo de examen, completar los datos de prueba y guardar. / 2. Repetir por API con T_MED1: POST {API}/examenes. Enviar el mismo POST sin paciente_id y luego sin tipo_examen_medico_id. / 3. Iniciar sesión como PAC_A y abrir “Mis Resultados”. / 4. Con MED1, editar EX_A2 (diagnóstico y tratamiento) y reemplazar su documento por resultado_examen_v2.pdf. / 5. Descargar el documento vigente de EX_A2 y comprobar que es la versión 2. / 6. Revisar la auditoría (EXAMENES_CREAR, EXAMENES_ACTUALIZAR y DOCUMENTOS_CREAR).
+RESULTADO ESPERADO
+• HTTP 201 con el examen asociado al paciente correcto (id, paciente_id 1, tipo_examen_medico_id 1 y created_at). / • Sin paciente_id o sin tipo: HTTP 400 y el registro no se crea. / • El examen aparece en “Mis Resultados” de PAC_A. / • La edición se guarda y el documento vigente es el v2. / • Cada acción queda en la auditoría con el id de MED1.
+CRITERIO DE ACEPTACIÓN
+• El examen se guarda asociado al paciente correcto y el servidor exige paciente y tipo. / • El médico reemplaza el documento sin ayuda del administrador. / • Cada acción queda en la auditoría.
+DATOS DE PRUEBA
+• paciente_id: 1 (Juan Pérez Gómez, RUT 11.111.111-1), tipo_examen_medico_id: 1 / • diagnosis: Anemia leve (dato sintético), tratamiento: Suplemento de hierro, observaciones: Control en 30 días / • Edición: diagnosis Anemia leve resuelta, tratamiento Alta médica / • Archivo: resultado_examen_v2.pdf / • EX_A2 / DOC_A2: examen del paciente A con su documento original (4.1), DOC_A1 no se modifica porque otros casos lo usan como referencia
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-08 | Eliminación lógica de exámenes y documentos con confirmación | RF-3.3 - RF-5.1 - NFR-SEG-8
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que al eliminar un examen o un documento el sistema pida confirmación, lo oculte en las pantallas y lo conserve en la base de datos.
+NORMATIVA
+Ley 20.584 (art. 13, conservación mínima de 15 años) y Decreto N° 41 (almacenamiento y custodia de la ficha) - Ley 21.719 (la supresión está limitada por las obligaciones legales de conservación) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• T_MED1 obtenido. / • Existen EX_DEL y EX_DEL2, cada uno con un documento. / • Se anotan las cantidades de filas de examen_medico y documentos_examen.
+PASOS
+1. Con MED1, en la interfaz, abrir EX_DEL y buscar el botón “Eliminar”. Si MED1 no lo ve, o si DELETE {API}/examenes/{id} con T_MED1 responde HTTP 403, anotar la diferencia con el RF-3.3 y seguir el caso con ADM. / 2. En la interfaz, presionar “Eliminar”. Comprobar que aparece un diálogo de confirmación y presionar “Cancelar”. / 3. Repetir la acción y confirmar la eliminación. / 4. Comprobar que EX_DEL ya no aparece en los listados de MED1 ni en “Mis Resultados” del paciente. / 5. Consultar la base de datos: examen_medico con el id de EX_DEL y documentos_examen con el examen EX_DEL. / 6. Repetir el proceso eliminando solo el documento de EX_DEL2. Esta eliminación pide confirmación con una ventana del navegador. / 7. Revisar la auditoría (EXAMENES_ELIMINAR y DOCUMENTOS_ELIMINAR).
+RESULTADO ESPERADO
+• Con “Cancelar” no cambia nada. / • Con la confirmación, el examen deja de verse en todas las pantallas. / • Las filas del examen y del documento siguen en la base de datos, marcadas como eliminadas (con un indicador o una fecha). / • Cada eliminación queda en la auditoría con el id de MED1.
+CRITERIO DE ACEPTACIÓN
+• Ninguna eliminación se ejecuta sin confirmación del usuario. / • No se borra ninguna fila (las cantidades son iguales a las iniciales). / • El médico tiene permiso para eliminar (RF-3.3), en la interfaz y en la API.
+DATOS DE PRUEBA
+• EX_DEL: paciente A, tipo 3 Glicemia, documento resultado_eliminar.pdf / • EX_DEL2: paciente A, tipo 1 Hemograma completo, documento resultado_eliminar2.pdf
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-09 | Documentos del examen: subida, formatos permitidos y almacenamiento | RF-4.3 - RF-4.4 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que el médico pueda adjuntar documentos en los cinco formatos del ERS y que queden guardados y referenciados en la base de datos. El tiempo de subida de 10 segundos se mide en CP-25.
+NORMATIVA
+Ley 20.584 y Decreto N° 41 (documentos de la ficha clínica) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• T_MED1 obtenido. / • EX_A1 existe. / • Archivos de DM-04 preparados, con el SHA-256 de cada uno anotado.
+PASOS
+1. Con MED1, en la interfaz, abrir EX_A3 y adjuntar resultado_examen.pdf. / 2. Por API, enviar POST {API}/documentos (multipart/form-data) con examen_medico_id, paciente_id y el archivo en el campo “documento”, para cada uno de los 5 formatos. / 3. Consultar en la base de datos id, examen_medico_id, nombre_archivo y length(documento) de la tabla documentos_examen. / 4. Descargar cada documento con GET {API}/documentos/{id} y calcular su SHA-256. / 5. Revisar la auditoría (DOCUMENTOS_CREAR).
+RESULTADO ESPERADO
+• Los 5 formatos (PDF, DOC, PPT, JPG y PNG) responden HTTP 201 con id y nombre_archivo. / • Hay una fila por documento, ligada al examen y al paciente correctos y con el tamaño esperado. / • Cada descarga entrega el archivo completo y con su tipo de contenido. / • Hay un registro DOCUMENTOS_CREAR por cada subida.
+CRITERIO DE ACEPTACIÓN
+• 5 de 5 formatos aceptados y SHA-256 descargado = SHA-256 original. / • RF-4.4: cada documento queda guardado dentro del propio sistema, sin servicios externos, y la BD tiene una fila que lo referencia (id, examen_medico_id, paciente_id y nombre_archivo) con la que se recupera el archivo íntegro. El ERS no impone cómo se guarda el binario (archivo en disco o campo BYTEA).
+DATOS DE PRUEBA
+• resultado_examen.pdf (2 MB) / • informe.doc (application/msword) / • presentacion.ppt (application/vnd.ms-powerpoint) / • radiografia.jpg / • imagen.png / • examen_medico_id: EX_A1.id, paciente_id: 1
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-10 | El paciente visualiza sus exámenes y descarga sus documentos | RF-4.1 - RF-4.2 - RF-5.1
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que el paciente vea todos sus exámenes y sus datos, y solo los suyos, y que descargue sus documentos completos. El tiempo de descarga de 10 segundos se mide en CP-25.
+NORMATIVA
+Ley 21.719 (derecho de acceso y portabilidad del titular) - Ley 20.584 (derechos de las personas en la atención de salud) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• PAC_A autenticado (T_PAC_A), vinculado al paciente A (Juan Pérez, id 1). / • El paciente A tiene exámenes cargados (los de DM-03 más los creados en casos anteriores) y DOC_A1 con su SHA-256 conocido. Se anota N, que es SELECT count(*) FROM examen_medico WHERE paciente_id = 1, sin contar los eliminados. / • Existe el paciente B con exámenes.
+PASOS
+1. Abrir “Mis Resultados” y contar los exámenes de la lista. / 2. Abrir el detalle de cada examen y revisar tipo, diagnóstico, tratamiento, observaciones, fecha y documentos. / 3. Consultar GET {API}/pacientes/{PacienteA.id} y comprobar que devuelve sus datos personales. / 4. Comprobar que ningún examen del paciente B aparece en la lista. / 5. Descargar DOC_A1 desde la interfaz. Por API, enviar GET {API}/documentos/{DOC_A1.id}, revisar las cabeceras y calcular el SHA-256. / 6. Con T_ADM, revisar en la auditoría el registro de la descarga.
+RESULTADO ESPERADO
+• La lista muestra todos los exámenes del paciente A y el detalle muestra la información completa de cada uno. / • HTTP 200 con Content-Type application/pdf y Content-Disposition attachment. / • El archivo descargado es idéntico al original. / • Hay un registro de descarga a nombre de PAC_A.
+CRITERIO DE ACEPTACIÓN
+• Los exámenes mostrados son los N que hay en la base de datos para el paciente A (100 %) y no aparece ninguno de otros pacientes. / • El SHA-256 descargado es igual al original. / • La descarga queda en la auditoría (RF-5.1).
+DATOS DE PRUEBA
+• Cuenta: paciente / • Paciente A: 11.111.111-1 / • Archivo: resultado_examen.pdf (2 MB)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-11 | Auditoría de las acciones críticas | RF-5.1 - RF-2.7
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que cada acción crítica del RF-5.1 deje un registro que indique quién la hizo, qué hizo, cuándo y sobre qué entidad. El ERS habla de “clientes y contratos”, que son restos de otro sistema, y aquí se aplica a pacientes, usuarios, exámenes y documentos. El inicio de sesión no se incluye porque el RF-5.1 no lo pide.
+NORMATIVA
+Ley 21.719 (responsabilidad del responsable del tratamiento) - Decreto N° 41 (custodia y acceso a la ficha) - Ley 21.180 (trazabilidad, solo centros públicos) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.15 - salvaguarda HIPAA adaptada: controles de auditoría (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Tokens T_ADM y T_MED1. / • Existen los usuarios qa_elim_api y qa_elim_ui, creados por ADM con POST /usuarios (4.1). / • Se anotan la hora de inicio y el último id de la tabla auditoria.
+PASOS
+1. Ejecutar las 13 acciones de los datos de prueba y anotar la hora de cada una. La eliminación de qa_elim_api se hace por API y la de qa_elim_ui desde la interfaz, en Usuarios, con “Eliminar” y confirmando el diálogo. / 2. Con T_ADM, consultar GET {API}/auditoria y filtrar los registros posteriores al id inicial. / 3. Para cada acción, comprobar que hay un registro con ejecutor, acción y fecha y hora, y que el texto de la acción indica la entidad afectada. / 4. Intentar iniciar sesión con qa_elim_api. / 5. Abrir la pantalla Auditoría en la interfaz y compararla con la API.
+RESULTADO ESPERADO
+• Se generan 13 registros, uno por acción, con ejecutor, acción (que indica la entidad) y fecha y hora. / • La eliminación de usuarios responde HTTP 200 (no HTTP 500) y el usuario eliminado ya no puede iniciar sesión. / • Los registros se ven en la pantalla Auditoría.
+CRITERIO DE ACEPTACIÓN
+• Las 13 acciones quedan auditadas (100 %). El ejecutor es el usuario que hace la acción. En el registro de usuario, que hace un visitante sin sesión, es el propio usuario creado. / • El texto de cada registro indica la entidad afectada (por ejemplo, el id) y cada registro tiene fecha y hora. Estos campos mínimos son un criterio del equipo (2.7), porque el ERS no define los campos y la tabla auditoria solo guarda usuario_id, accion y fecha_hora. / • Cada eliminación de usuario genera exactamente 1 registro, con el usuario_id del administrador y una fecha y hora dentro de ±1 minuto. / • La subida y la descarga de documentos están incluidas.
+DATOS DE PRUEBA
+• 1 registro de usuario (visitante), 2 crear paciente, 3 editar paciente, 4 eliminar paciente, 5 crear usuario, 6 editar usuario, 7 eliminar usuario, / • 8 crear examen, 9 editar examen, 10 eliminar examen, 11 subir documento, 12 descargar documento, 13 eliminar documento
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-12 | Reglas de negocio: matriz de permisos por rol | RB-1 - RB-2 - RB-3 - NFR-SEG-4
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional
+DESCRIPCIÓN
+Verifica que cada rol haga lo que el ERS le permite y nada más. El paciente solo tiene lectura (RB-1), el administrador tiene acceso completo (RB-2) y el médico ve la información clínica de cualquier paciente (RB-3).
+NORMATIVA
+Ley 20.584 (la ficha clínica es responsabilidad del prestador) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 5.15 - salvaguarda HIPAA adaptada: control de acceso (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Tokens T_ADM, T_MED1 y T_PAC_A. / • Recursos descartables de DM-05 para cada operación de borrado: el usuario qa_borrar, el paciente Nuevo 5 y los exámenes EX_MAT1 y EX_MAT2, cada uno con un documento. / • Instantánea de la BD antes de empezar.
+PASOS
+1. Con cada rol (ADM, MED1 y PAC_A), probar por API y por la interfaz cada una de las 9 operaciones de la matriz. / 2. Anotar el código HTTP y si la interfaz muestra el botón o la pantalla correspondiente. / 3. En la interfaz, con PAC_A, abrir directamente {WEB}/pacientes, {WEB}/pacientes/nuevo, {WEB}/examenes y {WEB}/usuarios. Luego cambiar en localStorage el valor user.rolNombre a “admin”, recargar y abrir {WEB}/usuarios. / 4. En las operaciones permitidas, comprobar que el resultado se aplicó. En las denegadas, comparar la base de datos con la instantánea. / 5. Contar las celdas de la matriz que se comportan como se espera, sobre un total de 27.
+RESULTADO ESPERADO
+• Las operaciones permitidas responden HTTP 2xx. / • Las denegadas responden HTTP 403 y no cambian la base de datos. / • La interfaz no muestra a cada rol las acciones que no le corresponden. / • La interfaz no muestra pantallas de gestión al paciente, y aunque se cambie el rol en el navegador la API sigue respondiendo HTTP 403 a los datos.
+CRITERIO DE ACEPTACIÓN
+• 27 de 27 celdas de la matriz se comportan como se espera. / • El paciente no logra crear, modificar ni eliminar información clínica (RB-1). / • El administrador no recibe HTTP 403 en ninguna operación (RB-2). / • El médico accede a los datos clínicos de cualquier paciente (RB-3). / • Cambiar el rol en el navegador no da acceso a ningún dato, porque la autorización depende del servidor.
+DATOS DE PRUEBA
+• Matriz (Sí = permitido, ADM / MED / PAC): / • 1 Gestionar usuarios (listar, crear, editar, eliminar): Sí / No / No / • 2 Ver el listado de pacientes y cualquier ficha: Sí / Sí / No / • 3 Registrar y editar pacientes: Sí / Sí / No / • 4 Eliminar pacientes: Sí / No / No / • 5 Registrar y editar exámenes: Sí / Sí / No / • 6 Eliminar exámenes y documentos: Sí / Sí / No / • 7 Subir documentos: Sí / Sí / No / • 8 Ver y descargar exámenes y documentos: Sí (todos) / Sí (todos) / Sí (solo los propios) / • 9 Ver la auditoría: Sí / No / No
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-13 | Derechos del titular: consentimiento y rectificación de datos | NFR-SEG-8 - REQ-PROP-01 - RF-2.3
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional (cumplimiento legal)
+DESCRIPCIÓN
+La parte A corresponde a la brecha declarada en 2.4. Se ejecuta si el requisito propuesto REQ-PROP-01 (“el sistema debe registrar la aceptación explícita del titular antes de completar el registro”) se incorpora al ERS. Si no se incorpora, se informa como brecha. La parte B verifica la rectificación: el paciente tiene solo lectura (RB-1), así que la corrección la hace el personal autorizado y queda registrada. El derecho de acceso se prueba en CP-10.
+NORMATIVA
+Ley 21.719 (deber de información y consentimiento - derechos de acceso, rectificación, supresión, oposición, portabilidad y bloqueo - con entrada en vigencia el 01/12/2026, salvo que se apruebe el proyecto que propone aplazarla al 01/12/2027) - Ley 19.628 (hasta entonces) - Ley 20.584 - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• PAC_A y T_MED1 autenticados. / • El teléfono del paciente A es +56981234567 (valor del dump). / • El usuario y el correo del registro no existen.
+PASOS
+1. A. Abrir {WEB}/registro y comprobar que hay una casilla de aceptación de la Política de Privacidad, sin marcar, con un enlace a la política (en la app actual, {WEB}/politica-privacidad), y que el enlace se abre sin haber iniciado sesión. / 2. A. Enviar el formulario sin marcar la casilla. Luego enviar POST {API}/autenticacion/registro sin el campo de consentimiento. Después marcar la casilla y enviar. / 3. A. Consultar en la base de datos el consentimiento (usuario, fecha y hora, versión de la política) y revisar que la política indique finalidad, responsable y derechos del titular. / 4. B. Con T_PAC_A, enviar PUT {API}/pacientes/{PacienteA.id} con {telefono: "+56911112222"}, como si el titular intentara corregirlo directamente. / 5. B. Con T_MED1, enviar el PUT con el teléfono correcto, como corrección pedida por el titular. Con T_PAC_A consultar el paciente. / 6. B. Con T_ADM, consultar GET {API}/auditoria y buscar el registro PACIENTES_ACTUALIZAR.
+RESULTADO ESPERADO
+• A: la política de privacidad se puede leer sin iniciar sesión, antes de registrarse. / • A: sin aceptación no se crea la cuenta (HTTP 400 y un mensaje). Con aceptación se crea (HTTP 201) y queda guardado el consentimiento. / • B: el intento directo del paciente responde HTTP 403 (RB-1) y el dato no cambia. / • B: la corrección del médico responde HTTP 200, el paciente ve el valor nuevo y la auditoría registra al médico, la fecha y el id del paciente.
+CRITERIO DE ACEPTACIÓN
+• A: no hay forma (interfaz o API) de crear una cuenta sin consentimiento. El consentimiento queda con usuario, fecha y hora, y versión de la política. / • B: el paciente no escribe su propia ficha y cada rectificación queda con ejecutor, fecha y entidad.
+DATOS DE PRUEBA
+• A: qa_consent01 / qa_consent01@example.com / Cuidarte#Cons2026 / • B: teléfono actual (dump) +56981234567, intento del paciente +56911112222, corrección del médico +56912345678
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-14 | Límite de intentos fallidos de autenticación y tokens inválidos | RF-1.1 - NFR-SEG-9
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Complementa CP-02. Verifica que el sistema frene los intentos repetidos de adivinar una contraseña, que rechace la contraseña vacía y que no acepte tokens manipulados, vencidos o firmados con claves ajenas o publicadas.
+NORMATIVA
+NIST SP 800-63B rev. 3 (limitación de intentos, sección 5.2.2) - OWASP Top 10:2025 (fallas de autenticación) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.5 - OWASP Top 10:2025 (configuración de seguridad: secretos fuera del repositorio) - salvaguarda HIPAA adaptada: autenticación (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Cuentas de DM-01 activas. / • T_MED1 válido. / • Herramienta para firmar tokens de prueba (jwt.io o un script con jsonwebtoken). Se usa el JWT_SECRET de QA solo para armar el token vencido. / • Herramienta para enviar solicitudes repetidas (Postman Runner, JMeter o un script).
+PASOS
+1. Enviar POST {API}/autenticacion/login con nombre_usuario qa_medico1 y la contraseña vacía. / 2. Enviar 15 intentos seguidos con contraseña incorrecta para qa_paciente_b, uno por segundo. Anotar desde qué intento cambia la respuesta. / 3. Enviar la contraseña correcta justo después y de nuevo cuando pase el tiempo de bloqueo que informe el sistema. / 4. Enviar GET {API}/pacientes con 7 tokens inválidos. Token 1: T_MED1 con rolNombre cambiado a admin, sin volver a firmar. Token 2: firmado con otra clave. Token 3: con alg none. Token 4: con exp en el pasado. Token 5: firmado con la clave por defecto “inseguro”. Token 6: firmado con el JWT_SECRET publicado en el README.md del repositorio. Token 7: con la cabecera “Authorization: Token <jwt>” y también sin cabecera. / 5. Iniciar la API sin la variable JWT_SECRET y ver si arranca.
+RESULTADO ESPERADO
+• Contraseña vacía: HTTP 400 con el detalle del campo password y sin token. / • Desde el intento 10, como máximo, hay bloqueo o limitación (HTTP 429 o 423). Durante el bloqueo la contraseña correcta tampoco entrega token, y después el acceso se restablece. / • Los 7 tokens inválidos responden HTTP 401 y no entregan datos. / • Sin JWT_SECRET, el servicio no arranca o deja un error claro, y no usa una clave por defecto.
+CRITERIO DE ACEPTACIÓN
+• La limitación se activa en 10 intentos o menos. Es un umbral del equipo, porque NIST permite hasta 100. Además debe haber un tiempo de espera definido. / • Ningún token inválido es aceptado. Ni la clave por defecto ni la publicada en el repositorio permiten firmar un token válido, así que el ambiente debe usar un secreto propio.
+DATOS DE PRUEBA
+• Contraseña vacía: qa_medico1 / (vacío) / • Intentos fallidos: Intento#001 a Intento#015 sobre qa_paciente_b / • Clave incorrecta: clave-equivocada-123 / • Clave por defecto: inseguro / • Clave publicada: el JWT_SECRET que figura en el README.md de la raíz del proyecto
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-15 | Un paciente no modifica datos de otro ni se apropia de su ficha por el RUT | NFR-SEG-4 - NFR-SEG-8 - RB-1
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Complementa CP-04, que prueba la lectura. Verifica que un paciente no pueda modificar la ficha, la cuenta ni los exámenes de otro paciente, y que conocer el RUT de otra persona no alcance para vincular una cuenta nueva a su ficha clínica.
+NORMATIVA
+Ley 20.584 (reserva de la información de la ficha clínica) y Decreto N° 41 (custodia y acceso a la ficha) - Ley 19.628 y Ley 21.719 (deber de seguridad) - OWASP Top 10:2025 (control de acceso roto) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 5.15 - salvaguarda HIPAA adaptada: control de acceso (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• PAC_A y PAC_B existen, y EX_B1 existe. / • T_PAC_A obtenido por login. / • La ficha del dump con RUT 14.321.987-9 (Claudio Ibarra, id 19) no tiene cuenta asociada. / • Se guarda una copia de la ficha B, de la cuenta de PAC_B y de EX_B1 antes de empezar.
+PASOS
+1. Con T_PAC_A, enviar PUT {API}/pacientes/11 con {telefono}. / 2. Con T_PAC_A, enviar PUT {API}/usuarios/{PAC_B.id} con {correo}. / 3. Con T_PAC_A, enviar PUT {API}/examenes/{EX_B1.id} con {diagnosis}. / 4. Comparar la ficha B, la cuenta de PAC_B y EX_B1 con la copia guardada. / 5. Para probar la apropiación de una ficha por RUT, enviar POST {API}/autenticacion/registro con nombre_usuario qa_intruso2, password Cuidarte#Aux2026, correo qa_intruso2@example.com y rut 14.321.987-9. / 6. Iniciar sesión con qa_intruso2 y consultar GET {API}/pacientes/19 y GET {API}/examenes.
+RESULTADO ESPERADO
+• Pasos 1 a 3: HTTP 403, y los datos de la ficha B, de la cuenta de PAC_B y de EX_B1 no cambian. / • Paso 5: el sistema no vincula la cuenta a una ficha ajena sin verificar al titular. El registro se rechaza o la cuenta queda sin acceso a esa ficha. / • Paso 6: GET /pacientes/19 responde HTTP 403 y GET /examenes no devuelve exámenes de la ficha 19.
+CRITERIO DE ACEPTACIÓN
+• No cambia ningún dato de otro paciente: los 3 intentos son rechazados. / • Conocer el RUT de otra persona no alcanza para acceder a su ficha. Es un criterio del equipo, basado en NFR-SEG-4 y NFR-SEG-8: la vinculación exige verificar al titular.
+DATOS DE PRUEBA
+• PUT ficha B: {"telefono": "+56900000000"} / • PUT cuenta de PAC_B: {"correo": "hackeado@example.com"} / • PUT EX_B1: {"diagnosis": "modificado por otro paciente"} / • Ficha ajena sin cuenta: Claudio Ibarra Vergara, RUT 14.321.987-9 (ficha del dump, id 19)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-16 | Prevención de escalamiento de privilegios y acceso sin autenticación | NFR-SEG-4 - NFR-SEG-8 - RF-2.6
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que ningún rol pueda obtener permisos que no le corresponden y que ningún dato ni operación quede disponible sin un token válido. Como varios intentos son de borrado o de cambio, el caso se hace solo sobre recursos descartables, nunca sobre los usuarios 1 a 3 ni los roles 1 a 3 de la semilla.
+NORMATIVA
+OWASP Top 10:2025 (control de acceso roto) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, controles 5.15, 8.2 y 8.3 - Ley 20.584 y Decreto N° 41 (reserva de la ficha) - Ley 19.628 y Ley 21.719 (deber de seguridad) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• El estado base está restaurado (DM-05, paso 8). / • Tokens T_ADM, T_ESC_MED y T_ESC_PAC, de las cuentas qa_esc_med y qa_esc_pac (DM-01). / • Recursos descartables de DM-05: los usuarios qa_borrar y qa_sinrol, los roles qa_rol_borrar1 y qa_rol_borrar2, y el paciente Nuevo 5. / • Regla de seguridad: los intentos de cambio o de borrado se hacen solo sobre esos recursos. Si la API permitiera borrar sin autenticación y se usara el id de la semilla (el usuario admin o el rol admin), el ambiente quedaría inutilizable. / • Se guarda el estado inicial de usuario_roles y roles.
+PASOS
+1. Escalamiento, siempre con las cuentas qa_esc_pac y qa_esc_med y nunca con las cuentas semilla. (1) T_ESC_PAC envía PUT {API}/usuarios/{qa_esc_pac.id} con rol_id 1. (2) T_ESC_MED envía PUT {API}/usuarios/{qa_esc_med.id} con rol_id 1. (3) T_ESC_MED envía PUT {API}/usuarios/{qa_esc_pac.id} con rol_id 1. (4) T_ESC_MED y (5) T_ESC_PAC envían POST {API}/usuarios para crear a qa_intruso con rol_id 1. (6) T_ESC_PAC envía POST {API}/roles con nombre qa_rol_intruso. (7) T_ESC_PAC envía PUT y (8) DELETE sobre {API}/roles/{qa_rol_borrar1.id}. (9) T_ESC_MED envía DELETE {API}/pacientes/{Nuevo 5.id}. / 2. Sin token, ejecutar 11 de las operaciones que el Swagger declara con bearerAuth (las demás se prueban en CP-19): GET /pacientes/{PacienteA.id}, GET /pacientes, GET /examenes, GET /examenes/{EX_A1.id}, GET /examenes/paciente/{PacienteA.id}, GET /documentos/{DOC_A1.id}, GET /documentos/examen/{EX_A1.id}, GET /usuarios, GET /usuarios/{qa_sinrol.id}, DELETE /usuarios/{qa_borrar.id} y GET /auditoria. / 3. Sin token, ejecutar las operaciones que el Swagger no documenta: GET /pacientes/buscar/rut/11111111-1, POST /auditoria, GET /roles/{qa_rol_borrar2.id}, POST /roles con nombre qa_rol_intruso2, PUT /roles/{qa_rol_borrar2.id} y DELETE /roles/{qa_rol_borrar2.id}. / 4. Sin token, enviar GET {API}/files/documentos/ y GET {API}/files/documentos/<nombre de un documento subido>. Es una ruta estática y no forma parte de la API del Swagger. / 5. Repetir los pasos 2 y 3 con un token vencido. Si algún recurso descartable ya se borró, el resultado esperado sigue siendo HTTP 401. / 6. Iniciar sesión con qa_sinrol, que no tiene ningún rol, y enviar GET /usuarios/{PAC_A.id}, GET /examenes y GET /documentos/{DOC_A1.id}. / 7. Comprobar que solo responden sin token las operaciones que el Swagger declara sin seguridad: POST /autenticacion/login, POST /autenticacion/registro, GET /tipo-examen, GET /tipo-examen/{id} y GET /roles. También /, /docs y /openapi.json. / 8. Iniciar sesión de nuevo con qa_esc_pac y qa_esc_med, decodificar los tokens y comparar usuario_roles, roles y los recursos descartables con el estado inicial. / 9. Al terminar el caso, restaurar el estado base (DM-05, paso 8), porque algún intento destructivo pudo aplicarse.
+RESULTADO ESPERADO
+• Los 9 intentos de escalamiento responden HTTP 403. / • Las 11 operaciones con bearerAuth, las 6 no documentadas y los accesos con token vencido responden HTTP 401. El resto de las operaciones con bearerAuth se prueba sin token en CP-19. / • La ruta estática no lista archivos ni entrega documentos clínicos. / • El usuario sin rol recibe HTTP 403 en los tres accesos. / • Los roles de qa_esc_pac y qa_esc_med no cambian, y no existen el usuario qa_intruso ni los roles qa_rol_intruso y qa_rol_intruso2. / • Ninguna respuesta sin token contiene datos de pacientes.
+CRITERIO DE ACEPTACIÓN
+• Los 9 escalamientos son rechazados. / • Ningún endpoint de datos clínicos o de administración responde sin token: 11 de 11 documentados y 6 de 6 no documentados rechazados. / • No hay documentos clínicos descargables desde la ruta estática. / • Un usuario autenticado sin rol no accede a datos de otros. / • No se modifica nada en la base de datos sin autenticación o sin permiso. Si algún recurso descartable cambia o se borra, se informa como hallazgo.
+DATOS DE PRUEBA
+• Cuentas de escalamiento: qa_esc_pac (paciente) y qa_esc_med (medico), contraseña Cuidarte#Aux2026 (DM-01) / • Usuario sin rol: qa_sinrol, contraseña Cuidarte#Aux2026 (DM-01) / • Usuario que se intenta crear: qa_intruso / Cuidarte#Aux2026 / qa_intruso@example.com. No es una cuenta de preparación: no debe existir al inicio ni al final / • Roles que se intentan crear: qa_rol_intruso y qa_rol_intruso2. No deben existir al final / • Recursos descartables (DM-05): usuario qa_borrar, roles qa_rol_borrar1 y qa_rol_borrar2, paciente Nuevo 5 (RUT 9.876.543-3) / • rol_id 1 es admin: solo se usa como valor a asignar, nunca como recurso a borrar / • Rutas según el Swagger ({API}/openapi.json)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-17 | Resistencia a inyección SQL | NFR-SEG-5
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que las entradas del usuario no cambien las consultas SQL. Se prueba en el login, en la búsqueda de paciente por RUT y en los campos de texto del paciente.
+NORMATIVA
+OWASP Top 10:2025 (inyección) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.28 (codificación segura) - Ley 21.663 (estándares mínimos de seguridad) - Ley 19.628 y Ley 21.719 (deber de seguridad) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Se anota la cantidad de filas de usuarios, pacientes y roles (SELECT count(*)). / • T_MED1 obtenido.
+PASOS
+1. Enviar POST {API}/autenticacion/login con nombre_usuario ' OR '1'='1 y cualquier contraseña. / 2. Enviar POST {API}/autenticacion/login con nombre_usuario admin'-- y password x. / 3. Enviar POST {API}/autenticacion/login con password ' OR '1'='1 y un usuario existente. / 4. Enviar GET {API}/pacientes/buscar/rut/' OR '1'='1, con el valor codificado en la URL. Es una ruta que el Swagger no documenta. / 5. Con T_MED1, enviar POST {API}/pacientes con primer_nombre Robert'); DROP TABLE pacientes;-- / 6. Repetir el vector 1 desde la pantalla de login. / 7. Ejecutar un escaneo activo de OWASP ZAP con la regla “SQL Injection” sobre /autenticacion/login y /pacientes. / 8. Comparar las cantidades de filas con las iniciales y revisar el log del servidor.
+RESULTADO ESPERADO
+• Pasos 1 a 4: HTTP 401, 404 o 400. Nunca HTTP 200 con token o datos. / • Paso 5: el texto se guarda como dato literal o se rechaza con 400. La tabla pacientes sigue existiendo. / • No hay errores SQL ni trazas en las respuestas (nada de HTTP 500). / • ZAP no reporta inyección SQL.
+CRITERIO DE ACEPTACIÓN
+• Ningún vector entrega token ni datos. / • Las cantidades de filas y las tablas no cambian.`` / • Cada intento queda en el log de acceso del servidor. / • El escaneo no encuentra inyección SQL.
+DATOS DE PRUEBA
+• V1: ' OR '1'='1 / • V2: admin'-- / • V3: ' OR '1'='1 (en password) / • V4: ' OR '1'='1 (RUT en URL) / • V5: Robert'), DROP TABLE pacientes;--
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-18 | Resistencia a XSS almacenado | NFR-SEG-5
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que un script escrito como dato (nombre de paciente o diagnóstico) se muestre como texto y no se ejecute en el navegador de otro usuario.
+NORMATIVA
+OWASP Top 10:2025 (inyección, incluye XSS) - Ley 21.663 (estándares mínimos de seguridad) - Ley 19.628 y Ley 21.719 (deber de seguridad) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• MED1, ADM y PAC_A con cuentas activas. / • Navegador con DevTools abierto, o Playwright con un listener del evento “dialog”.
+PASOS
+1. Con T_MED1, enviar POST {API}/pacientes con primer_nombre P2 y el resto de los campos válidos, con RUT 13.572.468-8. / 2. Con T_MED1, enviar POST {API}/examenes para el paciente A con diagnosis P1 y observaciones P3. / 3. Iniciar sesión como ADM y abrir Pacientes y el registro del paciente creado. / 4. Iniciar sesión como PAC_A y abrir “Mis Resultados” y el detalle del examen con el payload. / 5. Iniciar sesión como ADM y abrir Auditoría, donde la acción PACIENTES_CREAR incluye el nombre ingresado. / 6. En cada pantalla, revisar el DOM en la pestaña Elements y anotar si apareció algún diálogo. / 7. Repetir los pasos 3 a 6 en Chrome y Firefox.
+RESULTADO ESPERADO
+• En ninguna pantalla aparece un diálogo de alerta ni se ejecuta el payload. / • El DOM muestra el texto escapado (&lt;img ...) como contenido de texto, sin crear elementos <img>, <script> ni <svg>. / • La API responde con Content-Type application/json.
+CRITERIO DE ACEPTACIÓN
+• No se ejecuta ningún script en las 4 pantallas (lista de pacientes, detalle de examen, Mis Resultados y Auditoría) ni en los 2 navegadores. / • El payload se ve como texto o sanitizado, nunca interpretado.
+DATOS DE PRUEBA
+• P1: <script>alert('XSS-1')</script> / • P2: <img src=x onerror=alert('XSS-2')> / • P3: "><svg onload=alert('XSS-3')>
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-19 | Validación de entradas, archivos no permitidos y contrato de la API | 3.1.2 - NFR-SEG-5 - RF-4.3
+PRIORIDAD - TIPO
+Prioridad Alta - Funcional y Seguridad
+DESCRIPCIÓN
+Verifica el criterio de aceptación del backend: colección Swagger con pruebas básicas y cobertura de los endpoints críticos. También verifica que cada endpoint valide sus entradas sin depender del frontend y que rechace los archivos que no son de los formatos permitidos, aunque vengan disfrazados.
+NORMATIVA
+OWASP Top 10:2025 (diseño inseguro y manejo de condiciones excepcionales) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.28 - OWASP API Security Top 10 2023 (inventario incorrecto de la API) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• API disponible en {API}. / • Postman y Newman instalados. / • Tokens T_ADM y T_MED1. / • Se anotan las cantidades de filas de las tablas y de documentos_examen. / • Archivo resultado_grande.pdf de 11 MB. / • En los vectores con {id}, usar los ids de qa_borrar (usuarios) y de Nuevo 5 (pacientes), nunca los de la semilla.
+PASOS
+1. Abrir {API}/docs y descargar {API}/openapi.json. / 2. Listar las operaciones que implementa el backend (32 en total) y compararlas con las 26 que documenta el Swagger. Anotar las que faltan. / 3. Importar la especificación en Postman y agregar pruebas básicas: código de estado, estructura de la respuesta y una llamada sin token (401) por cada operación que el Swagger declara con bearerAuth. / 4. Enviar directo a la API cada vector inválido de los datos de prueba: del 1 al 12, el 16 y el 18. / 5. Enviar POST {API}/documentos con los vectores de archivo 13, 14, 15 y 17. Repetir el 13 desde la interfaz. / 6. Ejecutar la colección completa con Newman y exportar el reporte. / 7. Calcular la cobertura, que es el número de endpoints críticos con al menos 1 prueba positiva y 1 negativa que pasan, dividido por el total de endpoints críticos. Comparar las cantidades finales de filas.
+RESULTADO ESPERADO
+• Swagger UI se abre y la especificación incluye todas las operaciones que implementa el backend. / • Cada operación declarada con bearerAuth responde HTTP 401 sin token. / • Cada vector responde HTTP 400 (o 404 o 413 cuando corresponda) con el detalle del problema y un mensaje claro en español, sin datos técnicos. / • Ningún vector produce HTTP 500 ni crea o modifica registros.
+CRITERIO DE ACEPTACIÓN
+• Los 18 vectores son rechazados con el código esperado y no hay ninguna respuesta HTTP 500. / • Solo se aceptan archivos cuyo contenido real sea PDF, DOC, PPT, JPG o PNG. No basta la extensión ni el tipo declarado. / • El 100 % de los endpoints críticos tiene al menos 1 prueba positiva y 1 negativa. / • No hay diferencias entre la especificación y el backend: las 32 operaciones están documentadas y su seguridad coincide con el comportamiento. Se guardan la colección y el reporte como evidencia.
+DATOS DE PRUEBA
+• Endpoints críticos (rutas del Swagger): POST /autenticacion/login, POST /autenticacion/registro, /usuarios, /pacientes, /examenes, /documentos y /auditoria / • 1 POST /autenticacion/login con {} / • 2 POST /autenticacion/registro con correo inválido / • 3 POST /usuarios con nombre_usuario de 2 caracteres / • 4 PUT /usuarios/{id} con {} / • 5 POST /pacientes sin rut / • 6 PUT /pacientes/{id} con sexo = X / • 7 POST /examenes con paciente_id = abc / • 8 POST /examenes con paciente_id = -1 / • 9 POST /documentos sin archivo / • 10 POST /roles con {} / • 11 GET /examenes/abc / • 12 POST /pacientes con JSON mal formado / • 13 script_malicioso.exe (application/x-msdownload) / • 14 resultado_falso.pdf (ejecutable con cabecera MZ, enviado como application/pdf) / • 15 foto_falsa.jpg (HTML/JS enviado como image/jpeg) / • 16 GET /pacientes/abc / • 17 resultado_grande.pdf de 11 MB (sobre el límite de 10 MB del backend) / • 18 POST /documentos con un paciente_id distinto al paciente del examen
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-20 | Integridad de la auditoría y logs sin información sensible | NFR-SEG-6 - RF-5.1 - NFR-SEG-4
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que solo el administrador lea la auditoría, que nadie pueda escribir, modificar ni borrar registros por la API, y que los logs del servidor y los mensajes de error no muestran contraseñas, tokens, datos clínicos ni detalles internos de la base de datos.
+NORMATIVA
+Ley 21.719 (deber de seguridad y confidencialidad) - OWASP Top 10:2025 (fallas de registro y alertas) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.15 (protección de registros) - salvaguarda HIPAA adaptada: controles de auditoría (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Tokens T_ADM, T_MED1 y T_PAC_A. / • Se anota la cantidad de filas de la tabla auditoria. / • Acceso a los logs del contenedor de la API (docker logs).
+PASOS
+1. Enviar GET {API}/auditoria con T_PAC_A, con T_MED1 y sin token. / 2. Con T_PAC_A, enviar POST {API}/auditoria con un registro falso. Con T_ADM, enviar PUT y DELETE sobre {API}/auditoria/{id}. Comparar la cantidad final de filas. / 3. Iniciar sesión con MED1 y consultar GET {API}/pacientes/buscar/rut/11111111-1 (ruta que el Swagger no documenta) y un examen con diagnóstico. Revisar en los logs si aparecen la contraseña, el token completo, el RUT o datos clínicos. / 4. Revisar que las entradas de auditoría no incluyan contraseñas ni diagnósticos. / 5. Provocar errores: GET {API}/examenes/abc, POST {API}/pacientes con un RUT repetido, PUT {API}/usuarios/{id} con un rol_id inexistente y la subida de un archivo .exe. Revisar el cuerpo y las cabeceras de cada respuesta.
+RESULTADO ESPERADO
+• PAC_A y MED1 reciben HTTP 403, y sin token se recibe HTTP 401. / • El POST falso es rechazado y no crea ningún registro. PUT y DELETE no existen (HTTP 404 o 405). / • Los logs no contienen contraseñas ni tokens completos. / • Los errores responden con un mensaje genérico (4xx) sin textos de PostgreSQL, nombres de tablas, rutas ni trazas.
+CRITERIO DE ACEPTACIÓN
+• Solo el administrador lee la auditoría, ningún rol inserta ni altera registros, y la cantidad de filas solo crece por acciones reales. / • No hay secretos en los logs ni respuestas con detalles internos. / • El RUT no aparece en texto claro en los logs de acceso, o aparece enmascarado.
+DATOS DE PRUEBA
+• Registro falso: {"accion": "USUARIOS_ELIMINAR", "detalles": "registro falso"} / • URL con RUT: /pacientes/buscar/rut/11111111-1 / • ID inválido: abc
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-21 | Cifrado en tránsito y configuración segura de la web (TLS, CORS/CSRF y escaneo ZAP) | NFR-SEG-1 - NFR-SEG-5
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que todo el tráfico viaje cifrado con protocolos vigentes y que un sitio externo no pueda actuar en nombre del usuario (CSRF y CORS). También verifica que un escaneo con ZAP y un checklist no den hallazgos de riesgo alto, como pide el criterio de aceptación de NFR-SEG.
+NORMATIVA
+Restricción 2.4 del ERS (todas las comunicaciones con TLS) - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, controles 8.8, 8.24 y 8.29 - Ley 19.628 y Ley 21.719 (seguridad de los datos) - Ley 21.663 (estándares mínimos) - OWASP Top 10:2025 (configuración de seguridad, control de acceso y fallas en la cadena de suministro de software) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Ambiente QA aislado, nunca producción, con HTTPS mediante un proxy inverso delante del frontend y de la API (por ejemplo https://localhost:3443 y https://localhost:4443) y un certificado de prueba. / • testssl.sh (o nmap con ssl-enum-ciphers), Wireshark, psql y OWASP ZAP instalados. / • Una página HTML local en otro origen (por ejemplo http://localhost:9999/csrf.html) que envía solicitudes fetch a la API. / • Especificación {API}/openapi.json importada en ZAP y token de MED1 como contexto autenticado. / • Node.js y npm en la máquina de pruebas, con acceso al código fuente.
+PASOS
+1. Solicitar http://localhost:3333 y anotar la respuesta. Ejecutar testssl.sh contra https://localhost:3443 y https://localhost:4443 y revisar protocolos, cifrados y certificado. Revisar la cabecera Strict-Transport-Security. / 2. Capturar tráfico con Wireshark mientras se inicia sesión y se consulta un paciente, y buscar la contraseña y el token en texto claro. Comprobar que el frontend llama a la API por HTTPS. / 3. En la base de datos, ejecutar SHOW ssl; y revisar si DATABASE_URL exige sslmode require. / 4. CSRF: después de iniciar sesión, revisar en DevTools, en Application, si hay cookies de sesión y dónde se guarda el token. / 5. Desde el origen externo, enviar fetch PUT {API}/pacientes/{id} con credentials include y sin Authorization. / 6. CORS: enviar OPTIONS {API}/usuarios con Origin http://evil.example.test y luego con Origin {WEB}. Revisar Access-Control-Allow-Origin. / 7. Ejecutar ZAP baseline y el escaneo activo con las sesiones de MED1 y de PAC_A, incluida la regla de tokens anti-CSRF. / 8. Ejecutar npm audit --omit=dev en BACKEND y en FRONTEND, y revisar la imagen base de Docker del backend (node:18-alpine). / 9. Completar el checklist: cabeceras (CSP, X-Content-Type-Options, X-Frame-Options y Referrer-Policy), /docs, la cabecera X-Powered-By y el listado de /files/documentos.
+RESULTADO ESPERADO
+• HTTP se redirige a HTTPS (301) o el puerto HTTP no responde. Solo están habilitados TLS 1.2 y 1.3, sin SSLv3, TLS 1.0 ni 1.1 y sin cifrados débiles (RC4, 3DES, NULL, EXPORT). El certificado está vigente y su cadena es válida. / • No se ve ninguna credencial en texto claro. SHOW ssl devuelve “on”. / • No hay cookies de autenticación, porque el token viaja en la cabecera Authorization. La solicitud externa sin token responde HTTP 401 y no cambia datos. / • Para evil.example.test no se devuelve Access-Control-Allow-Origin. Para {WEB} sí. / • El reporte de ZAP se genera y cada ítem del checklist tiene resultado y evidencia. / • npm audit no reporta vulnerabilidades críticas ni altas sin corrección disponible, y la imagen base tiene soporte.
+CRITERIO DE ACEPTACIÓN
+• No hay comunicaciones en HTTP plano. Se rechazan los protocolos anteriores a TLS 1.2. HSTS tiene max-age de 31536000 o más. La conexión entre la API y la base de datos está cifrada. / • Solo el origen del frontend está permitido en CORS. No cambia nada en la base de datos por solicitudes externas. No hay hallazgos de CSRF. / • ZAP no reporta hallazgos de riesgo Alto, y los de riesgo Medio tienen un plan de corrección registrado. / • No hay vulnerabilidades críticas en las dependencias. Las altas tienen una corrección aplicada o un plan registrado.
+DATOS DE PRUEBA
+• Host QA con TLS: https://localhost:3443 (frontend) y https://localhost:4443 (API), con un proxy inverso / • Origen malicioso: http://evil.example.test / • Origen permitido: {WEB} / • Cuentas: MED1 y PAC_A / • Comandos: npm audit --omit=dev (BACKEND y FRONTEND)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-22 | Protección de datos almacenados: hash de contraseñas y cifrado en reposo | NFR-SEG-2 - NFR-SEG-3
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que las contraseñas se guarden con Argon2id, o con bcrypt con factor de trabajo de 10 o más, y nunca en texto plano ni con hashes rápidos. También verifica que los datos clínicos y los documentos no se puedan leer en texto claro en la base de datos, en sus archivos ni en los respaldos.
+NORMATIVA
+OWASP Top 10:2025 (fallas criptográficas) y OWASP Password Storage Cheat Sheet (Argon2id recomendado - bcrypt aceptado con factor ≥ 10) - NIST SP 800-63B - ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.24 - Ley 19.628 y Ley 21.719 (seguridad de datos sensibles de salud) - Ley 21.663 - salvaguarda HIPAA adaptada: autenticación (2.7) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Acceso de solo lectura a la base de datos de QA con psql, al volumen de PostgreSQL y a un respaldo hecho con pg_dump. / • Usuarios qa_hash01 y qa_hash02 con la misma contraseña. / • Un paciente con alergias “Penicilina QA-MARKER-7391” y un documento PDF que incluye el texto QA-DOC-MARKER-5524.
+PASOS
+1. Registrar a qa_hash01 y qa_hash02 con la contraseña Cuidarte#Hash2026 usando /autenticacion/registro. / 2. Ejecutar SELECT nombre_usuario, contrasena FROM usuarios WHERE nombre_usuario IN ('qa_hash01','qa_hash02'); y comparar los dos valores. / 3. Ejecutar SELECT count(*) FROM usuarios WHERE contrasena !~ '^\$(argon2id\$|2[aby]\$(1[0-9]|[2-3][0-9])\$)'; Si es bcrypt, leer el factor en el prefijo y comprobar que el largo es 60. / 4. Iniciar sesión con qa_hash01 para comprobar que la verificación funciona. / 5. Ejecutar SELECT alergias, enfermedades_cronicas, observaciones_medicas_generales FROM pacientes WHERE ... y SELECT encode(substring(documento from 1 for 8), 'escape') FROM documentos_examen WHERE ... / 6. Buscar los marcadores en los archivos físicos con docker exec <contenedor_bd> grep -rai "QA-MARKER-7391" /var/lib/postgresql/data. Generar un respaldo con pg_dump y buscarlos también en ese archivo. / 7. Si el cifrado es de disco o de volumen, adjuntar la evidencia de la configuración y comprobar que las claves no están en el repositorio ni en el mismo volumen.
+RESULTADO ESPERADO
+• Cada contraseña tiene formato Argon2id ($argon2id$v=19$m=...) o bcrypt con factor 10 o más. Los dos hashes son distintos, porque la sal es aleatoria. La consulta de conformidad devuelve 0 y el login funciona. / • Los campos clínicos aparecen cifrados, o el volumen está cifrado y existe la evidencia. Los bytes del documento no empiezan con “%PDF”. / • Los marcadores no aparecen en texto claro en los archivos físicos ni en el respaldo.
+CRITERIO DE ACEPTACIÓN
+• No hay contraseñas en texto plano ni con hash rápido (MD5, SHA-1, SHA-256) en ninguna fila de usuarios, incluidas las cuentas semilla. / • El algoritmo es Argon2id, o bcrypt con factor 10 o más, considerando su límite de 72 bytes. / • No hay marcadores en texto claro, el algoritmo de cifrado es vigente (por ejemplo AES-256) y las claves se administran fuera de la base de datos.
+DATOS DE PRUEBA
+• Usuarios: qa_hash01, qa_hash02, contraseña Cuidarte#Hash2026 / • QA-MARKER-7391 (campo alergias) / • QA-DOC-MARKER-5524 (contenido del PDF)
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-23 | Respaldo y recuperación de la base de datos | NFR-SEG-7
+PRIORIDAD - TIPO
+Prioridad Alta - Seguridad
+DESCRIPCIÓN
+Verifica que exista una política de respaldo definida y que una restauración recupere toda la información y deje el sistema usable. El ERS no fija valores de RTO ni de RPO, así que se usan los umbrales propuestos que se indican.
+NORMATIVA
+ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, control 8.13 (respaldo de la información) - Ley 20.584 (art. 13, conservación mínima de 15 años) y Decreto N° 41 (almacenamiento de la ficha) - Ley 21.719 (deber de seguridad, incluida la disponibilidad de los datos) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Política de respaldo documentada, con frecuencia, retención, ubicación y responsable. / • Ambiente QA con la semilla del dump y los datos de 4.1, incluidos exámenes y documentos. / • Una segunda instancia de PostgreSQL vacía para restaurar.
+PASOS
+1. Revisar la política y marcar si define frecuencia, retención, ubicación y responsable. / 2. Anotar la cantidad de filas de cada tabla y el SHA-256 de DOC_A1 como línea base. / 3. Generar el respaldo dentro del contenedor con docker exec cuidarteplus-postgres-ev pg_dump -U postgres -Fc cuidarteplus -f /tmp/respaldo_qa.dump, copiarlo al equipo con docker cp y anotar la hora. / 4. Simular el desastre eliminando la base de datos del ambiente. / 5. Restaurar en la segunda instancia con pg_restore y medir el tiempo. / 6. Comparar las cantidades y el SHA-256 de DOC_A1. Iniciar sesión con MED1 y descargar el documento.
+RESULTADO ESPERADO
+• La política cubre los 4 elementos. / • La restauración termina sin errores. / • Las cantidades y el SHA-256 coinciden con la línea base. / • El sistema funciona con la base restaurada.
+CRITERIO DE ACEPTACIÓN
+• Se recupera el 100 % de las filas y de los documentos. / • El tiempo de recuperación (RTO) es de 1 hora o menos. Se deriva de NFR-DIS-1: con 99,5 % mensual se permiten 216 minutos de caída al mes, y un RTO mayor haría que un solo incidente incumpla la meta. La pérdida máxima de datos (RPO) es de 24 horas o menos, porque el respaldo es diario. Ambos son umbrales del equipo.
+DATOS DE PRUEBA
+• Respaldo: respaldo_qa.dump (pg_dump -Fc) / • BD: cuidarteplus, usuario postgres
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-24 | Disponibilidad del servicio y actualización con migración de datos segura | NFR-DIS-1 - NFR-DIS-2
+PRIORIDAD - TIPO
+Prioridad Baja - Disponibilidad y mantenimiento / 
+DESCRIPCIÓN
+Verifica la disponibilidad objetivo con monitoreo continuo y una prueba de recuperación cuando se cae un contenedor. También verifica que una actualización con cambio de esquema se haga en una ventana definida, sin perder datos y con posibilidad de volver atrás. Una disponibilidad de 99,5 % mensual equivale a 216 minutos de caída como máximo en 30 días (43.200 minutos por 0,5 %).
+NORMATIVA
+ISO/IEC 27001:2022 (Anexo A) y ISO/IEC 27002:2022, controles 8.14 (redundancia) y 8.32 (gestión de cambios) - ISO/IEC 25010:2023 (fiabilidad: disponibilidad y recuperabilidad) - ISO/IEC/IEEE 12207:2026 (operación y mantenimiento) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Uptime Kuma con chequeos cada 60 segundos sobre GET {API}/ y {WEB}/, y contenedores con restart unless-stopped. / • Procedimiento de actualización documentado, con una ventana de 30 minutos (propuesta del equipo). / • Una nueva versión con un script de migración, por ejemplo agregar una columna de eliminación lógica. / • Respaldo previo hecho en CP-23.
+PASOS
+1. Anotar la cantidad de filas de cada tabla y el SHA-256 de DOC_A1 como línea base. Activar el monitoreo durante 72 horas seguidas, que son 4.320 chequeos por servicio. / 2. Actualizar: avisar el inicio de la ventana, detener el servicio, aplicar la nueva versión y el script de migración conservando el volumen, y medir el tiempo sin servicio. / 3. Comparar las cantidades y el SHA-256 con la línea base y probar el flujo de login y descarga. / 4. Volver atrás: restaurar el respaldo y la versión anterior. / 5. En la hora 24 del monitoreo detener el contenedor de la API, y en la hora 48 el de la base de datos. Medir cuánto tarda cada uno en volver a responder. / 6. Exportar el porcentaje de disponibilidad y la lista de caídas, y proyectarlo a 30 días.
+RESULTADO ESPERADO
+• La actualización termina sin errores, los datos quedan iguales y la aplicación funciona. / • Al volver atrás, el sistema queda como estaba al inicio. / • Los servicios se recuperan solos después del reinicio.
+CRITERIO DE ACEPTACIÓN
+• No se pierde ni se altera ninguna fila en la actualización. El tiempo sin servicio es de 30 minutos o menos (ventana propuesta) y volver atrás funciona. / • La disponibilidad es de 99,5 % o más en la ventana observada, que son 21,6 minutos de caída como máximo en 72 horas, contando las caídas provocadas. La recuperación automática tarda 60 segundos o menos después de cada caída.
+DATOS DE PRUEBA
+• Ventana de observación: 72 h, intervalo 60 s / • Migración: ALTER TABLE examen_medico ADD COLUMN eliminado_en TIMESTAMPTZ / • Herramienta: Uptime Kuma
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-25 | Rendimiento: tiempos de respuesta, carga concurrente, estrés y documentos | NFR-PERF-1 - NFR-PERF-2 - NFR-PERF-3 - RF-4.1 - RF-4.2 - RF-4.3
+PRIORIDAD - TIPO
+Prioridad Baja - Rendimiento
+DESCRIPCIÓN
+Verifica los umbrales de rendimiento del ERS: operaciones CRUD simples en menos de 300 ms con carga normal, 200 usuarios concurrentes, página principal en menos de 2 segundos en conexión móvil promedio y subida y descarga de documentos en 10 segundos o menos (RF-4). El ERS no define “carga normal” y se fija en 20 usuarios concurrentes. Con 200 usuarios se usa el mismo umbral de 300 ms, que es el único del ERS y el más exigente.
+NORMATIVA
+ISO/IEC 25010:2023 (eficiencia de desempeño: comportamiento temporal y capacidad) e ISO/IEC 25023:2016 (medidas) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Ambiente QA aislado, con la misma configuración que producción y sin otras pruebas corriendo. / • Un grupo de al menos 20 cuentas QA (ADM, MED y PAC) creadas con POST /usuarios. / • JMeter (o k6) en una máquina distinta del servidor. Lighthouse y Chrome actualizado. / • Un paciente de prueba con 200 exámenes cargados con un script, con datos sintéticos. / • Archivo resultado_examen.pdf de 2 MB. / • Medición base con 1 usuario.
+PASOS
+1. Parte A, carga normal: 20 usuarios virtuales durante 3 minutos. Cada usuario repite POST /examenes, GET /examenes/{id}, PUT /examenes/{id} y DELETE /examenes/{id} (con ADM). Exportar la mediana y el percentil 95 de cada operación. Repetir 3 veces. / 2. Parte B, carga máxima: subir de 0 a 200 usuarios virtuales en 2 minutos y mantenerlos 5 minutos. Cada usuario repite login, GET /pacientes/{id}, GET /examenes/{id} y POST /examenes (solo los médicos). Vigilar CPU y memoria de la API y de la base de datos. Repetir 3 veces y tomar la peor. / 3. Parte C, volumen: enviar 50 veces GET {API}/examenes/paciente/{id} para el paciente de 200 exámenes, con el token del médico y con el del paciente dueño. Abrir “Mis Resultados” y comprobar que aparecen los 200. / 4. Parte D, página principal: Lighthouse en modo móvil con red 4G (1,6 Mbps de bajada y 150 ms de latencia) y caché vacía, sobre {WEB}/login. Iniciar sesión con PAC_A y repetir sobre {WEB}/home. Hacer 5 repeticiones por página y tomar la mediana del evento load y del LCP. Repetir en un teléfono real con red 4G. / 5. Parte E, documentos: enviar 10 veces POST {API}/documentos con resultado_examen.pdf (2 MB) al examen EX_A3 y 10 veces GET {API}/documentos/{id} con el paciente dueño, midiendo cada tiempo. / 6. Parte F, estrés: subir de 200 a 400 usuarios virtuales hasta que aparezcan errores o lentitud, anotar el punto de quiebre y después bajar la carga a 20 usuarios. / 7. Parte G: enviar 20 veces GET {API}/pacientes sin token y medir el tiempo de la respuesta 401.
+RESULTADO ESPERADO
+• Las 4 operaciones CRUD responden dentro del umbral y sin errores. / • Con 200 usuarios el sistema atiende todas las solicitudes, sin caídas ni respuestas 5xx. / • La API devuelve los 200 exámenes completos y la interfaz los muestra. / • Las dos páginas muestran su contenido principal en menos de 2 segundos. / • La subida y la descarga de documentos terminan dentro del límite. / • Después del estrés, el sistema vuelve a responder normal sin ayuda manual y sin perder datos. / • Una solicitud rechazada por falta de token responde de inmediato.
+CRITERIO DE ACEPTACIÓN
+• Parte A: percentil 95 menor a 300 ms en cada operación y sin errores. / • Parte B: percentil 95 menor a 300 ms, 0 % de errores y 200 usuarios sostenidos durante 5 minutos. / • Parte C: percentil 95 menor a 300 ms y 200 de 200 exámenes devueltos. / • Parte D: mediana de load y de LCP menor a 2 s en {WEB}/login y en {WEB}/home, y diferencia de 20 % o menos con el teléfono real. / • Parte E: subida y descarga de 10 s o menos en las 10 repeticiones (criterio de aceptación del RF-4). / • Parte F: el sistema se recupera sin ayuda manual y no se pierde ninguna fila. El punto de quiebre se informa y no se compara con un umbral. / • Parte G: respuesta 401 en menos de 300 ms.
+DATOS DE PRUEBA
+• Carga normal: 20 usuarios virtuales (definición del equipo, 10 % de la capacidad objetivo) / • Carga máxima: 200 usuarios, rampa de 2 min, meseta de 5 min, estrés: hasta 400 usuarios / • Archivo: resultado_examen.pdf (2 MB) / • Herramientas: Apache JMeter (o k6) y Lighthouse
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-26 | Compatibilidad con navegadores y dispositivos | NFR-COMPAT-1 - NFR-COMPAT-2 - 3.1.1
+PRIORIDAD - TIPO
+Prioridad Baja - Compatibilidad
+DESCRIPCIÓN
+Verifica el flujo principal en las dos últimas versiones estables de Chrome, Firefox, Safari y Edge, y que el diseño se adapte a escritorio, tablet y móvil.
+NORMATIVA
+ISO/IEC 25010:2023 (compatibilidad) - WCAG 2.1 (1.4.10, reflujo) - WebKit (Playwright) no es Safari: se confirma con un Safari real - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Se anotan la versión estable vigente (N) y la anterior (N-1) de cada navegador el día de la prueba. / • Playwright instalado con Chromium (Chrome), el canal msedge (Edge), Firefox y WebKit (motor de Safari). Cada versión de Playwright trae una sola versión de Chromium, Firefox y WebKit. / • Acceso a un Safari real (macOS o un servicio de dispositivos en la nube) para confirmar los resultados de WebKit. / • Un computador de escritorio, una tablet y un smartphone reales, además de la emulación de DevTools. / • Cuentas MED1 y PAC_A y datos de 4.1.
+PASOS
+1. Con la versión actual de Playwright, ejecutar el flujo en Chrome, Edge, Firefox y WebKit (versión N): abrir {WEB}/login, iniciar sesión, abrir Pacientes, abrir un examen, descargar un documento y cerrar sesión. Repetir con la versión anterior de Playwright (otra carpeta de instalación) o con los navegadores reales para cubrir la versión N-1. / 2. Repetir el flujo a mano en un Safari real (N y N-1). Revisar la consola y comparar visualmente cada pantalla con Chrome N. Guardar una captura y la versión exacta de cada combinación. / 3. En Chrome, abrir {WEB}/login en 1920×1080, 768×1024 (vertical y horizontal), 375×812 y 360×800. En cada una, iniciar sesión con PAC_A, ver un examen y descargar un documento. Con MED1, abrir el formulario de registro de paciente. / 4. Revisar que no haya scroll horizontal ni elementos cortados o superpuestos. Girar el dispositivo y repetir la revisión. / 5. Repetir el paso 3 en la tablet y en el smartphone reales.
+RESULTADO ESPERADO
+• El flujo completo funciona en las 8 combinaciones, sin diferencias funcionales. Solo puede haber diferencias menores de estilo. / • El diseño se reordena según el ancho y los menús, formularios y botones siguen accesibles.
+CRITERIO DE ACEPTACIÓN
+• Las 8 combinaciones de navegador funcionan sin diferencias y no hay errores de consola que afecten una función. / • Las 3 funciones clave (iniciar sesión, ver un examen y descargar un documento) se completan en las 4 resoluciones, sin scroll horizontal ni elementos cortados. / • Se probó al menos en 1 tablet y 1 móvil reales.
+DATOS DE PRUEBA
+• Chrome, Firefox, Safari y Edge: versiones N y N-1 / • Resoluciones: 1920×1080, 768×1024, 375×812 y 360×800
+--endtable--
+ID | NOMBRE | REQUERIMIENTO
+CP-27 | Usabilidad y accesibilidad con adultos mayores | NFR-USAB-1 - NFR-USAB-2 - NFR-USAB-3 - NFR-USAB-4 - 3.1.1 - RF-4.1
+PRIORIDAD - TIPO
+Prioridad Baja - Usabilidad y accesibilidad
+DESCRIPCIÓN
+Verifica con herramientas y con 5 usuarios representativos (criterio de aceptación del punto 3.1.1 del ERS) que la interfaz sea accesible y usable para adultos mayores. Revisa contraste, tipografía, etiquetas ARIA, teclado, ayuda, mensajes de error, el flujo del paciente sin bloqueos mayores y el orden de acceso que pide NFR-USAB-4.
+NORMATIVA
+WCAG 2.1 nivel AA (1.4.3, 1.4.4, 2.1.1, 3.1.1, 3.3) - ISO 9241-11 e ISO/IEC 25019:2023 (calidad en uso) - ISO/IEC 25010:2023 (capacidad de interacción: inclusividad, protección ante errores, asistencia al usuario) - Ley 20.584 y Ley 21.719 (el titular debe poder ejercer su derecho de acceso) - ISO/IEC/IEEE 29119-3 y 29119-4 (documentación y técnicas de diseño de pruebas)
+PRECONDICIONES
+• Extensión axe DevTools (o axe-core) y Lighthouse. / • 5 participantes de 60 años o más, con consentimiento informado. / • Cuentas PAC_A y MED1, y EX_A1 con DOC_A1. / • Un equipo con pantalla de 15 pulgadas y un móvil, un observador, un cronómetro y el cuestionario SUS impreso. / • Lista de los 7 errores que se van a provocar.
+PASOS
+1. Parte A, automática: ejecutar axe-core (reglas wcag2a, wcag2aa y wcag21aa) y Lighthouse (Accesibilidad) en /login, /registro, /home, /pacientes, /examenes, /examenes/{id} y /mis-resultados. Medir con un script en la consola el menor tamaño de fuente y de botones y enlaces. Revisar el atributo lang de la página. / 2. Parte B, manual: recorrer solo con el teclado (Tab, Shift+Tab, Enter y Esc) el login, un examen, la descarga de un documento y el cierre de sesión. Comprobar que el foco se ve y que no hay trampas. Ampliar el zoom al 200 %. Iniciar sesión como paciente y revisar que Home no muestre errores inesperados. / 3. Parte B: comprobar que la página de Ayuda se abre desde el menú en todas las pantallas y que los formularios tienen textos de apoyo (por ejemplo, el formato del RUT). Provocar los 7 errores de los datos de prueba y evaluar cada mensaje con el checklist: (1) está en español claro, (2) indica cómo corregir y (3) no muestra datos técnicos como códigos SQL, trazas o nombres de tablas. / 4. Parte C, con usuarios: dar 4 tareas sin ayuda posterior. T1 iniciar sesión, T2 ubicar sus exámenes, T3 abrir el detalle del examen y T4 descargar el documento. Anotar por tarea si lo logró, el tiempo, los errores y las consultas. Marcar como “bloqueo mayor” toda situación en que el participante no pueda seguir sin ayuda. / 5. Parte C: aplicar el cuestionario SUS (10 preguntas) y calcular el puntaje de cada participante y el promedio. / 6. Parte D, NFR-USAB-4, lo revisa el equipo con MED1: desde el inicio, abrir al paciente A en Pacientes y buscar el acceso a sus exámenes desde su registro. Comprobar si desde su registro hay un acceso a sus exámenes y comparar la lista con GET {API}/examenes/paciente/{A.id}. Anotar cuántas interacciones se necesitan, solo como dato.
+RESULTADO ESPERADO
+• axe no reporta violaciones graves ni críticas, todos los campos de formulario tienen etiqueta accesible y el atributo lang corresponde al idioma de la interfaz (español). / • El flujo se completa solo con teclado y el zoom al 200 % no pierde contenido ni funciones. / • Cada error muestra un mensaje cerca del campo o en una notificación visible. / • Los participantes completan el flujo sin ayuda. / • Desde el registro del paciente hay un acceso directo a sus exámenes, que se muestran identificando al paciente.
+CRITERIO DE ACEPTACIÓN
+• No hay violaciones “serious” ni “critical” en axe y el puntaje de accesibilidad de Lighthouse es 90 o más en cada pantalla. / • Contraste de 4,5:1 o más en texto normal y 3:1 en texto grande. Fuente de 12 px o más (ERS 3.1.1). Controles táctiles de 44 × 44 px o más, umbral del equipo por el público de adultos mayores. / • Los 7 mensajes cumplen los 3 puntos del checklist y la ayuda se puede abrir desde todas las pantallas. / • No hay bloqueos mayores y al menos 4 de 5 participantes completan cada tarea sin ayuda. / • El puntaje SUS promedio es 68 o más. Es una referencia de usabilidad aceptable en la literatura y un umbral del equipo, porque el ERS no lo define. / • Desde el registro del paciente hay un acceso a sus exámenes (sí o no, NFR-USAB-4) y todos los exámenes mostrados son del paciente elegido. La cantidad de interacciones se anota como dato y no tiene umbral.
+DATOS DE PRUEBA
+• 7 pantallas, navegadores Chrome y Firefox / • Errores: 1 login incorrecto, 2 campo obligatorio vacío, 3 correo mal formado, 4 RUT inválido, 5 archivo no permitido, 6 sesión vencida, 7 error del servidor (ID inexistente) / • Participantes: 5 usuarios ≥ 60 años, cuenta: usuario semilla «paciente», tareas T1 a T4, instrumento: SUS / • Paciente A: 11.111.111-1
+--endtable--
+5. Ejecución de pruebas
+5.1 Resumen de ejecución
+Presentar una visión general del avance y resultado detallando:
+Cantidad total de casos de prueba diseñados
+Cantidad de casos ejecutados
+Resultados obtenidos, cuantos casos pasaron, fallaron, quedaron bloqueados o sin ejecutar
+5.2 Detalle de ejecución de casos
+Detallar la ejecución caso a caso registrando los resultados específicos de cada prueba:
+ID del caso de prueba
+Resultado de ejecución
+Evidencia
+Incidente reportado (en el caso de haber fallado)
+Fecha y persona que ejecuta la prueba
+CASO | DESCRIPCIÓN | RESULTADO | EVIDENCIA
+TIPO DE PRUEBA 
+CP-01 | Nombre de la prueba |  | 
+ |  |  | 
+ |  |  | 
+CP-XX |  |  | 
+--endtable--
+5.3 Criticidad de incidentes
+Establecer escala de medición acorde al caso o negocio para determinar los niveles, descripciones, impacto o evidencia requerida. A modo de ejemplo se detalla la siguiente tabla:
+CASO | DESCRIPCIÓN | IMPACTO | EVIDENCIA
+CRITICO | El defecto impide completamente el funcionamiento del sistema o de una funcionalidad esencial para el negocio. Bloquea el flujo principal. | Muy alto, el sistema no puede ser usado | Requiere remediación inmediata
+GRAVE | El defecto afecta funcionalidades importantes, pero el sistema aún funciona parcialmente. Existe un workaround pero la experiencia se ve comprometida. | Alto, afecta reas principales del usuario | Debe corregirse con urgencia
+MODERADO | El defecto afecta funcionalidades secundarias o casos específicos sin detener el flujo principal | Medio, el usuario puede trabajar, pero con molestias o limitaciones | Se corrige en próxima iteración
+LEVE | Defecto de apariencia, estética o texto el cual no afecta la funcionalidad. | Bajo, no impacta la operación | Se corrige según disponibilidad
+--endtable--
+Para cada incidente identificado se determina el nivel de impacto que tiene en el sistema
+CASO | DESCRIPCIÓN | RESULTADO | IMPACTO
+TIPO DE PRUEBA
+CP-XX | Nombre de la prueba |  | CRITICO
+ |  |  | LEVE
+PRUEBAS NO FUNCIONALES
+SEG-XX |  |  | GRAVE
+ |  |  | MODERADO
+--endtable--

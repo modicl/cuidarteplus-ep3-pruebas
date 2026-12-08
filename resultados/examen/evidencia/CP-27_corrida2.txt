@@ -1,0 +1,343 @@
+CP-27 parte A, corrida 2, 2026-12-07 21:43:43
+Versiones: python 3.13.11, playwright 1.64.1, lighthouse 13.5.0, axe-core 4.14.0, node v25.2.1, chromium 156.0.8078.4 | sin interfaz (headless) | ventana 1280x900
+
+== /login (sin sesión)
+  carga: URL final /login | encabezados ['Iniciar Sesión'] | texto esperado «Iniciar Sesión»: True
+  lang='en'
+  fuente menor: 12,25 px (<label> «Nombre de usuario») | textos bajo 12 px: 0 de 7 | menor tamaño con escalado CSS: 12,25 px («Nombre de usuario»)
+  controles bajo 44x44 px: 4 de 5 {'boton': 1, 'enlace': 1, 'campo': 2}
+    campo      336 x 37      <input> nombre_usuario
+    campo      336 x 37      <input> password
+    enlace   64,27 x 17      <a> Regístrate
+    boton   138,14 x 35,64   <button> Guía inicial
+  axe: 1 reglas con violaciones, 21 aprobadas, 0 por revisar
+    serious color-contrast: 3 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.98:1 (exige 4.5:1) #ffffff sobre #c5652c, 11.8pt (15.75px) | .py-3
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | a
+      contraste 3.48:1 (exige 4.5:1) #ffffff sobre #3293ba, 10.5pt (14px) | .bottom-6
+    contraste sin determinar por axe: 0 nodo(s)
+  Lighthouse: 96 | URL final http://localhost:3334/login | emulación 1350x940
+    falla color-contrast (peso 7): 3 elemento(s)
+  tiempos: carga 1,8 s, tamanos_lang 0,0 s, axe 0,1 s, captura 0,1 s, lighthouse 10,0 s, total 12,0 s
+
+== /registro (sin sesión)
+  carga: URL final /registro | encabezados ['Registro de Paciente'] | texto esperado «Registr»: True
+  lang='en'
+  fuente menor: 12,25 px (<label> «Nombre de usuario *») | textos bajo 12 px: 0 de 9 | menor tamaño con escalado CSS: 12,25 px («Nombre de usuario *»)
+  controles bajo 44x44 px: 5 de 6 {'boton': 0, 'enlace': 1, 'campo': 4}
+    campo      532 x 37      <input> nombre_usuario
+    campo      532 x 37      <input> correo
+    campo      532 x 37      <input> rut
+    campo      532 x 37      <input> password
+    enlace   77,14 x 17      <a> Inicia sesión
+  axe: 1 reglas con violaciones, 19 aprobadas, 0 por revisar
+    serious color-contrast: 2 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 1.14:1 (exige 4.5:1) #3293ba sobre #c5652c, 11.8pt (15.75px) | button
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | a
+    contraste sin determinar por axe: 0 nodo(s)
+  Lighthouse: 95 | URL final http://localhost:3334/registro | emulación 1350x940
+    falla color-contrast (peso 7): 2 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,1 s, captura 0,1 s, lighthouse 9,9 s, total 11,7 s
+
+Sesión iniciada con PAC_A (paciente, rol paciente) en 1,7 s
+
+== /home (PAC_A)
+  carga: URL final /home | encabezados ['Bienvenido, paciente', '7', 'Ver Exámenes', 'Editar Cuenta'] | texto esperado «Bienvenid»: True
+  lang='en'
+  fuente menor: 11 px (<span> «paciente») | textos bajo 12 px: 15 de 59 | menor tamaño con escalado CSS: 11 px («paciente»)
+  controles bajo 44x44 px: 22 de 23 {'boton': 10, 'enlace': 12, 'campo': 0}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  164,89 x 37,44   <a> Ir a Exámenes Médicos
+    enlace  141,47 x 37,44   <a> Ir a Mis Resultados
+    boton       37 x 37      <button> Menú de usuario
+    boton   166,89 x 33,44   <button> Ver Mis Exámenes
+    boton   140,52 x 33,44   <button> Editar Cuenta
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    boton       64 x 27,91   <button> Ver
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Mis Resultados
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 22 aprobadas, 1 por revisar
+    serious color-contrast: 9 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.48:1 (exige 4.5:1) #ffffff sobre #3293ba, 9.2pt (12.25px) | .css-1n5khr6.MuiGrid-root.MuiGrid-direction-xs-row:nth-child(1) > .css-15fdns.MuiPaper-rou
+      contraste 3.48:1 (exige 4.5:1) #ffffff sobre #3293ba, 9.2pt (12.25px) | .css-1n5khr6.MuiGrid-root.MuiGrid-direction-xs-row:nth-child(2) > .css-15fdns.MuiPaper-rou
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(1) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(2) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(3) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(4) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(5) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(6) > td:nth-child(3) > .css-g379w4
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 8.5pt (11.375px) | .css-8czmn4:nth-child(7) > td:nth-child(3) > .css-g379w4
+    contraste sin determinar por axe: 3 nodo(s)
+  Lighthouse: 94 | URL final http://localhost:3334/home | emulación 1350x940
+    falla color-contrast (peso 7): 9 elemento(s)
+    falla heading-order (peso 3): 1 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,2 s, captura 0,1 s, lighthouse 10,0 s, total 11,8 s
+
+== /examenes (PAC_A)
+  carga: URL final /examenes | encabezados ['Mis Exámenes Médicos', 'Enlaces Rápidos', 'Información', 'Contacto'] | texto esperado «Mis Exámenes Médicos»: True
+  lang='en'
+  fuente menor: 11 px (<span> «paciente») | textos bajo 12 px: 8 de 60 | menor tamaño con escalado CSS: 11 px («paciente»)
+  controles bajo 44x44 px: 30 de 31 {'boton': 17, 'enlace': 12, 'campo': 1}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  169,61 x 37,44   <a> Ir a Exámenes Médicos
+    enlace  141,47 x 37,44   <a> Ir a Mis Resultados
+    boton       37 x 37      <button> Menú de usuario
+    boton       26 x 18      <span> Ordenar por Tipo de Examen ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       26 x 18      <span> Ordenar por Diagnóstico ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       26 x 18      <span> Ordenar por Fecha ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       28 x 28      <button> Columna de acciones
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    campo       40 x 29,13   <div> Filas por página | caja visual del campo 40 x 29,13
+    boton       31 x 31      <button> Regresar a la pagina anterior
+    boton       31 x 31      <button> Ir a la página siguiente
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Mis Resultados
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 28 aprobadas, 2 por revisar
+    serious color-contrast: 2 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.13:1 (exige 4.5:1) #3293ba sobre #edf4f4, 9.2pt (12.25px) | .css-1aehd4n
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | .MuiTab-root
+    contraste sin determinar por axe: 3 nodo(s)
+  Lighthouse: 93 | URL final http://localhost:3334/examenes | emulación 1350x940
+    falla color-contrast (peso 7): 2 elemento(s)
+    falla target-size (peso 7): 3 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,2 s, captura 0,1 s, lighthouse 10,0 s, total 11,9 s
+
+== /examenes/2 (PAC_A)
+  carga: URL final /examenes | encabezados ['Mis Exámenes Médicos', 'Enlaces Rápidos', 'Información', 'Contacto'] | texto esperado «Diagnóstico»: True
+  lang='en'
+  fuente menor: 11 px (<span> «paciente») | textos bajo 12 px: 8 de 61 | menor tamaño con escalado CSS: 11 px («paciente»)
+  controles bajo 44x44 px: 31 de 32 {'boton': 18, 'enlace': 12, 'campo': 1}
+    boton       20 x 20      <button> Close toast
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  169,61 x 37,44   <a> Ir a Exámenes Médicos
+    enlace  141,47 x 37,44   <a> Ir a Mis Resultados
+    boton       37 x 37      <button> Menú de usuario
+    boton       26 x 18      <span> Ordenar por Tipo de Examen ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       26 x 18      <span> Ordenar por Diagnóstico ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       26 x 18      <span> Ordenar por Fecha ascendente
+    boton       28 x 28      <button> Columna de acciones
+    boton       28 x 28      <button> Columna de acciones
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    boton     27,5 x 27,5    <button> Ver detalles del examen
+    campo       40 x 29,13   <div> Filas por página | caja visual del campo 40 x 29,13
+    boton       31 x 31      <button> Regresar a la pagina anterior
+    boton       31 x 31      <button> Ir a la página siguiente
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Mis Resultados
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 30 aprobadas, 2 por revisar
+    serious color-contrast: 3 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 4.34:1 (exige 4.5:1) #e60000 sobre #fff0f0, 9.8pt (13px) | li[data-front="true"] > div[data-content=""] > div[data-title=""]
+      contraste 3.13:1 (exige 4.5:1) #3293ba sobre #edf4f4, 9.2pt (12.25px) | .css-1aehd4n
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | .MuiTab-root
+    contraste sin determinar por axe: 3 nodo(s)
+  Lighthouse: 94 | URL final http://localhost:3334/examenes | emulación 1350x940
+    falla color-contrast (peso 7): 3 elemento(s)
+    falla target-size (peso 7): 3 elemento(s)
+  ERROR /examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,2 s, captura 0,0 s, lighthouse 10,0 s, total 11,8 s
+
+== /mis-resultados (PAC_A)
+  carga: URL final /mis-resultados | encabezados ['Mis Resultados Médicos', 'Hemograma completo\n\nFecha: 24-10-2026\n\nCompletado', 'Hemograma completo', ''] | texto esperado «Mis Resultados»: True
+  lang='en'
+  fuente menor: 11 px (<span> «paciente») | textos bajo 12 px: 15 de 51 | menor tamaño con escalado CSS: 11 px («paciente»)
+  controles bajo 44x44 px: 13 de 20 {'boton': 1, 'enlace': 12, 'campo': 0}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  164,89 x 37,44   <a> Ir a Exámenes Médicos
+    enlace  146,14 x 37,44   <a> Ir a Mis Resultados
+    boton       37 x 37      <button> Menú de usuario
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Mis Resultados
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 18 aprobadas, 0 por revisar
+    serious color-contrast: 1 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.13:1 (exige 4.5:1) #3293ba sobre #edf4f4, 9.2pt (12.25px) | .css-1aehd4n
+    contraste sin determinar por axe: 0 nodo(s)
+  Lighthouse: 93 | URL final http://localhost:3334/mis-resultados | emulación 1350x940
+    falla color-contrast (peso 7): 1 elemento(s)
+    falla heading-order (peso 3): 7 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,2 s, captura 0,1 s, lighthouse 9,9 s, total 11,8 s
+
+== /ayuda (PAC_A)
+  carga: URL final /ayuda | encabezados ['Centro de Ayuda', 'Preguntas Frecuentes Generales', '¿Cómo cambio mi contraseña?', '¿Cómo accedo a mis exámenes médicos?'] | texto esperado «Ayuda»: True
+  lang='en'
+  fuente menor: 11 px (<span> «paciente») | textos bajo 12 px: 8 de 41 | menor tamaño con escalado CSS: 11 px («paciente»)
+  controles bajo 44x44 px: 14 de 21 {'boton': 2, 'enlace': 12, 'campo': 0}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  164,89 x 37,44   <a> Ir a Exámenes Médicos
+    enlace  141,47 x 37,44   <a> Ir a Mis Resultados
+    boton       37 x 37      <button> Menú de usuario
+    boton    78,88 x 33,44   <button> Volver
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Mis Resultados
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 19 aprobadas, 0 por revisar
+    serious color-contrast: 1 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.2:1 (exige 4.5:1) #3293ba sobre #f5f5f5, 9.2pt (12.25px) | .css-1kzsz2u
+    contraste sin determinar por axe: 0 nodo(s)
+  Lighthouse: 93 | URL final http://localhost:3334/ayuda | emulación 1350x940
+    falla color-contrast (peso 7): 1 elemento(s)
+    falla heading-order (peso 3): 3 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,2 s, captura 0,1 s, lighthouse 10,0 s, total 11,8 s
+
+Sesión iniciada con MED1 (qa_medico1, rol medico) en 1,7 s
+
+== /pacientes (MED1)
+  carga: URL final /pacientes | encabezados ['Gestión de Pacientes', 'Enlaces Rápidos', 'Información', 'Contacto'] | texto esperado «Gestión de Pacientes»: True
+  lang='en'
+  fuente menor: 11 px (<span> «medico») | textos bajo 12 px: 9 de 28 | menor tamaño con escalado CSS: 11 px («medico»)
+  controles bajo 44x44 px: 16 de 17 {'boton': 3, 'enlace': 13, 'campo': 0}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  115,75 x 37,44   <a> Ir a Pacientes
+    enlace  164,89 x 37,44   <a> Ir a Exámenes Médicos
+    boton       37 x 37      <button> Menú de usuario
+    boton    98,58 x 33,44   <button> Buscar
+    boton   168,64 x 33,44   <button> Registrar Paciente
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Pacientes
+    enlace  101,53 x 27,91   <a> Exámenes
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 21 aprobadas, 1 por revisar
+    serious color-contrast: 2 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.13:1 (exige 4.5:1) #3293ba sobre #edf4f4, 9.2pt (12.25px) | .css-1aehd4n
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | .MuiButton-outlined
+    contraste sin determinar por axe: 1 nodo(s)
+  Lighthouse: 96 | URL final http://localhost:3334/pacientes | emulación 1350x940
+    falla color-contrast (peso 7): 2 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,1 s, captura 0,1 s, lighthouse 9,9 s, total 11,7 s
+
+== /pacientes/nuevo (MED1)
+  carga: URL final /pacientes/nuevo | encabezados ['Registrar nuevo paciente', '1. Información Personal', '2. Información de Contacto', 'Contacto de Emergencia'] | texto esperado «Paciente»: True
+  lang='en'
+  fuente menor: 11 px (<span> «medico») | textos bajo 12 px: 9 de 57 | menor tamaño con escalado CSS: 10,5 px («Fecha de Nacimiento»)
+  controles bajo 44x44 px: 21 de 37 {'boton': 3, 'enlace': 13, 'campo': 5}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  115,75 x 37,44   <a> Ir a Pacientes
+    enlace  164,89 x 37,44   <a> Ir a Exámenes Médicos
+    boton       37 x 37      <button> Menú de usuario
+    campo     1160 x 40      <textarea> direccion | caja visual del campo 1188 x 73
+    campo       39 x 39      <input> tiene_convenio
+    campo     1160 x 40      <textarea> alergias | caja visual del campo 1188 x 73
+    campo     1160 x 40      <textarea> enfermedades_cronicas | caja visual del campo 1188 x 73
+    campo     1160 x 40      <textarea> discapacidades | caja visual del campo 1188 x 73
+    boton    88,89 x 33,44   <button> Cancelar
+    boton   168,64 x 33,44   <button> Registrar Paciente
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Pacientes
+    enlace  101,53 x 27,91   <a> Exámenes
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: no corresponde en esta pantalla (alcance definido)
+  Lighthouse: 92 | URL final http://localhost:3334/pacientes/nuevo | emulación 1350x940
+    falla aria-input-field-name (peso 7): 3 elemento(s)
+    falla color-contrast (peso 7): 7 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, captura 0,1 s, lighthouse 10,0 s, total 11,7 s
+
+== /examenes/2 (MED1)
+  carga: URL final /examenes/2 | encabezados ['Detalle del Examen Médico', 'Tipo de Examen', 'Paciente', 'Diagnóstico'] | texto esperado «Detalle del Examen»: True
+  lang='en'
+  fuente menor: 11 px (<span> «medico») | textos bajo 12 px: 10 de 42 | menor tamaño con escalado CSS: 11 px («medico»)
+  controles bajo 44x44 px: 18 de 18 {'boton': 5, 'enlace': 13, 'campo': 0}
+    enlace     180 x 36,92   <a> Logo del Sistema Médico
+    enlace      64 x 37,44   <a> Ir a undefined
+    enlace  112,33 x 37,44   <a> Ir a Pacientes
+    enlace  169,61 x 37,44   <a> Ir a Exámenes Médicos
+    boton       37 x 37      <button> Menú de usuario
+    boton    78,88 x 33,44   <button> Volver
+    boton    91,53 x 33,44   <button> Editar
+    boton   149,56 x 27,91   <button> Subir Documentos
+    boton     1182 x 33,44   <button> resultado_examen.pdf
+    enlace     140 x 28,72   <a> Logo del Sistema Médico
+    enlace  101,53 x 27,91   <a> Inicio
+    enlace  101,53 x 27,91   <a> Pacientes
+    enlace  101,53 x 27,91   <a> Exámenes
+    enlace   76,34 x 27,91   <a> Acerca de
+    enlace   76,34 x 27,91   <a> Ayuda
+    enlace   76,34 x 27,91   <a> Mi Cuenta
+    enlace  139,77 x 27,91   <a> Política de Privacidad
+    enlace  111,13 x 27,91   <a> Términos de Uso
+  axe: 1 reglas con violaciones, 18 aprobadas, 0 por revisar
+    serious color-contrast: 5 nodo(s): Elements must meet minimum color contrast ratio thresholds
+      contraste 3.13:1 (exige 4.5:1) #3293ba sobre #edf4f4, 9.2pt (12.25px) | .css-1aehd4n
+      contraste 3.2:1 (exige 4.5:1) #3293ba sobre #f5f5f5, 9.2pt (12.25px) | .css-1x8u7f6
+      contraste 3.2:1 (exige 4.5:1) #3293ba sobre #f5f5f5, 9.2pt (12.25px) | .css-1x4u2x0
+      contraste 3.48:1 (exige 4.5:1) #ffffff sobre #3293ba, 8.5pt (11.375px) | .MuiButton-contained
+      contraste 3.48:1 (exige 4.5:1) #3293ba sobre #ffffff, 9.2pt (12.25px) | .css-13qre6h
+    contraste sin determinar por axe: 0 nodo(s)
+  Lighthouse: 95 | URL final http://localhost:3334/examenes/2 | emulación 1350x940
+    falla color-contrast (peso 7): 5 elemento(s)
+  tiempos: carga 1,6 s, tamanos_lang 0,0 s, axe 0,1 s, captura 0,1 s, lighthouse 10,0 s, total 11,8 s
+
+Verificaciones ejecutadas: {'axe': 9, 'lighthouse': 9, 'fuente': 10, 'controles_44': 10, 'lang': 10, 'total': 48}
+Errores de consola del navegador: 1
+   http://localhost:3334/examenes/2 Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+Errores de la corrida: ['/examenes/2 redirige a /examenes', '/examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla']
+Las partes B (teclado, zoom, ayuda, mensajes de error), C (5 participantes, T1 a T4 y SUS) y D (NFR-USAB-4) no se ejecutaron: son manuales.
+
+Bloques: axe 1,4 s | lighthouse 1 min 39,7 s | tamanos_y_lang 0,1 s
+Otros: arranque_navegador 0,1 s | inicio_de_sesion 3,4 s | carga_de_pantallas 16,0 s | capturas 0,7 s | resto (importaciones, versiones, escritura y cierre) 0,5 s
+TIEMPO TOTAL de la corrida: 2 min 1,9 s (121,9 s)

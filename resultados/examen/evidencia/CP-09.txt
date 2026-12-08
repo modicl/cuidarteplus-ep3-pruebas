@@ -1,0 +1,81 @@
+CP-09 2026-12-07 21:10
+SHA-256 originales:
+  resultado_examen.pdf 2097152 bytes cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+  informe.doc 25088 bytes f0fa053dbfbe298d6887aed9c61e069aff744a75c82d4867f61aa72dcca1b920
+  presentacion.ppt 261120 bytes d7e7b097521e7fed64e3035c51801f13479206bcec61fcfbaecc91a1bc6aea5f
+  radiografia.jpg 692 bytes 7caed7975efa8cac2fb620cfb57d74ea4348c029c5b1cfa9ae35ed26f4201899
+  imagen.png 184 bytes c859f77c972788fadf5a8100c81f5f182178b0a96048a287d96b627c58f50365
+
+### Paso 1: UI adjuntar resultado_examen.pdf a EX_A3
+  respuesta UI: 201 POST http://localhost:4445/documentos {"documentos":[{"id":"10","nombre_archivo":"resultado_examen.pdf","created_at":"2026-12-08T00:10:56.458Z"}]}
+toasts: []
+
+### Paso 2: API 5 formatos a EX_A1
+resultado_examen.pdf (application/pdf): HTTP 201 (0.05s) {"documentos": [{"id": "11", "nombre_archivo": "resultado_examen.pdf", "created_at": "2026-12-08T00:11:08.834Z"}]}
+informe.doc (application/msword): HTTP 500 (0.01s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+presentacion.ppt (application/vnd.ms-powerpoint): HTTP 500 (0.03s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+radiografia.jpg (image/jpeg): HTTP 500 (0.02s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+imagen.png (image/png): HTTP 500 (0.0s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+
+### Paso 3: BD
+id | examen_medico_id | paciente_id |    nombre_archivo    |  bytes  
+----+------------------+-------------+----------------------+---------
+  2 |                2 |           1 | resultado_examen.pdf | 2097152
+ 10 |                4 |           1 | resultado_examen.pdf | 2097152
+ 11 |                2 |           1 | resultado_examen.pdf | 2097152
+(3 rows)
+
+### Paso 4: descarga y SHA-256
+resultado_examen.pdf id 11: HTTP 200 Content-Type=application/pdf Content-Disposition=attachment; filename="resultado_examen.pdf" bytes=2097152 SHA-256 igual al original: True
+
+### Paso 5: auditoría
+id | usuario_id |                         accion                          
+----+------------+---------------------------------------------------------
+ 66 |          4 | DOCUMENTOS_CREAR: subió 1 documento(s) para examen ID 4
+ 67 |          4 | DOCUMENTOS_CREAR: subió 1 documento(s) para examen ID 2
+(2 rows)
+mimetypes aceptados por el código: 15:    if (file.mimetype === "application/pdf") {
+34:function requireRole(req, allowedRoles) {
+48:    const hasRole = allowedRoles.some(role => userRoles.includes(role));
+232:    res.setHeader("Content-Type", "application/pdf");
+

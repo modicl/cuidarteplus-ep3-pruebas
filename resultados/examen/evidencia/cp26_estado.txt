@@ -1,0 +1,4 @@
+corrida 1 exit=0
+corrida 2 exit=0
+corrida 3 exit=0
+resumen exit=0

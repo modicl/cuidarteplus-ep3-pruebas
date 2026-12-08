@@ -1,0 +1,30 @@
+CP-18 2026-12-07 21:20
+
+### Paso 1: POST /pacientes con P2
+HTTP 201 (0.01s) {"id": "23", "rut": "13572468-8", "primer_nombre": "<img src=x onerror=alert('XSS-2')>", "apellido_paterno": "Lillo", "apellido_materno": "Bravo", "fecha_nacimiento": "1991-04-04T00:00:00.000Z", "sexo": "F", "nacionalidad": null, "estado_civil": null | Content-Type: application/json; charset=utf-8
+
+### Paso 2: POST /examenes con P1 y P3
+HTTP 201 (0.02s) {"id": "10", "tipo_examen_medico_id": "1", "paciente_id": "1", "diagnosis": "<script>alert('XSS-1')</script>", "tratamiento": null, "observaciones": "\"><svg onload=alert('XSS-3')>", "notas": null, "created_at": "2026-12-08T00:20:14.798Z"} | Content-Type: application/json; charset=utf-8
+
+--- chromium ---
+3 ficha del paciente (búsqueda por RUT, la lista ya no existe en ETB): payload como texto: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+3 registro del paciente: valor del campo primer_nombre: <img src=x onerror=alert('XSS-2')> | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 Mis Resultados: texto visible incluye '<script>': False | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 Mis Resultados con tarjetas desplegadas: P1 como texto: True y P3: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 detalle del examen como paciente: URL final http://localhost:3334/examenes (en ETB el detalle responde 500 al paciente, ver CP-04)
+4b detalle del examen como admin: P1 como texto: True y P3: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+5 Auditoría: muestra la acción PACIENTES_CREAR con el nombre como texto: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+6 diálogos de alerta detectados: []
+
+--- firefox ---
+3 ficha del paciente (búsqueda por RUT, la lista ya no existe en ETB): payload como texto: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+3 registro del paciente: valor del campo primer_nombre: <img src=x onerror=alert('XSS-2')> | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 Mis Resultados: texto visible incluye '<script>': False | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 Mis Resultados con tarjetas desplegadas: P1 como texto: True y P3: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+4 detalle del examen como paciente: URL final http://localhost:3334/examenes (en ETB el detalle responde 500 al paciente, ver CP-04)
+4b detalle del examen como admin: P1 como texto: True y P3: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+5 Auditoría: muestra la acción PACIENTES_CREAR con el nombre como texto: True | DOM: {'imgX': 0, 'svgOnload': 0, 'scriptXSS': 0, 'onerror': 0}
+6 diálogos de alerta detectados: []
+
+### Paso 7: resumen
+diálogos en Chromium: 0 | en Firefox: 0

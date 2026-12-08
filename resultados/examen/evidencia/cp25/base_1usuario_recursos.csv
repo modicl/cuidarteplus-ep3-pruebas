@@ -1,0 +1,15 @@
+hora,contenedor,cpu,memoria
+21:48:01,cuidarteplus-backend-et,2.47%,37.7MiB / 512MiB
+21:48:01,cuidarteplus-postgres-et,2.58%,59.52MiB / 1GiB
+21:48:11,cuidarteplus-backend-et,1.43%,39.1MiB / 512MiB
+21:48:11,cuidarteplus-postgres-et,2.61%,59.77MiB / 1GiB
+21:48:20,cuidarteplus-backend-et,1.42%,40.38MiB / 512MiB
+21:48:20,cuidarteplus-postgres-et,0.60%,59.33MiB / 1GiB
+21:48:30,cuidarteplus-backend-et,2.03%,41.12MiB / 512MiB
+21:48:30,cuidarteplus-postgres-et,0.65%,59.27MiB / 1GiB
+21:48:40,cuidarteplus-backend-et,1.52%,42.27MiB / 512MiB
+21:48:40,cuidarteplus-postgres-et,0.65%,60MiB / 1GiB
+21:48:50,cuidarteplus-backend-et,1.54%,31.36MiB / 512MiB
+21:48:50,cuidarteplus-postgres-et,0.61%,59.69MiB / 1GiB
+21:49:00,cuidarteplus-backend-et,0.63%,31.18MiB / 512MiB
+21:49:00,cuidarteplus-postgres-et,0.63%,59.67MiB / 1GiB

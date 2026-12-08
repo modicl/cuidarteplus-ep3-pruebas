@@ -1,0 +1,173 @@
+CP-27 parte A (automática), resumen de 3 corridas, 2026-12-07 21:47
+Las partes B (teclado, zoom, ayuda, mensajes de error), C (5 participantes, T1 a T4 y SUS) y D (NFR-USAB-4) no se ejecutaron: son manuales.
+
+### Paso 1: versiones y condiciones
+python 3.13.11, playwright 1.64.1, lighthouse 13.5.0, axe-core 4.14.0, node v25.2.1, chromium 156.0.8078.4
+Chromium sin interfaz (headless) | tamaños y axe en ventana 1280x900 | Lighthouse: preset desktop, solo accesibilidad, 1 corrida por pantalla
+axe: reglas wcag2a, wcag2aa, wcag21aa | base.dump recargada antes de cada corrida (fuera del tiempo medido) | EX_A1 = 2
+
+### Paso 2: tiempo por corrida y mediana
+Corrida 1 (inicio 2026-12-07 21:41:39): 2 min 4,1 s (124,1 s) | axe 1,8 s | lighthouse 1 min 41,5 s | tamanos_y_lang 0,1 s | verificaciones 48 | errores 2
+    otros: arranque_navegador 0,1 s | inicio_de_sesion 3,3 s | carga_de_pantallas 16,1 s | capturas 0,7 s | resto (importaciones, versiones, escritura y cierre) 0,5 s
+Corrida 2 (inicio 2026-12-07 21:43:43): 2 min 1,9 s (121,9 s) | axe 1,4 s | lighthouse 1 min 39,7 s | tamanos_y_lang 0,1 s | verificaciones 48 | errores 2
+    otros: arranque_navegador 0,1 s | inicio_de_sesion 3,4 s | carga_de_pantallas 16,0 s | capturas 0,7 s | resto (importaciones, versiones, escritura y cierre) 0,5 s
+Corrida 3 (inicio 2026-12-07 21:45:45): 2 min 1,9 s (121,9 s) | axe 1,3 s | lighthouse 1 min 39,8 s | tamanos_y_lang 0,1 s | verificaciones 48 | errores 2
+    otros: arranque_navegador 0,1 s | inicio_de_sesion 3,4 s | carga_de_pantallas 16,1 s | capturas 0,7 s | resto (importaciones, versiones, escritura y cierre) 0,5 s
+MEDIANA (valor oficial): 2 min 1,9 s (121,9 s)
+Mediana por bloque (no necesariamente suma la mediana total): axe 1,4 s | lighthouse 1 min 39,8 s | tamanos_y_lang 0,1 s
+
+Tiempo por pantalla (corridas 1 / 2 / 3, segundos):
+  /login
+    carga         1,80 / 1,78 / 1,83 | mediana 1,80
+    tamanos_lang  0,00 / 0,00 / 0,00 | mediana 0,00
+    axe           0,52 / 0,13 / 0,12 | mediana 0,13
+    captura       0,10 / 0,11 / 0,10 | mediana 0,10
+    lighthouse    11,20 / 9,96 / 9,92 | mediana 9,96
+    total         13,62 / 11,98 / 11,97 | mediana 11,98
+  /registro
+    carga         1,56 / 1,56 / 1,57 | mediana 1,56
+    tamanos_lang  0,00 / 0,00 / 0,00 | mediana 0,00
+    axe           0,11 / 0,12 / 0,11 | mediana 0,11
+    captura       0,11 / 0,10 / 0,09 | mediana 0,10
+    lighthouse    9,90 / 9,93 / 9,92 | mediana 9,92
+    total         11,68 / 11,71 / 11,70 | mediana 11,70
+  /home
+    carga         1,58 / 1,58 / 1,58 | mediana 1,58
+    tamanos_lang  0,01 / 0,01 / 0,01 | mediana 0,01
+    axe           0,15 / 0,16 / 0,15 | mediana 0,15
+    captura       0,07 / 0,07 / 0,07 | mediana 0,07
+    lighthouse    9,90 / 9,97 / 10,01 | mediana 9,97
+    total         11,71 / 11,79 / 11,81 | mediana 11,79
+  /examenes
+    carga         1,58 / 1,59 / 1,57 | mediana 1,58
+    tamanos_lang  0,01 / 0,01 / 0,01 | mediana 0,01
+    axe           0,22 / 0,21 / 0,19 | mediana 0,21
+    captura       0,05 / 0,05 / 0,05 | mediana 0,05
+    lighthouse    10,08 / 10,03 / 10,02 | mediana 10,03
+    total         11,94 / 11,89 / 11,84 | mediana 11,89
+  /examenes/2
+    carga         1,61 / 1,59 / 1,59 | mediana 1,59
+    tamanos_lang  0,01 / 0,01 / 0,01 | mediana 0,01
+    axe           0,16 / 0,16 / 0,15 | mediana 0,16
+    captura       0,05 / 0,05 / 0,06 | mediana 0,05
+    lighthouse    10,05 / 9,99 / 10,04 | mediana 10,04
+    total         11,88 / 11,80 / 11,84 | mediana 11,84
+  /mis-resultados
+    carga         1,60 / 1,61 / 1,61 | mediana 1,61
+    tamanos_lang  0,01 / 0,01 / 0,01 | mediana 0,01
+    axe           0,18 / 0,15 / 0,18 | mediana 0,18
+    captura       0,07 / 0,07 / 0,07 | mediana 0,07
+    lighthouse    10,13 / 9,94 / 9,96 | mediana 9,96
+    total         11,99 / 11,78 / 11,83 | mediana 11,83
+  /ayuda
+    carga         1,60 / 1,58 / 1,59 | mediana 1,59
+    tamanos_lang  0,00 / 0,00 / 0,00 | mediana 0,00
+    axe           0,17 / 0,15 / 0,16 | mediana 0,16
+    captura       0,08 / 0,06 / 0,07 | mediana 0,07
+    lighthouse    10,11 / 10,01 / 10,15 | mediana 10,11
+    total         11,96 / 11,81 / 11,97 | mediana 11,96
+  /pacientes
+    carga         1,57 / 1,57 / 1,58 | mediana 1,57
+    tamanos_lang  0,00 / 0,00 / 0,00 | mediana 0,00
+    axe           0,13 / 0,14 / 0,12 | mediana 0,13
+    captura       0,05 / 0,05 / 0,05 | mediana 0,05
+    lighthouse    10,05 / 9,93 / 9,90 | mediana 9,93
+    total         11,81 / 11,69 / 11,66 | mediana 11,69
+  /pacientes/nuevo
+    carga         1,60 / 1,59 / 1,58 | mediana 1,59
+    tamanos_lang  0,01 / 0,01 / 0,01 | mediana 0,01
+    captura       0,06 / 0,06 / 0,07 | mediana 0,06
+    lighthouse    10,07 / 10,00 / 9,99 | mediana 10,00
+    total         11,74 / 11,66 / 11,65 | mediana 11,66
+  /examenes/2
+    carga         1,60 / 1,59 / 1,57 | mediana 1,59
+    tamanos_lang  0,00 / 0,00 / 0,00 | mediana 0,00
+    axe           0,14 / 0,14 / 0,13 | mediana 0,14
+    captura       0,06 / 0,07 / 0,06 | mediana 0,06
+    lighthouse    9,97 / 9,96 / 9,90 | mediana 9,96
+    total         11,77 / 11,77 / 11,67 | mediana 11,77
+
+### Paso 3: resultados por pantalla (corrida 3; la comparación entre corridas va al final)
+ruta | cuenta | Lighthouse | axe serious (reglas/nodos) | axe critical | fuente menor px | controles <44 px | lang | URL final
+/login | sin sesión | 96 | 1/3 color-contrast | 0 | 12,25 | 4 de 5 | en | /login
+/registro | sin sesión | 95 | 1/2 color-contrast | 0 | 12,25 | 5 de 6 | en | /registro
+/home | PAC_A | 94 | 1/9 color-contrast | 0 | 11 | 22 de 23 | en | /home
+/examenes | PAC_A | 93 | 1/2 color-contrast | 0 | 11 | 30 de 31 | en | /examenes
+/examenes/2 | PAC_A | 94 | 1/3 color-contrast | 0 | 11 | 31 de 32 | en | /examenes
+/mis-resultados | PAC_A | 93 | 1/1 color-contrast | 0 | 11 | 13 de 20 | en | /mis-resultados
+/ayuda | PAC_A | 93 | 1/1 color-contrast | 0 | 11 | 14 de 21 | en | /ayuda
+/pacientes | MED1 | 96 | 1/2 color-contrast | 0 | 11 | 16 de 17 | en | /pacientes
+/pacientes/nuevo | MED1 | 92 | no se corre | no se corre | 11 | 21 de 37 | en | /pacientes/nuevo
+/examenes/2 | MED1 | 95 | 1/5 color-contrast | 0 | 11 | 18 de 18 | en | /examenes/2
+Violaciones de axe de otros impactos: ninguna
+Rutas que redirigen: [('/examenes/2', '/examenes')]
+
+### Paso 4: criterios de aceptación de la parte A
+FALLA | axe sin violaciones serious ni critical (medidas 9 de 9)
+     /login: serious color-contrast (3 nodos)
+     /registro: serious color-contrast (2 nodos)
+     /home: serious color-contrast (9 nodos)
+     /examenes: serious color-contrast (2 nodos)
+     /examenes/2: serious color-contrast (3 nodos)
+     /mis-resultados: serious color-contrast (1 nodos)
+     /ayuda: serious color-contrast (1 nodos)
+     /pacientes: serious color-contrast (2 nodos)
+     /examenes/2: serious color-contrast (5 nodos)
+NO EVALUADO COMPLETO | Lighthouse Accesibilidad de 90 o más (medidas 9 de 10)
+FALLA | Contraste de 4,5:1 (texto normal) y 3:1 (texto grande) (medidas 10 de 10)
+     /login: 3 nodo(s), razón mínima 3,48:1
+     /registro: 2 nodo(s), razón mínima 1,14:1
+     /home: 9 nodo(s), razón mínima 3,48:1
+     /examenes: 2 nodo(s), razón mínima 3,13:1
+     /examenes/2: 3 nodo(s), razón mínima 3,13:1
+     /mis-resultados: 1 nodo(s), razón mínima 3,13:1
+     /ayuda: 1 nodo(s), razón mínima 3,2:1
+     /pacientes: 2 nodo(s), razón mínima 3,13:1
+     /examenes/2: 5 nodo(s), razón mínima 3,13:1
+     /pacientes/nuevo: auditoría color-contrast de Lighthouse fallida (7 elemento(s))
+     Nota: axe en 9 pantallas y la auditoría color-contrast de Lighthouse en la restante. Nodos que axe no pudo determinar (revisión manual): {'/home': 3, '/examenes': 3, '/examenes/2': 3, '/pacientes': 1}
+FALLA | Fuente de 12 px o más (medidas 10 de 10)
+     /home: 11 px (15 textos bajo 12 px)
+     /examenes: 11 px (8 textos bajo 12 px)
+     /examenes/2: 11 px (8 textos bajo 12 px)
+     /mis-resultados: 11 px (15 textos bajo 12 px)
+     /ayuda: 11 px (8 textos bajo 12 px)
+     /pacientes: 11 px (9 textos bajo 12 px)
+     /pacientes/nuevo: 11 px (9 textos bajo 12 px)
+     /examenes/2: 11 px (10 textos bajo 12 px)
+     Nota: tamaño CSS calculado (font-size). Con el escalado por transform baja aún más en: {'/pacientes/nuevo': 10.5}
+FALLA | Controles táctiles de 44x44 px o más (medidas 10 de 10)
+     /login: 4 de 5
+     /registro: 5 de 6
+     /home: 22 de 23
+     /examenes: 30 de 31
+     /examenes/2: 31 de 32
+     /mis-resultados: 13 de 20
+     /ayuda: 14 de 21
+     /pacientes: 16 de 17
+     /pacientes/nuevo: 21 de 37
+     /examenes/2: 18 de 18
+     Nota: se mide la caja del propio elemento de cada botón, enlace y campo visible. Campos contados como menores cuya caja visual (MUI) mide 44x44 o más: {'/pacientes/nuevo': 4}
+FALLA | Atributo lang en español (medidas 10 de 10)
+     /login: lang='en'
+     /registro: lang='en'
+     /home: lang='en'
+     /examenes: lang='en'
+     /examenes/2: lang='en'
+     /mis-resultados: lang='en'
+     /ayuda: lang='en'
+     /pacientes: lang='en'
+     /pacientes/nuevo: lang='en'
+     /examenes/2: lang='en'
+
+### Paso 5: comparación entre corridas
+Pantallas con resultados distintos entre corridas: ninguna
+Error en la corrida 1: /examenes/2 redirige a /examenes
+Error en la corrida 1: /examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla
+Error en la corrida 2: /examenes/2 redirige a /examenes
+Error en la corrida 2: /examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla
+Error en la corrida 3: /examenes/2 redirige a /examenes
+Error en la corrida 3: /examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla
+
+Archivos: axe_cp27.json y lighthouse_cp27.json son los de la corrida 3; los de cada corrida quedan con sufijo _corrida<n>.
+Capturas CP-27_<pantalla>.png y CP-27_lh_<pantalla>.webp: corrida 3.

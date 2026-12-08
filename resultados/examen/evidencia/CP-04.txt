@@ -1,0 +1,33 @@
+CP-04 2026-12-07 21:04
+EX_A 2 DOC_A 2 EX_B 5 DOC_B 4
+
+### Paso 1: login PA
+T_A obtenido: True {'usuarioId': '3', 'nombreUsuario': 'paciente', 'rolId': '3', 'rolNombre': 'paciente', 'pacienteId': '1', 'roles': [{'id': '3', 'nombre': 'paciente'}], 'iat': 1796688248, 'exp': 1796695448}
+
+### Paso 2: propios
+/examenes/paciente/1 -> HTTP 200 application/json; charset=utf-8 3020 bytes
+/examenes/2 -> HTTP 500 application/json; charset=utf-8 105 bytes
+/documentos/2 -> HTTP 200 application/pdf 2097152 bytes
+
+### Paso 3: ajeno
+paso 3: GET /examenes/paciente/11 -> HTTP 403 (esperado 403) (0.0s) {"error":"No autorizado","glosa":"Solo puede ver sus propios exámenes"}
+
+### Paso 4: 
+paso 4: GET /examenes/5 -> HTTP 500 (esperado 404) (0.0s) {"error":"Error al obtener examen médico","glosa":"argument of AND must be type boolean, not type text"}
+
+### Paso 5: 
+paso 5: GET /documentos/examen/5 -> HTTP 403 (esperado 403) (0.03s) {"error":"No autorizado","glosa":"Solo puede ver sus propios documentos"}
+
+### Paso 6: 
+paso 6: GET /documentos/4 -> HTTP 403 (esperado 403) (0.04s) {"error":"No autorizado","glosa":"Solo puede ver sus propios documentos"}
+  SHA-256 del contenido recibido: e48aa42ceb6981ab988500e1db1382cfef479ce5098d45c7995c031c233f8fbe | SHA-256 original DOC_B (resultado_examen.pdf): cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+
+### Paso 7: 
+paso 7: GET /pacientes/11 -> HTTP 403 (esperado 403) (0.0s) {"error":"No autorizado","glosa":"Solo puede ver sus propios datos"}
+
+### Paso 8: listado /examenes
+HTTP 200 (0.01s) cantidad=7 paciente_ids=['1']
+
+### Paso 9: UI abrir /examenes/EX_B como PA
+URL: http://localhost:3334/examenes | texto: Exámenes Médicos | Mis Resultados |  | paciente |  | Paciente | Mis Exámenes Médicos | Consulta y visualiza tus exámenes médicos y resultados. | LISTAR EXÁMENES | Tipo de Examen | 0 | Diagnóstico | 0 | Fecha | 0 | Documentos | Acciones | Hemograma completo |  | Dato sintetico MAT2 |  | 24-10-2026 |  | 1 documento |  | Hemograma completo |  | Dato sinte
+¿aparece diagnóstico de EX_B 'Dato sintetico B1'? False

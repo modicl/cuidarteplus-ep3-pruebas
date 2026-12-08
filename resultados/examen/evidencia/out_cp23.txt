@@ -1,0 +1,23 @@
+CP-23 2026-12-07 21:32
+(0, '')
+estado base restaurado antes del caso;  u  | p  | e | d 
+----+----+---+---
+ 14 | 21 | 8 | 7
+(1 row)
+
+### Paso 1: política de respaldo documentada
+búsqueda de 'respaldo|backup|retención|RTO|RPO|pg_dump' en README.md, BACKEND/README.md, docker-compose.yml, Dockerfile y docs/CLAUDE.md (CLAUDE.md es contexto del equipo, no del producto):
+
+frecuencia / retención / ubicación / responsable definidos en la entrega: no se encontró ninguno (ver búsqueda)
+
+### Paso 2: línea base
+{'usuarios': 14, 'roles': 5, 'usuario_roles': 12, 'tipo_examen_medico': 86, 'pacientes': 21, 'examen_medico': 8, 'documentos_examen': 7, 'auditoria': 32}
+SHA-256 DOC_A1: cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+
+### Paso 3: respaldo
+hora del respaldo: 21:32:38
+pg_dump: 0 
+docker cp: 0 44753 bytes SHA-256 3ced2c84b6ec5d754f3e8f7a3de684370d40caeb2d5cd9e0ba3f6e035a8d74f7
+
+### Paso 4: desastre: DROP DATABASE
+DROP DATABASE 
