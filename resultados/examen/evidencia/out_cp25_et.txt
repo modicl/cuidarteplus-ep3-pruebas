@@ -23,3 +23,97 @@ A_run3 k6 salió con 0 en 183 s
 después: 242 |  147 |       34
    duración 188 s
 == parte B 1 21:58:24
+restore 0 | antes: 215 |    7 |       34
+B_run1 k6 salió con 99 en 425 s
+después: 27318 |    7 |       34
+   duración 430 s
+== parte B 2 22:05:34
+restore 0 | antes: 215 |    7 |       34
+B_run2 k6 salió con 99 en 425 s
+después: 27307 |    7 |       34
+   duración 430 s
+== parte B 3 22:12:44
+restore 0 | antes: 215 |    7 |       34
+B_run3 k6 salió con 99 en 427 s
+después: 27440 |    7 |       34
+   duración 432 s
+== parte C 22:19:56
+restore 0 | antes: 215 |    7 |       34
+C_volumen k6 salió con 0 en 32 s
+después: 215 |    7 |       34
+   duración 37 s
+== parte E 22:20:33
+restore 0 | antes: 215 |    7 |       34
+E_documentos k6 salió con 0 en 3 s
+después: 215 |   17 |       34
+   duración 7 s
+== parte F 22:20:40
+restore 0 | antes: 215 |    7 |       34
+F_estres k6 salió con 0 en 790 s
+después: 36863 |    7 |       34
+   duración 795 s
+== parte G 22:33:55
+restore 0 | antes: 215 |    7 |       34
+G_sin_token k6 salió con 0 en 3 s
+después: 215 |    7 |       34
+   duración 8 s
+== parte D 22:34:03
+Traceback (most recent call last):
+  File "C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\cp25\parte_d.py", line 38, in <module>
+    ctx = p.chromium.launch_persistent_context(prof, headless=True, args=["--remote-debugging-port=%d" % PORT], viewport={"width": 412, "height": 823})
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\sync_api\_generated.py", line 4412, in launch_persistent_context
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.launch_persistent_context(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<52 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_sync_base.py", line 111, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_browser_type.py", line 170, in launch_persistent_context
+    result = await self._channel.send_return_as_dict(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "launchPersistentContext", TimeoutSettings.launch_timeout, params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_connection.py", line 105, in send_return_as_dict
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Villa\qa-browsers\pw1641\Lib\site-packages\playwright\_impl\_connection.py", line 636, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: BrowserType.launch_persistent_context: Executable doesn't exist at C:\Users\Villa\AppData\Local\ms-playwright\chromium_headless_shell-1248\chrome-headless-shell-win64\chrome-headless-shell.exe
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     playwright install                                     ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+   duración 0 s
+total 2770 s
+time="2026-12-07T22:34:03-03:00" level=warning msg="a network with name cuidarteplus-network exists but was not created for project \"cuidarteplus-et\".\nSet `external: true` to use an existing network"
+ Container cuidarteplus-postgres-et Recreate 
+ Container cuidarteplus-postgres-et Recreated 
+ Container cuidarteplus-backend-et Recreate 
+ Container cuidarteplus-backend-et Recreated 
+ Container cuidarteplus-frontend-et Recreate 
+ Container cuidarteplus-frontend-et Recreated 
+ Container cuidarteplus-postgres-et Starting 
+ Container cuidarteplus-postgres-et Started 
+ Container cuidarteplus-postgres-et Waiting 
+ Container cuidarteplus-postgres-et Healthy 
+ Container cuidarteplus-backend-et Starting 
+ Container cuidarteplus-backend-et Started 
+ Container cuidarteplus-frontend-et Starting 
+ Container cuidarteplus-frontend-et Started 
+restore base (0, '')
+SECUENCIA_COMPLETA 2026-12-07 22:34:43

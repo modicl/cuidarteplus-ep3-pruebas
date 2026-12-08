@@ -1,0 +1,41 @@
+{
+ "url": "http://localhost:3334/home",
+ "lighthouse": "13.5.0",
+ "flags": {
+  "port": 9333,
+  "output": "json",
+  "logLevel": "error",
+  "onlyCategories": [
+   "performance"
+  ],
+  "formFactor": "mobile",
+  "screenEmulation": {
+   "mobile": true,
+   "width": 412,
+   "height": 823,
+   "deviceScaleFactor": 1.75,
+   "disabled": false
+  },
+  "throttlingMethod": "devtools",
+  "throttling": {
+   "rttMs": 150,
+   "throughputKbps": 1638.4,
+   "requestLatencyMs": 562.5,
+   "downloadThroughputKbps": 1474.56,
+   "uploadThroughputKbps": 675,
+   "cpuSlowdownMultiplier": 4
+  },
+  "disableStorageReset": true
+ },
+ "results": [
+  {
+   "rep": 1,
+   "finalUrl": "http://localhost:3334/home",
+   "load_ms": 4215,
+   "lcp_ms": 5325.562,
+   "fcp_ms": 4491.929,
+   "perf_score": 0.68,
+   "runWarnings": []
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+Chromium 156.0.8078.4 | Playwright 1.64.1
+== /login (sin sesión, caché vacía) ==
+[rep 1] rep 1: finalUrl=http://localhost:3334/login load=9043 ms LCP=9295 ms FCP=9295 ms score=0.56 
+[rep 2] rep 1: finalUrl=http://localhost:3334/login load=4205 ms LCP=4369 ms FCP=4369 ms score=0.72 
+[rep 3] rep 1: finalUrl=http://localhost:3334/login load=4265 ms LCP=4443 ms FCP=4443 ms score=0.71 
+[rep 4] rep 1: finalUrl=http://localhost:3334/login load=4230 ms LCP=4402 ms FCP=4402 ms score=0.71 
+[rep 5] rep 1: finalUrl=http://localhost:3334/login load=4236 ms LCP=4415 ms FCP=4415 ms score=0.71 
+== /home con sesión de PAC_A ==
+[rep 1] rep 1: finalUrl=http://localhost:3334/home load=4223 ms LCP=5372 ms FCP=4548 ms score=0.68 
+[rep 2] rep 1: finalUrl=http://localhost:3334/home load=4203 ms LCP=5345 ms FCP=4483 ms score=0.68 
+[rep 3] rep 1: finalUrl=http://localhost:3334/home load=4215 ms LCP=5326 ms FCP=4492 ms score=0.68 
+[rep 4] rep 1: finalUrl=http://localhost:3334/home load=4204 ms LCP=5312 ms FCP=4501 ms score=0.68 
+[rep 5] rep 1: finalUrl=http://localhost:3334/home load=4216 ms LCP=5341 ms FCP=4490 ms score=0.68 
+
+Resumen (mediana de 5 repeticiones):
+  login: URL final http://localhost:3334/login | load mediana 4236 ms | LCP mediana 4415 ms | Lighthouse 13.5.0
+  home: URL final http://localhost:3334/home | load mediana 4215 ms | LCP mediana 5341 ms | Lighthouse 13.5.0

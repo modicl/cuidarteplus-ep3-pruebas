@@ -1,0 +1,62 @@
+$ docker run --rm --network cuidarteplus-network --cpus 6 --memory 4g -v C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\cp25:/work -v C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\datos:/datos:ro -v C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\evidencia\cp25:/out grafana/k6 run --no-color --summary-export=/out/E_documentos.json /work/k6/e_documentos.js
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /work/k6/e_documentos.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 1 max VUs, 10m30s max duration (incl. graceful stop):
+              * default: 10 iterations shared among 1 VUs (maxDuration: 10m0s, gracefulStop: 30s)
+
+
+
+  █ THRESHOLDS 
+
+    http_req_duration{op:descarga}
+    ✓ 'max<10000' max=45.55ms
+
+    http_req_duration{op:subida}
+    ✓ 'max<10000' max=35.84ms
+
+    http_req_failed
+    ✓ 'rate==0' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 20      45.066019/s
+    checks_succeeded...: 100.00% 20 out of 20
+    checks_failed......: 0.00%   0 out of 20
+
+    ✓ subida 201
+    ✓ descarga 200 y 2 MB
+
+    HTTP
+    http_req_duration..............: avg=19.62ms med=16.61ms p(90)=34.83ms p(95)=42.03ms max=45.55ms
+      { expected_response:true }...: avg=19.62ms med=16.61ms p(90)=34.83ms p(95)=42.03ms max=45.55ms
+      { op:descarga }..............: avg=23.37ms med=18.43ms p(90)=42.67ms p(95)=44.11ms max=45.55ms
+      { op:subida }................: avg=19.06ms med=15.95ms p(90)=26.71ms p(95)=31.28ms max=35.84ms
+    http_req_failed................: 0.00% 0 out of 22
+    http_reqs......................: 22    49.572621/s
+
+    EXECUTION
+    iteration_duration.............: avg=43.4ms  med=39.57ms p(90)=59.47ms p(95)=61.07ms max=62.67ms
+    iterations.....................: 10    22.53301/s
+
+    NETWORK
+    data_received..................: 21 MB 47 MB/s
+    data_sent......................: 21 MB 47 MB/s
+
+
+
+
+running (00m00.4s), 0/1 VUs, 10 complete and 0 interrupted iterations
+default ✓ [ 100% ] 1 VUs  00m00.4s/10m0s  10/10 shared iters
+
+Código de salida de k6: 0 (99 = umbral incumplido)
