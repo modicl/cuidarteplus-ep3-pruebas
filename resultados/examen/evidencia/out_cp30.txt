@@ -1,0 +1,46 @@
+CP-30 navegación centrada en el paciente (ERS v2.0 §2.2, NFR-USAB-4) 2026-12-07 22:01:32
+Ejecución concurrente con CP-25 (k6 en curso): los tiempos incluyen esa carga de fondo.
+
+### Paso 0: precondición: paciente propio con 3 exámenes
+  paciente 41.564.313-6 creado (id 31) con 3 exámenes
+
+### Paso 1: MED1 recorre el flujo desde la ficha: buscar, ver exámenes, abrir uno, volver y registrar uno nuevo
+menú de MED1: ['Pacientes', 'Exámenes Médicos', 'Pacientes', 'Exámenes Médicos']
+  MED1: ficha con 3 exámenes en la lista (pie de tabla []) en 4.7 s | botones de la fila: ['Editar examen']
+  MED1: examen abierto dentro de la ficha (URL /pacientes) | diagnóstico «CP-30 examen previo 3» (6.4 s)
+  MED1: vuelve a la lista de la ficha: 3 filas
+  MED1: paciente preseleccionado «Navegacion Ficha Prueba - 41564313-6 Paciente *» | POST /examenes HTTP 201 | total 7.9 s, 7 clics
+exámenes del paciente por API: 3 antes, 4 después | filas visibles en la ficha tras crear: 4
+
+### Paso 2: ¿existe un flujo independiente de exámenes? (sección 2.2: no debe existir)
+/examenes (menú 'Exámenes Médicos'): pestañas ['LISTAR EXÁMENES', 'NUEVO EXAMEN']
+  lista global de exámenes, pie de tabla: []
+  formulario independiente, campo paciente: ​ Paciente *
+  pacientes elegibles en la lista: 31 ['Navegacion Ficha Prueba - 41564313-6', 'Navegacion Ficha Prueba - 41851619-4', 'Carga08 Prueba - 17000008-0', 'Carga07 Prueba - 17000007-0', 'Carga06 Prueba - 17000006-0']
+  examen creado desde /examenes sin pasar por la ficha: HTTP 201 {"id":"11016","tipo_examen_medico_id":"3","paciente_id":"31","diagnosis":"CP-30 creado sin pasar por la ficha","tratamiento":null,"observaciones":null
+API GET /examenes con MED1 (listado global, sin paciente): HTTP 200, 11015 exámenes de 12 pacientes distintos
+API GET /examenes/paciente/{id} (ruta por paciente): 200
+
+### Paso 3: rol paciente: navegación a sus exámenes
+menú de PAC_A: ['Exámenes Médicos', 'Mis Resultados', 'Exámenes Médicos', 'Mis Resultados']
+PAC_A /examenes: filas con 'Ver detalles': 10
+  tras 'Ver detalles': URL /examenes | toasts ['Error al cargar examen', 'Error al obtener examen médico\nargument of AND must be type boolean, not type text']
+  respuestas de la API: [(200, 'GET', '/examenes'), (500, 'GET', '/examenes/11079'), (200, 'GET', '/examenes')]
+
+### Paso 4: carga: 6 sesiones de navegador simultáneas (MED1, MED2, ADM x2, MED1 x2) hacen el flujo completo 2 veces
+  sesión 0 (qa_medico1) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.5 s, 7 clics
+  sesión 0 (qa_medico1) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.5 s, creado 3.8 s, 7 clics
+  sesión 1 (qa_medico2) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.5 s, 7 clics
+  sesión 1 (qa_medico2) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.6 s, creado 4.0 s, 7 clics
+  sesión 2 (admin) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.5 s, 7 clics
+  sesión 2 (admin) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.6 s, creado 4.0 s, 7 clics
+  sesión 3 (admin) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.5 s, 7 clics
+  sesión 3 (admin) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.6 s, creado 4.0 s, 7 clics
+  sesión 4 (qa_medico1) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.4 s, 7 clics
+  sesión 4 (qa_medico1) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.6 s, creado 3.9 s, 7 clics
+  sesión 5 (qa_medico1) ronda 0: HTTP 201 | ficha 0.5 s, detalle 2.1 s, creado 3.5 s, 7 clics
+  sesión 5 (qa_medico1) ronda 1: HTTP 201 | ficha 1.0 s, detalle 2.6 s, creado 4.0 s, 7 clics
+flujos completos: 12 de 12 en 12.8 s de reloj
+tiempo del flujo (buscar -> ver -> abrir -> volver -> crear): mediana 3.7 s, máximo 4.0 s
+exámenes del paciente: 5 antes de la carga, 17 después (esperado 17)
+fin 22:02:11

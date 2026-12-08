@@ -1,2 +1,4 @@
 BACKEND/node_modules
 FRONTEND/node_modules
+# PDF de prueba generados por cp29.py
+resultados/examen/datos/cp29/

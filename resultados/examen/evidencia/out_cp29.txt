@@ -1,0 +1,86 @@
+CP-29 carga de múltiples archivos por examen (ERS v2.0 §2.2, RF-4.3, RF-4.4) 2026-12-07 21:57:58
+Ejecución concurrente con CP-25 (k6 en curso): los tiempos incluyen esa carga de fondo.
+
+### Paso 1: MED1 crea un examen desde la ficha del paciente 1 y sube 3 PDF en una sola petición
+examen 6222 | subida: HTTP 201 (0.06s) {"documentos": [{"id": "9", "nombre_archivo": "cp29_hemograma.pdf", "created_at": "2026-12-08T00:57:58.319Z"}, {"id": "10", "nombre_archivo": "cp29_perfil_lipidico.pdf", "created_at": "2026-12-08T00:57:58.324Z"}, {"id": "11", "nombre_archivo": "cp29_informe_medico.pdf", "created_at": "2026-12-08T00:
+documentos en la BD para el examen: 3
+
+### Paso 2: el paciente dueño lista y descarga cada documento (RF-4.1, RF-4.2)
+listado (PAC_A): HTTP 200 (0.01s) [{"id": "11", "nombre_archivo": "cp29_informe_medico.pdf", "created_at": "2026-12-08T00:57:58.330Z"}, {"id": "10", "nombre_archivo": "cp29_perfil_lipidico.pdf", "created_at": "2026-12-08T00:57:58.324Z"}, {"id": "9", "nombre_archivo": "cp29_hemograma.pdf", "created_at": "2026-12-08T00:57:58.319Z"}]
+  doc 9: HTTP 200 0.02s attachment; filename="cp29_hemograma.pdf" | SHA-256 igual al original: True
+  doc 10: HTTP 200 0.02s attachment; filename="cp29_perfil_lipidico.pdf" | SHA-256 igual al original: True
+  doc 11: HTTP 200 0.03s attachment; filename="cp29_informe_medico.pdf" | SHA-256 igual al original: True
+otro paciente (PAC_B) lista el examen: HTTP 403 (0.03s) {"error": "No autorizado", "glosa": "Solo puede ver sus propios documentos"}
+otro paciente (PAC_B) descarga un documento: HTTP 403 {"error":"No autorizado","glosa":"Solo puede ver sus propios documentos"}
+
+### Paso 3: UI: el paciente ve los 3 documentos en Mis Resultados y descarga uno; el médico los ve en el detalle
+PAC_A, Mis Resultados: documentos visibles en la tarjeta: {'cp29_hemograma.pdf': True, 'cp29_perfil_lipidico.pdf': True, 'cp29_informe_medico.pdf': True} | texto de la tarjeta: Hemograma completo |  | Fecha: 07-12-2026 |  | Completado | Diagnóstico: |  | CP-29 multiples |  | Tratamiento: |  | - |  | Documentos: | cp29_informe_medico.pdf | cp29_perfil_lipidico.pdf | cp29_hemograma.pdf
+  botones en la tarjeta: ['Hemograma completo\n\nFecha: 07-12-2026\n\nCompletado', 'cp29_informe_medico.pdf', 'cp29_perfil_lipidico.pdf', 'cp29_hemograma.pdf']
+  descarga desde la UI: documento-11.pdf, 2097152 bytes, SHA-256 igual: True
+MED1, detalle del examen: URL /examenes/6222 | documentos visibles: {'cp29_hemograma.pdf': True, 'cp29_perfil_lipidico.pdf': True, 'cp29_informe_medico.pdf': True}
+
+### Paso 4: límites: cantidad (10) y tamaño (10 MB por archivo), y petición vacía
+OK  10 archivos de 100 KB: esperado 201 -> HTTP 201 en 0.03s | guardados 10 | {"documentos":[{"id":"12","nombre_archivo":"cp29_lote_00.pdf","created_at":"2026-12-08T00:58:07.369Z"},{"id":"13","nombr
+NO  11 archivos de 100 KB: esperado 400 -> HTTP 500 en 0.01s | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Internal Server 
+NO  1 archivo de exactamente 10 MB (10.485.760 bytes): esperado 201 -> HTTP 500 en 0.09s | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Internal Server 
+NO  1 archivo de 10 MB + 1 byte: esperado 400 -> HTTP 500 en 0.04s | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Internal Server 
+OK  3 archivos de 9 MB (27 MB en una petición): esperado 201 -> HTTP 201 en 0.27s | guardados 3 | {"documentos":[{"id":"22","nombre_archivo":"cp29_9mb_0.pdf","created_at":"2026-12-08T00:58:08.101Z"},{"id":"23","nombre_
+petición sin archivos: HTTP 400 (0.01s) {"error": "Error de validación", "glosa": "examen_medico_id y paciente_id son requeridos"}
+
+### Paso 5: formatos de RF-4.3 (PDF, DOC, PPT, JPG, PNG) y atomicidad de una petición mixta
+  informe.doc (application/msword): HTTP 500 | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head
+  presentacion.ppt (application/vnd.ms-powerpoint): HTTP 500 | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head
+  radiografia.jpg (image/jpeg): HTTP 500 | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head
+  imagen.png (image/png): HTTP 500 | guardados 0 | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head
+  resultado_examen.pdf (application/pdf): HTTP 201 | guardados 1 | {"documentos":[{"id":"25","nombre_archivo":"resultado_examen.pdf","created_at":"2026-12-08
+formatos de RF-4.3 aceptados: 1 de 5
+2 PDF + 1 JPG en una petición: HTTP 500 | guardados 0 (todo o nada) | <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head
+1 PDF + 1 .exe declarado como application/pdf: HTTP 201 | guardados 2
+
+### Paso 6: permisos: el paciente no sube; un médico sube a un examen de otro paciente
+PAC_A sube a su propio examen: HTTP 403 (0.04s) {"error": "No autorizado", "glosa": "No tiene permisos para realizar esta acción"}
+MED2 sube con paciente_id 1 a EX_B1 (paciente 11): HTTP 201 | docs EX_B1 1 -> 2
+
+### Paso 7: carga concurrente: 12 subidas simultáneas de 5 PDF de 2 MB (3 médicos) mientras 8 hilos de pacientes descargan
+subidas: 24 peticiones (120 archivos, 240 MB) en 2.7 s | códigos {201: 24}
+  tiempo por petición: p50 1223 ms | p95 1583 ms | máx 1604 ms | sobre 10 s (RF-4.4): 0
+descargas simultáneas: 77 | códigos {200: 77} | tamaño correcto 77
+  tiempo por descarga: p50 262 ms | p95 477 ms | máx 541 ms | sobre 10 s: 0
+documentos guardados por examen (esperado 10 c/u): [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10] | total 120 de 120
+recursos al terminar: cuidarteplus-backend-et 16.88% 90.29MiB / 512MiB | cuidarteplus-postgres-et 10.27% 94.51MiB / 1GiB
+
+### Paso 8: auditoría de las subidas
+id   | usuario_id |                           accion                            
+-------+------------+-------------------------------------------------------------
+ 18309 |          4 | DOCUMENTOS_CREAR: subió 3 documento(s) para examen ID 6222
+ 19351 |          4 | DOCUMENTOS_CREAR: subió 10 documento(s) para examen ID 6566
+ 19464 |          4 | DOCUMENTOS_CREAR: subió 3 documento(s) para examen ID 6595
+ 19535 |          4 | DOCUMENTOS_CREAR: subió 1 documento(s) para examen ID 6636
+ 19557 |          4 | DOCUMENTOS_CREAR: subió 2 documento(s) para examen ID 6644
+ 19595 |          5 | DOCUMENTOS_CREAR: subió 1 documento(s) para examen ID 5
+ 19677 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6668
+ 19683 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6665
+ 19684 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6673
+ 19685 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6667
+ 19686 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6675
+ 19688 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6674
+ 19689 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6672
+ 19690 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6670
+ 19691 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6669
+ 19694 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6676
+ 19695 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6671
+ 19697 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6666
+ 19710 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6673
+ 19711 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6668
+ 19719 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6665
+ 19723 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6675
+ 19728 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6674
+ 19730 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6667
+ 19733 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6670
+ 19736 |          1 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6676
+ 19739 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6669
+ 19745 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6666
+ 19746 |          5 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6672
+ 19747 |          4 | DOCUMENTOS_CREAR: subió 5 documento(s) para examen ID 6671
+(30 rows)
+fin 21:58:15
