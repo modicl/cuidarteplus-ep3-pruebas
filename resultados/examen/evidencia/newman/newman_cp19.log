@@ -1,0 +1,425 @@
+newman
+
+Cuidarte+ CP-19
+
+→ [401 sin token] GET /usuarios sin token
+  GET http://host.docker.internal:4445/usuarios [401 Unauthorized, 328B, 39ms]
+  ✓  GET /usuarios sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] POST /usuarios sin token
+  POST http://host.docker.internal:4445/usuarios [400 Bad Request, 569B, 7ms]
+  1. POST /usuarios sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /usuarios/{id} sin token
+  GET http://host.docker.internal:4445/usuarios/999999 [401 Unauthorized, 328B, 4ms]
+  ✓  GET /usuarios/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] PUT /usuarios/{id} sin token
+  PUT http://host.docker.internal:4445/usuarios/999999 [400 Bad Request, 450B, 4ms]
+  2. PUT /usuarios/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] DELETE /usuarios/{id} sin token
+  DELETE http://host.docker.internal:4445/usuarios/999999 [404 Not Found, 299B, 4ms]
+  3. DELETE /usuarios/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /pacientes sin token
+  GET http://host.docker.internal:4445/pacientes [401 Unauthorized, 357B, 4ms]
+  ✓  GET /pacientes sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] POST /pacientes sin token
+  POST http://host.docker.internal:4445/pacientes [400 Bad Request, 743B, 4ms]
+  4. POST /pacientes sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /pacientes/{id} sin token
+  GET http://host.docker.internal:4445/pacientes/999999 [401 Unauthorized, 328B, 4ms]
+  ✓  GET /pacientes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] PUT /pacientes/{id} sin token
+  PUT http://host.docker.internal:4445/pacientes/999999 [400 Bad Request, 450B, 5ms]
+  5. PUT /pacientes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] DELETE /pacientes/{id} sin token
+  DELETE http://host.docker.internal:4445/pacientes/999999 [401 Unauthorized, 357B, 5ms]
+  ✓  DELETE /pacientes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /examenes sin token
+  GET http://host.docker.internal:4445/examenes [401 Unauthorized, 328B, 3ms]
+  ✓  GET /examenes sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] POST /examenes sin token
+  POST http://host.docker.internal:4445/examenes [400 Bad Request, 519B, 4ms]
+  6. POST /examenes sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /examenes/{id} sin token
+  GET http://host.docker.internal:4445/examenes/999999 [401 Unauthorized, 328B, 3ms]
+  ✓  GET /examenes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] PUT /examenes/{id} sin token
+  PUT http://host.docker.internal:4445/examenes/999999 [400 Bad Request, 450B, 3ms]
+  7. PUT /examenes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] DELETE /examenes/{id} sin token
+  DELETE http://host.docker.internal:4445/examenes/999999 [401 Unauthorized, 357B, 3ms]
+  ✓  DELETE /examenes/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /examenes/paciente/{paciente_id} sin token
+  GET http://host.docker.internal:4445/examenes/paciente/999999 [401 Unauthorized, 328B, 3ms]
+  ✓  GET /examenes/paciente/{paciente_id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] POST /documentos sin token
+  POST http://host.docker.internal:4445/documentos [401 Unauthorized, 357B, 3ms]
+  ✓  POST /documentos sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /documentos/examen/{examen_id} sin token
+  GET http://host.docker.internal:4445/documentos/examen/999999 [401 Unauthorized, 328B, 3ms]
+  ✓  GET /documentos/examen/{examen_id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /documentos/{id} sin token
+  GET http://host.docker.internal:4445/documentos/999999 [401 Unauthorized, 328B, 3ms]
+  ✓  GET /documentos/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] DELETE /documentos/{id} sin token
+  DELETE http://host.docker.internal:4445/documentos/999999 [401 Unauthorized, 357B, 3ms]
+  ✓  DELETE /documentos/{id} sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [401 sin token] GET /auditoria sin token
+  GET http://host.docker.internal:4445/auditoria [401 Unauthorized, 328B, 3ms]
+  ✓  GET /auditoria sin token -> esperado 401
+  ✓  sin HTTP 500
+
+→ [critico] login positivo
+  POST http://host.docker.internal:4445/autenticacion/login [200 OK, 589B, 8ms]
+  ✓  login positivo -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] login negativo (contrasena incorrecta)
+  POST http://host.docker.internal:4445/autenticacion/login [401 Unauthorized, 312B, 3ms]
+  ✓  login negativo (contrasena incorrecta) -> esperado 401
+  ✓  sin HTTP 500
+
+→ [critico] registro positivo
+  POST http://host.docker.internal:4445/autenticacion/registro [201 Created, 444B, 8ms]
+  ✓  registro positivo -> esperado 201
+  ✓  sin HTTP 500
+
+→ [critico] registro negativo (usuario repetido)
+  POST http://host.docker.internal:4445/autenticacion/registro [400 Bad Request, 384B, 2ms]
+  ✓  registro negativo (usuario repetido) -> esperado 400
+  ✓  sin HTTP 500
+
+→ [critico] usuarios GET positivo (ADM)
+  GET http://host.docker.internal:4445/usuarios [200 OK, 2.57kB, 4ms]
+  ✓  usuarios GET positivo (ADM) -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] usuarios GET negativo (MED1)
+  GET http://host.docker.internal:4445/usuarios [403 Forbidden, 367B, 4ms]
+  ✓  usuarios GET negativo (MED1) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] usuarios POST positivo (ADM)
+  POST http://host.docker.internal:4445/usuarios [201 Created, 390B, 6ms]
+  ✓  usuarios POST positivo (ADM) -> esperado 201
+  ✓  sin HTTP 500
+
+→ [critico] pacientes GET positivo (MED1)
+  GET http://host.docker.internal:4445/pacientes [200 OK, 15.74kB, 6ms]
+  ✓  pacientes GET positivo (MED1) -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] pacientes GET negativo (PAC_A)
+  GET http://host.docker.internal:4445/pacientes [403 Forbidden, 354B, 3ms]
+  ✓  pacientes GET negativo (PAC_A) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] pacientes POST positivo (MED1)
+  POST http://host.docker.internal:4445/pacientes [201 Created, 880B, 6ms]
+  ✓  pacientes POST positivo (MED1) -> esperado 201
+  ✓  sin HTTP 500
+
+→ [critico] pacientes POST negativo (PAC_A)
+  POST http://host.docker.internal:4445/pacientes [403 Forbidden, 354B, 3ms]
+  ✓  pacientes POST negativo (PAC_A) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] examenes GET positivo (PAC_A)
+  GET http://host.docker.internal:4445/examenes [200 OK, 3.29kB, 6ms]
+  ✓  examenes GET positivo (PAC_A) -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] examenes POST positivo (MED1)
+  POST http://host.docker.internal:4445/examenes [201 Created, 444B, 5ms]
+  ✓  examenes POST positivo (MED1) -> esperado 201
+  ✓  sin HTTP 500
+
+→ [critico] examenes POST negativo (PAC_A)
+  POST http://host.docker.internal:4445/examenes [403 Forbidden, 354B, 4ms]
+  ✓  examenes POST negativo (PAC_A) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] documentos GET positivo (MED1)
+  GET http://host.docker.internal:4445/documentos/2 [200 OK, 2.1MB, 116ms]
+  ✓  documentos GET positivo (MED1) -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] documentos GET negativo (PAC_A documento ajeno)
+  GET http://host.docker.internal:4445/documentos/4 [403 Forbidden, 347B, 23ms]
+  ✓  documentos GET negativo (PAC_A documento ajeno) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] documentos POST positivo (MED1)
+  POST http://host.docker.internal:4445/documentos [201 Created, 383B, 17ms]
+  ✓  documentos POST positivo (MED1) -> esperado 201
+  ✓  sin HTTP 500
+
+→ [critico] documentos POST negativo (PAC_A)
+  POST http://host.docker.internal:4445/documentos [403 Forbidden, 354B, 6ms]
+  ✓  documentos POST negativo (PAC_A) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [critico] auditoria GET positivo (ADM)
+  GET http://host.docker.internal:4445/auditoria [200 OK, 6.89kB, 4ms]
+  ✓  auditoria GET positivo (ADM) -> esperado 200
+  ✓  sin HTTP 500
+
+→ [critico] auditoria GET negativo (MED1)
+  GET http://host.docker.internal:4445/auditoria [403 Forbidden, 373B, 3ms]
+  ✓  auditoria GET negativo (MED1) -> esperado 403
+  ✓  sin HTTP 500
+
+→ [vector] V1 login con {}
+  POST http://host.docker.internal:4445/autenticacion/login [400 Bad Request, 507B, 3ms]
+  ✓  V1 login con {} -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V2 registro con correo invalido
+  POST http://host.docker.internal:4445/autenticacion/registro [400 Bad Request, 444B, 2ms]
+  ✓  V2 registro con correo invalido -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V3 POST /usuarios nombre_usuario de 2 caracteres
+  POST http://host.docker.internal:4445/usuarios [400 Bad Request, 466B, 2ms]
+  ✓  V3 POST /usuarios nombre_usuario de 2 caracteres -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V4 PUT /usuarios/{qa_borrar} con {}
+  PUT http://host.docker.internal:4445/usuarios/13 [400 Bad Request, 450B, 3ms]
+  ✓  V4 PUT /usuarios/{qa_borrar} con {} -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V5 POST /pacientes sin rut
+  POST http://host.docker.internal:4445/pacientes [400 Bad Request, 421B, 3ms]
+  ✓  V5 POST /pacientes sin rut -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V6 PUT /pacientes/{Nuevo5} con sexo X
+  PUT http://host.docker.internal:4445/pacientes/21 [400 Bad Request, 428B, 3ms]
+  ✓  V6 PUT /pacientes/{Nuevo5} con sexo X -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V7 POST /examenes paciente_id abc
+  POST http://host.docker.internal:4445/examenes [400 Bad Request, 510B, 3ms]
+  ✓  V7 POST /examenes paciente_id abc -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V8 POST /examenes paciente_id -1
+  POST http://host.docker.internal:4445/examenes [400 Bad Request, 444B, 3ms]
+  ✓  V8 POST /examenes paciente_id -1 -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V9 POST /documentos sin archivo
+  POST http://host.docker.internal:4445/documentos [400 Bad Request, 351B, 5ms]
+  ✓  V9 POST /documentos sin archivo -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V10 POST /roles con {} (ADM)
+  POST http://host.docker.internal:4445/roles [500 Internal Server Error, 410B, 4ms]
+  8. V10 POST /roles con {} (ADM) -> esperado 400
+  9. sin HTTP 500
+
+→ [vector] V11 GET /examenes/abc
+  GET http://host.docker.internal:4445/examenes/abc [500 Internal Server Error, 385B, 10ms]
+ 10. V11 GET /examenes/abc -> esperado 400/404
+ 11. sin HTTP 500
+
+→ [vector] V12 POST /pacientes con JSON mal formado
+  POST http://host.docker.internal:4445/pacientes [400 Bad Request, 444B, 4ms]
+  ✓  V12 POST /pacientes con JSON mal formado -> esperado 400
+  ✓  sin HTTP 500
+
+→ [vector] V13 script_malicioso.exe (application/x-msdownload)
+  POST http://host.docker.internal:4445/documentos [500 Internal Server Error, 464B, 8ms]
+ 12. V13 script_malicioso.exe (application/x-msdownload) -> esperado 400/415
+ 13. sin HTTP 500
+
+→ [vector] V14 resultado_falso.pdf (MZ como application/pdf)
+  POST http://host.docker.internal:4445/documentos [201 Created, 380B, 17ms]
+ 14. V14 resultado_falso.pdf (MZ como application/pdf) -> esperado 400/415
+  ✓  sin HTTP 500
+
+→ [vector] V15 foto_falsa.jpg (HTML/JS como image/jpeg)
+  POST http://host.docker.internal:4445/documentos [500 Internal Server Error, 464B, 4ms]
+ 15. V15 foto_falsa.jpg (HTML/JS como image/jpeg) -> esperado 400/415
+ 16. sin HTTP 500
+
+→ [vector] V16 GET /pacientes/abc
+  GET http://host.docker.internal:4445/pacientes/abc [500 Internal Server Error, 379B, 5ms]
+ 17. V16 GET /pacientes/abc -> esperado 400/404
+ 18. sin HTTP 500
+
+→ [vector] V17 resultado_grande.pdf 11 MB
+  POST http://host.docker.internal:4445/documentos [500 Internal Server Error, 464B, 127ms]
+ 19. V17 resultado_grande.pdf 11 MB -> esperado 400/413
+ 20. sin HTTP 500
+
+→ [vector] V18 POST /documentos con paciente_id distinto al del examen
+  POST http://host.docker.internal:4445/documentos [201 Created, 384B, 14ms]
+ 21. V18 POST /documentos con paciente_id distinto al del examen -> esperado 400
+  ✓  sin HTTP 500
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               59 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               59 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │              118 │               21 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1349ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 2.13MB (approx)                          │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 9ms [min: 2ms, max: 127ms, s.d.: 21ms] │
+└───────────────────────────────────────────────────────────────┘
+
+   #  failure         detail                                                                        
+                                                                                                    
+ 01.  AssertionError  POST /usuarios sin token -> esperado 401                                      
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] POST /usuarios sin token"                             
+                                                                                                    
+ 02.  AssertionError  PUT /usuarios/{id} sin token -> esperado 401                                  
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] PUT /usuarios/{id} sin token"                         
+                                                                                                    
+ 03.  AssertionError  DELETE /usuarios/{id} sin token -> esperado 401                               
+                      expected 404 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] DELETE /usuarios/{id} sin token"                      
+                                                                                                    
+ 04.  AssertionError  POST /pacientes sin token -> esperado 401                                     
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] POST /pacientes sin token"                            
+                                                                                                    
+ 05.  AssertionError  PUT /pacientes/{id} sin token -> esperado 401                                 
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] PUT /pacientes/{id} sin token"                        
+                                                                                                    
+ 06.  AssertionError  POST /examenes sin token -> esperado 401                                      
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] POST /examenes sin token"                             
+                                                                                                    
+ 07.  AssertionError  PUT /examenes/{id} sin token -> esperado 401                                  
+                      expected 400 to be one of [ 401 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[401 sin token] PUT /examenes/{id} sin token"                         
+                                                                                                    
+ 08.  AssertionError  V10 POST /roles con {} (ADM) -> esperado 400                                  
+                      expected 500 to be one of [ 400 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V10 POST /roles con {} (ADM)"                                
+                                                                                                    
+ 09.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V10 POST /roles con {} (ADM)"                                
+                                                                                                    
+ 10.  AssertionError  V11 GET /examenes/abc -> esperado 400/404                                     
+                      expected 500 to be one of [ 400, 404 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V11 GET /examenes/abc"                                       
+                                                                                                    
+ 11.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V11 GET /examenes/abc"                                       
+                                                                                                    
+ 12.  AssertionError  V13 script_malicioso.exe (application/x-msdownload) -> esperado 400/415       
+                      expected 500 to be one of [ 400, 415 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V13 script_malicioso.exe (application/x-msdownload)"         
+                                                                                                    
+ 13.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V13 script_malicioso.exe (application/x-msdownload)"         
+                                                                                                    
+ 14.  AssertionError  V14 resultado_falso.pdf (MZ como application/pdf) -> esperado 400/415         
+                      expected 201 to be one of [ 400, 415 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V14 resultado_falso.pdf (MZ como application/pdf)"           
+                                                                                                    
+ 15.  AssertionError  V15 foto_falsa.jpg (HTML/JS como image/jpeg) -> esperado 400/415              
+                      expected 500 to be one of [ 400, 415 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V15 foto_falsa.jpg (HTML/JS como image/jpeg)"                
+                                                                                                    
+ 16.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V15 foto_falsa.jpg (HTML/JS como image/jpeg)"                
+                                                                                                    
+ 17.  AssertionError  V16 GET /pacientes/abc -> esperado 400/404                                    
+                      expected 500 to be one of [ 400, 404 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V16 GET /pacientes/abc"                                      
+                                                                                                    
+ 18.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V16 GET /pacientes/abc"                                      
+                                                                                                    
+ 19.  AssertionError  V17 resultado_grande.pdf 11 MB -> esperado 400/413                            
+                      expected 500 to be one of [ 400, 413 ]                                        
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V17 resultado_grande.pdf 11 MB"                              
+                                                                                                    
+ 20.  AssertionError  sin HTTP 500                                                                  
+                      expected 500 to not equal 500                                                 
+                      at assertion:1 in test-script                                                 
+                      inside "[vector] V17 resultado_grande.pdf 11 MB"                              
+                                                                                                    
+ 21.  AssertionError  V18 POST /documentos con paciente_id distinto al del examen -> esperado 400   
+                      expected 201 to be one of [ 400 ]                                             
+                      at assertion:0 in test-script                                                 
+                      inside "[vector] V18 POST /documentos con paciente_id distinto al del examen" 

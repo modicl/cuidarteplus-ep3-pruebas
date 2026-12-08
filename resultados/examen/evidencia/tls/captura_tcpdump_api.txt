@@ -1,0 +1,112 @@
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+00:28:46.776361 IP cuidarteplus-api.4000 > 172.19.0.1.57142: Flags [F.], seq 3520275614, ack 3189912193, win 508, options [nop,nop,TS val 1149737022 ecr 415302447], length 0
+E..4E.@.@..............6..$.."2.....XQ.....
+D..>.../
+00:28:46.776642 IP 172.19.0.1.57142 > cuidarteplus-api.4000: Flags [F.], seq 1, ack 1, win 501, options [nop,nop,TS val 415307448 ecr 1149737022], length 0
+E..4..@.@............6..."2...$.....XQ.....
+....D..>
+00:28:46.776657 IP cuidarteplus-api.4000 > 172.19.0.1.57142: Flags [.], ack 2, win 508, options [nop,nop,TS val 1149737022 ecr 415307448], length 0
+E..4E.@.@..............6..$.."2.....XQ.....
+D..>....
+00:28:49.801779 IP 172.19.0.1.42664 > cuidarteplus-api.4000: Flags [S], seq 2072365155, win 64240, options [mss 1460,sackOK,TS val 415310473 ecr 0,nop,wscale 7], length 0
+E..<@.@.@..u............{..c........XY.........
+..".........
+00:28:49.801791 IP cuidarteplus-api.4000 > 172.19.0.1.42664: Flags [S.], seq 2826900769, ack 2072365156, win 65160, options [mss 1460,sackOK,TS val 1149740047 ecr 415310473,nop,wscale 7], length 0
+E..<..@.@..................!{..d....XY.........
+D.....".....
+00:28:49.801803 IP 172.19.0.1.42664 > cuidarteplus-api.4000: Flags [.], ack 1, win 502, options [nop,nop,TS val 415310473 ecr 1149740047], length 0
+E..4@.@.@..|............{..d..."....XQ.....
+..".D...
+00:28:49.819942 IP 172.19.0.1.42664 > cuidarteplus-api.4000: Flags [P.], seq 1:286, ack 1, win 502, options [nop,nop,TS val 415310492 ecr 1149740047], length 285
+E..Q@.@.@..^............{..d..."....Yn.....
+..".D...POST /autenticacion/login HTTP/1.1
+Host: localhost:4445
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Content-Length: 64
+Content-Type: application/json
+
+{"nombre_usuario": "qa_medico1", "password": "Cuidarte#Med2026"}
+00:28:49.819995 IP cuidarteplus-api.4000 > 172.19.0.1.42664: Flags [.], ack 286, win 507, options [nop,nop,TS val 1149740066 ecr 415310492], length 0
+E..4*.@.@.................."{.......XQ.....
+D.."..".
+00:28:49.831154 IP cuidarteplus-api.4000 > 172.19.0.1.42664: Flags [P.], seq 1:590, ack 286, win 507, options [nop,nop,TS val 1149740077 ecr 415310492], length 589
+E...*.@.@.................."{.......Z......
+D..-..".HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 320
+ETag: W/"140-rAikH8GyNHEdzvePXUlV7LqwCRA"
+Date: Tue, 08 Dec 2026 00:28:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOiI0Iiwibm9tYnJlVXN1YXJpbyI6InFhX21lZGljbzEiLCJyb2xJZCI6IjIiLCJyb2xOb21icmUiOiJtZWRpY28iLCJwYWNpZW50ZUlkIjpudWxsLCJyb2xlcyI6W3siaWQiOiIyIiwibm9tYnJlIjoibWVkaWNvIn1dLCJpYXQiOjE3OTY2ODk3MjksImV4cCI6MTc5NjY5NjkyOX0.jTZRCbYKmnxX9QHlfCNIe0fK08Zbg6kWh2BEa-eriHk"}
+00:28:49.831191 IP 172.19.0.1.42664 > cuidarteplus-api.4000: Flags [.], ack 590, win 498, options [nop,nop,TS val 415310503 ecr 1149740077], length 0
+E..4@.@.@..z............{......o....XQ.....
+..".D..-
+00:28:49.833871 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [S], seq 1289180778, win 64240, options [mss 1460,sackOK,TS val 415310506 ecr 0,nop,wscale 7], length 0
+E..<..@.@...............L.Vj........XY.........
+..".........
+00:28:49.833881 IP cuidarteplus-api.4000 > 172.19.0.1.42672: Flags [S.], seq 1562456650, ack 1289180779, win 65160, options [mss 1460,sackOK,TS val 1149740080 ecr 415310506,nop,wscale 7], length 0
+E..<..@.@...............]!2JL.Vk....XY.........
+D..0..".....
+00:28:49.833890 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [.], ack 1, win 502, options [nop,nop,TS val 415310506 ecr 1149740080], length 0
+E..4..@.@...............L.Vk]!2K....XQ.....
+..".D..0
+00:28:49.834094 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [P.], seq 1:493, ack 1, win 502, options [nop,nop,TS val 415310506 ecr 1149740080], length 492
+E.. ..@.@...............L.Vk]!2K....Z=.....
+..".D..0GET /pacientes/1 HTTP/1.1
+Host: localhost:4445
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate, br
+Accept: */*
+Connection: keep-alive
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvSWQiOiI0Iiwibm9tYnJlVXN1YXJpbyI6InFhX21lZGljbzEiLCJyb2xJZCI6IjIiLCJyb2xOb21icmUiOiJtZWRpY28iLCJwYWNpZW50ZUlkIjpudWxsLCJyb2xlcyI6W3siaWQiOiIyIiwibm9tYnJlIjoibWVkaWNvIn1dLCJpYXQiOjE3OTY2ODk3MjksImV4cCI6MTc5NjY5NjkyOX0.jTZRCbYKmnxX9QHlfCNIe0fK08Zbg6kWh2BEa-eriHk
+
+
+00:28:49.834119 IP cuidarteplus-api.4000 > 172.19.0.1.42672: Flags [.], ack 493, win 506, options [nop,nop,TS val 1149740080 ecr 415310506], length 0
+E..4%.@.@...............]!2KL.XW....XQ.....
+D..0..".
+00:28:49.836508 IP cuidarteplus-api.4000 > 172.19.0.1.42672: Flags [P.], seq 1:1031, ack 493, win 506, options [nop,nop,TS val 1149740082 ecr 415310506], length 1030
+E..:%.@.@...............]!2KL.XW....\W.....
+D..2..".HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 761
+ETag: W/"2f9-2CEEpylG/Q1WUA+outvYDVeHuV8"
+Date: Tue, 08 Dec 2026 00:28:49 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"id":"1","rut":"11111111-1","primer_nombre":"Juan","apellido_paterno":"P..rez","apellido_materno":"G..mez","fecha_nacimiento":"1985-03-14T00:00:00.000Z","sexo":"M","nacionalidad":"Chilena","estado_civil":"casado","email":"paciente@cuidarteplus.com","telefono":"+56981234567","direccion":"Av. Providencia 123","contacto_emergencia_nombre":"Mar..a P..rez","contacto_emergencia_telefono":"+56999887766","contacto_emergencia_relacion":"Esposa","tipo_prevision":"Fonasa","tiene_convenio":true,"grupo_sanguineo":"O+","alergias":"Ninguna","enfermedades_cronicas":"Hipertensi..n","discapacidades":"Ninguna","observaciones_medicas_generales":"Control peri..dico de presi..n arterial","usuario_id":"3","created_at":"2025-12-17T08:10:00.000Z","nombre_usuario":"paciente"}
+00:28:49.836545 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [.], ack 1031, win 525, options [nop,nop,TS val 415310508 ecr 1149740082], length 0
+E..4..@.@...............L.XW]!6Q....XQ.....
+..".D..2
+00:28:49.837139 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [F.], seq 493, ack 1031, win 525, options [nop,nop,TS val 415310509 ecr 1149740082], length 0
+E..4..@.@...............L.XW]!6Q....XQ.....
+..".D..2
+00:28:49.837263 IP cuidarteplus-api.4000 > 172.19.0.1.42672: Flags [F.], seq 1031, ack 494, win 506, options [nop,nop,TS val 1149740083 ecr 415310509], length 0
+E..4%.@.@...............]!6QL.XX....XQ.....
+D..3..".
+00:28:49.837301 IP 172.19.0.1.42672 > cuidarteplus-api.4000: Flags [.], ack 1032, win 525, options [nop,nop,TS val 415310509 ecr 1149740083], length 0
+E..4..@.@...............L.XX]!6R....XQ.....
+..".D..3
+00:28:54.836457 IP cuidarteplus-api.4000 > 172.19.0.1.42664: Flags [F.], seq 590, ack 286, win 507, options [nop,nop,TS val 1149745082 ecr 415310503], length 0
+E..4*.@.@..................o{.......XQ.....
+D.....".
+00:28:54.836690 IP 172.19.0.1.42664 > cuidarteplus-api.4000: Flags [F.], seq 286, ack 591, win 498, options [nop,nop,TS val 415315508 ecr 1149745082], length 0
+E..4@ @.@..y............{......p....XQ.....
+..64D...
+00:28:54.836698 IP cuidarteplus-api.4000 > 172.19.0.1.42664: Flags [.], ack 287, win 507, options [nop,nop,TS val 1149745082 ecr 415315508], length 0
+E..4*.@.@..................p{.......XQ.....
+D.....64
+23 packets captured
+23 packets received by filter
+0 packets dropped by kernel
+

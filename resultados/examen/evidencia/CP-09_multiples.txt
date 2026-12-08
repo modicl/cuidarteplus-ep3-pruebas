@@ -1,0 +1,84 @@
+CP-09 complemento: carga de múltiples archivos (ERS v2.0, sección 2.2) 2026-12-07 21:18
+
+### Paso 1: 2 PDF en una sola petición
+2 PDF: HTTP 201 (0.03s) {"documentos": [{"id": "9", "nombre_archivo": "multi_a.pdf", "created_at": "2026-12-08T00:18:07.620Z"}, {"id": "10", "nombre_archivo": "multi_b.pdf", "created_at": "2026-12-08T00:18:07.622Z"}]} | documentos del examen antes 0 -> después 2
+
+### Paso 2: 10 PDF (límite declarado)
+10 PDF: HTTP 201 (0.02s) {"documentos": [{"id": "11", "nombre_archivo": "lote10_00.pdf", "created_at": "2026-12-08T00:18:07.804Z"}, {"id": "12", "nombre_archivo": "lote10_01.pdf", "created_at": "2026-12-08T00:18:07.806Z"}, {"id": "13", "nombre_a | documentos del examen antes 2 -> después 12
+
+### Paso 3: 11 PDF (sobre el límite)
+11 PDF: HTTP 500 (0.01s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+ | documentos del examen antes 12 -> después 12
+
+### Paso 4: mezcla: 1 PDF válido + 1 JPG
+PDF + JPG: HTTP 500 (0.02s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+ | documentos del examen antes 12 -> después 12
+
+### Paso 5: mezcla: 1 PDF válido + 1 PDF de 11 MB
+PDF + PDF 11 MB: HTTP 500 (0.04s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+ | documentos del examen antes 12 -> después 12
+
+### Paso 6: campo antiguo 'documento' (clientes de la versión anterior)
+campo 'documento': HTTP 500 (0.0s) <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>Internal Server Error</pre>
+</body>
+</html>
+
+
+### Paso 7: tiempos: subida de 2 PDF de 2 MB y descarga (RF-4.4, umbral 10 s)
+2 PDF de 2 MB: HTTP 201 (0.03s) {"documentos": [{"id": "21", "nombre_archivo": "t1.pdf", "created_at": "2026-12-08T00:18:08.644Z"}, {"id": "22", "nombre_archivo": "t2.pdf", "created_at": "2026-12-08T00:18:08.654Z"}]} | documentos del examen antes 12 -> después 14
+tiempo de subida (s): 0.21
+descarga doc 21: HTTP 200 0.04s SHA-256 igual al original: True
+descarga doc 22: HTTP 200 0.02s SHA-256 igual al original: True
+
+### Paso 8: UI: seleccionar 3 PDF a la vez en el detalle del examen (MED1)
+texto del diálogo: Subir Documentos | Arrastra archivos aquí |  | o haz clic para seleccionar archivos |  | Solo se permiten archivos PDF (máximo 10MB por archivo) | Cancelar
+  respuesta UI: 201 POST http://localhost:4445/documentos {"documentos":[{"id":"23","nombre_archivo":"resultado_examen_v1.pdf","created_at":"2026-12-08T00:18:14.539Z"},{"id":"24","nombre_archivo":"resultado_examen_v2.pdf","created_at":"2026-12-08T00:18:14.54
+toasts: []
+documentos del examen: 14 -> 17
+
+### Paso 9: auditoría
+id | usuario_id |                                    accion                                    
+----+------------+------------------------------------------------------------------------------
+ 55 |          4 | DOCUMENTOS_CREAR: subió 3 documento(s) para examen ID 4
+ 53 |          4 | DOCUMENTOS_CREAR: subió 2 documento(s) para examen ID 4
+ 52 |          4 | DOCUMENTOS_CREAR: subió 10 documento(s) para examen ID 4
+ 51 |          4 | DOCUMENTOS_CREAR: subió 2 documento(s) para examen ID 4
+ 33 |          4 | DOCUMENTOS_CREAR: subió documento "resultado_examen.pdf" para examen ID 9
+ 31 |          4 | DOCUMENTOS_CREAR: subió documento "resultado_examen.pdf" para examen ID 8
+ 29 |          4 | DOCUMENTOS_CREAR: subió documento "resultado_eliminar2.pdf" para examen ID 7
+ 27 |          4 | DOCUMENTOS_CREAR: subió documento "resultado_eliminar.pdf" para examen ID 6
+(8 rows)

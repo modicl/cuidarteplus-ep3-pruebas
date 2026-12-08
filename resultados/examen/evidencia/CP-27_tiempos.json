@@ -1,0 +1,417 @@
+{
+ "mediana_s": 121.91336040000897,
+ "mediana": "2 min 1,9 s",
+ "criterios": [
+  {
+   "criterio": "axe sin violaciones serious ni critical",
+   "estado": "FALLA",
+   "pantallas_medidas": 9,
+   "pantallas_previstas": 9,
+   "fallan": [
+    "/login: serious color-contrast (3 nodos)",
+    "/registro: serious color-contrast (2 nodos)",
+    "/home: serious color-contrast (9 nodos)",
+    "/examenes: serious color-contrast (2 nodos)",
+    "/examenes/2: serious color-contrast (3 nodos)",
+    "/mis-resultados: serious color-contrast (1 nodos)",
+    "/ayuda: serious color-contrast (1 nodos)",
+    "/pacientes: serious color-contrast (2 nodos)",
+    "/examenes/2: serious color-contrast (5 nodos)"
+   ],
+   "nota": ""
+  },
+  {
+   "criterio": "Lighthouse Accesibilidad de 90 o más",
+   "estado": "NO EVALUADO COMPLETO",
+   "pantallas_medidas": 9,
+   "pantallas_previstas": 10,
+   "fallan": [],
+   "nota": ""
+  },
+  {
+   "criterio": "Contraste de 4,5:1 (texto normal) y 3:1 (texto grande)",
+   "estado": "FALLA",
+   "pantallas_medidas": 10,
+   "pantallas_previstas": 10,
+   "fallan": [
+    "/login: 3 nodo(s), razón mínima 3,48:1",
+    "/registro: 2 nodo(s), razón mínima 1,14:1",
+    "/home: 9 nodo(s), razón mínima 3,48:1",
+    "/examenes: 2 nodo(s), razón mínima 3,13:1",
+    "/examenes/2: 3 nodo(s), razón mínima 3,13:1",
+    "/mis-resultados: 1 nodo(s), razón mínima 3,13:1",
+    "/ayuda: 1 nodo(s), razón mínima 3,2:1",
+    "/pacientes: 2 nodo(s), razón mínima 3,13:1",
+    "/examenes/2: 5 nodo(s), razón mínima 3,13:1",
+    "/pacientes/nuevo: auditoría color-contrast de Lighthouse fallida (7 elemento(s))"
+   ],
+   "nota": "axe en 9 pantallas y la auditoría color-contrast de Lighthouse en la restante. Nodos que axe no pudo determinar (revisión manual): {'/home': 3, '/examenes': 3, '/examenes/2': 3, '/pacientes': 1}"
+  },
+  {
+   "criterio": "Fuente de 12 px o más",
+   "estado": "FALLA",
+   "pantallas_medidas": 10,
+   "pantallas_previstas": 10,
+   "fallan": [
+    "/home: 11 px (15 textos bajo 12 px)",
+    "/examenes: 11 px (8 textos bajo 12 px)",
+    "/examenes/2: 11 px (8 textos bajo 12 px)",
+    "/mis-resultados: 11 px (15 textos bajo 12 px)",
+    "/ayuda: 11 px (8 textos bajo 12 px)",
+    "/pacientes: 11 px (9 textos bajo 12 px)",
+    "/pacientes/nuevo: 11 px (9 textos bajo 12 px)",
+    "/examenes/2: 11 px (10 textos bajo 12 px)"
+   ],
+   "nota": "tamaño CSS calculado (font-size). Con el escalado por transform baja aún más en: {'/pacientes/nuevo': 10.5}"
+  },
+  {
+   "criterio": "Controles táctiles de 44x44 px o más",
+   "estado": "FALLA",
+   "pantallas_medidas": 10,
+   "pantallas_previstas": 10,
+   "fallan": [
+    "/login: 4 de 5",
+    "/registro: 5 de 6",
+    "/home: 22 de 23",
+    "/examenes: 30 de 31",
+    "/examenes/2: 31 de 32",
+    "/mis-resultados: 13 de 20",
+    "/ayuda: 14 de 21",
+    "/pacientes: 16 de 17",
+    "/pacientes/nuevo: 21 de 37",
+    "/examenes/2: 18 de 18"
+   ],
+   "nota": "se mide la caja del propio elemento de cada botón, enlace y campo visible. Campos contados como menores cuya caja visual (MUI) mide 44x44 o más: {'/pacientes/nuevo': 4}"
+  },
+  {
+   "criterio": "Atributo lang en español",
+   "estado": "FALLA",
+   "pantallas_medidas": 10,
+   "pantallas_previstas": 10,
+   "fallan": [
+    "/login: lang='en'",
+    "/registro: lang='en'",
+    "/home: lang='en'",
+    "/examenes: lang='en'",
+    "/examenes/2: lang='en'",
+    "/mis-resultados: lang='en'",
+    "/ayuda: lang='en'",
+    "/pacientes: lang='en'",
+    "/pacientes/nuevo: lang='en'",
+    "/examenes/2: lang='en'"
+   ],
+   "nota": ""
+  }
+ ],
+ "corridas": [
+  {
+   "corrida": 1,
+   "inicio": "2026-12-07 21:41:39",
+   "segundos": 124.08038559998386,
+   "duracion": "2 min 4,1 s",
+   "bloques_s": {
+    "axe": 1.772888399893418,
+    "lighthouse": 101.46330679982202,
+    "tamanos_y_lang": 0.060898999974597245
+   },
+   "otros_s": {
+    "arranque_navegador": 0.09911829995689914,
+    "inicio_de_sesion": 3.3405411000712775,
+    "carga_de_pantallas": 16.09944109985372,
+    "capturas": 0.69537400000263,
+    "resto (importaciones, versiones, escritura y cierre)": 0.5488169004092924
+   },
+   "pantallas_s": {
+    "/login": {
+     "carga": 1.7965597999864258,
+     "tamanos_lang": 0.004253799968864769,
+     "axe": 0.5153499000007287,
+     "captura": 0.10208290000446141,
+     "lighthouse": 11.200987199961673,
+     "total": 13.619279899983667
+    },
+    "/registro": {
+     "carga": 1.561794099980034,
+     "tamanos_lang": 0.0017392000299878418,
+     "axe": 0.1071409999858588,
+     "captura": 0.10521989996777847,
+     "lighthouse": 9.90110039996216,
+     "total": 11.677010899991728
+    },
+    "/home": {
+     "carga": 1.5796548999496736,
+     "tamanos_lang": 0.006905100017320365,
+     "axe": 0.14833429997088388,
+     "captura": 0.06838429998606443,
+     "lighthouse": 9.904524600016885,
+     "total": 11.707823699980509
+    },
+    "/examenes": {
+     "carga": 1.5847029999713413,
+     "tamanos_lang": 0.006716999982018024,
+     "axe": 0.2214928999892436,
+     "captura": 0.05273729999316856,
+     "lighthouse": 10.079160699970089,
+     "total": 11.94482680002693
+    },
+    "/examenes/2": {
+     "carga": 1.5970745999948122,
+     "tamanos_lang": 0.004247299977578223,
+     "axe": 0.13967860001139343,
+     "captura": 0.056054199987556785,
+     "lighthouse": 9.970296899962705,
+     "total": 11.767366699990816
+    },
+    "/mis-resultados": {
+     "carga": 1.602038100012578,
+     "tamanos_lang": 0.007181499968282878,
+     "axe": 0.17582449998008087,
+     "captura": 0.06985650002025068,
+     "lighthouse": 10.130516900040675,
+     "total": 11.98543390003033
+    },
+    "/ayuda": {
+     "carga": 1.5975975000183098,
+     "tamanos_lang": 0.0047150999889709055,
+     "axe": 0.17171859997324646,
+     "captura": 0.07781160000013188,
+     "lighthouse": 10.105754199961666,
+     "total": 11.957612700003665
+    },
+    "/pacientes": {
+     "carga": 1.5708877999568358,
+     "tamanos_lang": 0.0037330000195652246,
+     "axe": 0.1343951000017114,
+     "captura": 0.05269920005230233,
+     "lighthouse": 10.048126799985766,
+     "total": 11.809855700004846
+    },
+    "/pacientes/nuevo": {
+     "carga": 1.5962222999660298,
+     "tamanos_lang": 0.008040099986828864,
+     "captura": 0.060693199979141355,
+     "lighthouse": 10.074754899949767,
+     "total": 11.739726400002837
+    }
+   },
+   "verificaciones": {
+    "axe": 9,
+    "lighthouse": 9,
+    "fuente": 10,
+    "controles_44": 10,
+    "lang": 10,
+    "total": 48
+   },
+   "errores": [
+    "/examenes/2 redirige a /examenes",
+    "/examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla"
+   ]
+  },
+  {
+   "corrida": 2,
+   "inicio": "2026-12-07 21:43:43",
+   "segundos": 121.85603729996365,
+   "duracion": "2 min 1,9 s",
+   "bloques_s": {
+    "axe": 1.3601188999018632,
+    "lighthouse": 99.7258107001544,
+    "tamanos_y_lang": 0.05417770007625222
+   },
+   "otros_s": {
+    "arranque_navegador": 0.09239510004408658,
+    "inicio_de_sesion": 3.360874300065916,
+    "carga_de_pantallas": 16.04058649984654,
+    "capturas": 0.6937586000422016,
+    "resto (importaciones, versiones, escritura y cierre)": 0.528315499832388
+   },
+   "pantallas_s": {
+    "/login": {
+     "carga": 1.7840932999970391,
+     "tamanos_lang": 0.0024297000491060317,
+     "axe": 0.12831190001452342,
+     "captura": 0.10686070000519976,
+     "lighthouse": 9.957854699983727,
+     "total": 11.97957830002997
+    },
+    "/registro": {
+     "carga": 1.5596330999978818,
+     "tamanos_lang": 0.002297000028192997,
+     "axe": 0.11720280000008643,
+     "captura": 0.10070840001571923,
+     "lighthouse": 9.931009299994912,
+     "total": 11.710868399997707
+    },
+    "/home": {
+     "carga": 1.5793615999864414,
+     "tamanos_lang": 0.007980700000189245,
+     "axe": 0.1559897999977693,
+     "captura": 0.06980759999714792,
+     "lighthouse": 9.972098700003698,
+     "total": 11.785257500014268
+    },
+    "/examenes": {
+     "carga": 1.5851444999570958,
+     "tamanos_lang": 0.008134400006383657,
+     "axe": 0.21291239996207878,
+     "captura": 0.054580299998633564,
+     "lighthouse": 10.026082099997438,
+     "total": 11.886868000030518
+    },
+    "/examenes/2": {
+     "carga": 1.5883889999822713,
+     "tamanos_lang": 0.004037300008349121,
+     "axe": 0.1429519999655895,
+     "captura": 0.0681339000002481,
+     "lighthouse": 9.964918100042269,
+     "total": 11.768446399946697
+    },
+    "/mis-resultados": {
+     "carga": 1.6142976999981329,
+     "tamanos_lang": 0.006939800048712641,
+     "axe": 0.15226900001289323,
+     "captura": 0.06652480002958328,
+     "lighthouse": 9.93537160003325,
+     "total": 11.77541610004846
+    },
+    "/ayuda": {
+     "carga": 1.5761216999962926,
+     "tamanos_lang": 0.004673299961723387,
+     "axe": 0.15478809998603538,
+     "captura": 0.06283110001822934,
+     "lighthouse": 10.010907000047155,
+     "total": 11.809336699952837
+    },
+    "/pacientes": {
+     "carga": 1.5693586999550462,
+     "tamanos_lang": 0.0038939000223763287,
+     "axe": 0.1356367999687791,
+     "captura": 0.051013899967074394,
+     "lighthouse": 9.932839400018565,
+     "total": 11.692758499993943
+    },
+    "/pacientes/nuevo": {
+     "carga": 1.5940673999721184,
+     "tamanos_lang": 0.00608929997542873,
+     "captura": 0.06382440001470968,
+     "lighthouse": 10.000637600023765,
+     "total": 11.664634999993723
+    }
+   },
+   "verificaciones": {
+    "axe": 9,
+    "lighthouse": 9,
+    "fuente": 10,
+    "controles_44": 10,
+    "lang": 10,
+    "total": 48
+   },
+   "errores": [
+    "/examenes/2 redirige a /examenes",
+    "/examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla"
+   ]
+  },
+  {
+   "corrida": 3,
+   "inicio": "2026-12-07 21:45:45",
+   "segundos": 121.91336040000897,
+   "duracion": "2 min 1,9 s",
+   "bloques_s": {
+    "axe": 1.3170883998973295,
+    "lighthouse": 99.81814330007182,
+    "tamanos_y_lang": 0.051064300001598895
+   },
+   "otros_s": {
+    "arranque_navegador": 0.08604640001431108,
+    "inicio_de_sesion": 3.401933699962683,
+    "carga_de_pantallas": 16.073197199963033,
+    "capturas": 0.6679714000201784,
+    "resto (importaciones, versiones, escritura y cierre)": 0.49791570007801056
+   },
+   "pantallas_s": {
+    "/login": {
+     "carga": 1.828912600001786,
+     "tamanos_lang": 0.0024429999757558107,
+     "axe": 0.11952449998352677,
+     "captura": 0.09862300002714619,
+     "lighthouse": 9.92114120000042,
+     "total": 11.970673599978909
+    },
+    "/registro": {
+     "carga": 1.574889899988193,
+     "tamanos_lang": 0.0019887000089511275,
+     "axe": 0.10830909997457638,
+     "captura": 0.09045339998556301,
+     "lighthouse": 9.922612700029276,
+     "total": 11.698269499989692
+    },
+    "/home": {
+     "carga": 1.5777072999626398,
+     "tamanos_lang": 0.0068592000170610845,
+     "axe": 0.15208249998977408,
+     "captura": 0.06682159996125847,
+     "lighthouse": 10.0099457000033,
+     "total": 11.81343590002507
+    },
+    "/examenes": {
+     "carga": 1.5715685000177473,
+     "tamanos_lang": 0.0065324000315740705,
+     "axe": 0.19185669999569654,
+     "captura": 0.05089349998161197,
+     "lighthouse": 10.016226099978667,
+     "total": 11.83709230000386
+    },
+    "/examenes/2": {
+     "carga": 1.570765600015875,
+     "tamanos_lang": 0.003994099970441312,
+     "axe": 0.13281500001903623,
+     "captura": 0.05712790001416579,
+     "lighthouse": 9.900708200002555,
+     "total": 11.665424500009976
+    },
+    "/mis-resultados": {
+     "carga": 1.6125999999931082,
+     "tamanos_lang": 0.008111100003588945,
+     "axe": 0.1769841000204906,
+     "captura": 0.06585750001249835,
+     "lighthouse": 9.963003600016236,
+     "total": 11.826571100042202
+    },
+    "/ayuda": {
+     "carga": 1.58643949998077,
+     "tamanos_lang": 0.004617700004018843,
+     "axe": 0.16450969997094944,
+     "captura": 0.06677239999407902,
+     "lighthouse": 10.15018339996459,
+     "total": 11.972537099965848
+    },
+    "/pacientes": {
+     "carga": 1.5796731000300497,
+     "tamanos_lang": 0.0033119000145234168,
+     "axe": 0.12304759997641668,
+     "captura": 0.04534770001191646,
+     "lighthouse": 9.904276799992658,
+     "total": 11.655673100030981
+    },
+    "/pacientes/nuevo": {
+     "carga": 1.5826381999650039,
+     "tamanos_lang": 0.007175499980803579,
+     "captura": 0.0689797000377439,
+     "lighthouse": 9.990594400034752,
+     "total": 11.649405100033619
+    }
+   },
+   "verificaciones": {
+    "axe": 9,
+    "lighthouse": 9,
+    "fuente": 10,
+    "controles_44": 10,
+    "lang": 10,
+    "total": 48
+   },
+   "errores": [
+    "/examenes/2 redirige a /examenes",
+    "/examenes/2 lighthouse: Lighthouse terminó en http://localhost:3334/examenes en vez de http://localhost:3334/examenes/2: resultado no válido para la pantalla"
+   ]
+  }
+ ]
+}

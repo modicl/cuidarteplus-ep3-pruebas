@@ -1,0 +1,100 @@
+CP-19 2026-12-07 21:27
+
+### Paso 1: Swagger y openapi.json
+GET /docs/: HTTP 200
+GET /openapi.json: HTTP 200 17386 bytes
+
+### Paso 2: operaciones implementadas vs documentadas
+implementadas: 32 | documentadas en Swagger: 26
+no documentadas: 6
+   GET /pacientes/buscar/rut/{rut}
+   POST /auditoria
+   POST /roles
+   GET /roles/{id}
+   PUT /roles/{id}
+   DELETE /roles/{id}
+documentadas pero no encontradas en el código: []
+operaciones documentadas con bearerAuth: 21
+
+### Paso 3-4-6: Newman: colección, vectores y reporte
+Resumen de la ejecución Newman (coleccion_cp19.json)
+
+PASA  HTTP 401 (39 ms) [401 sin token] GET /usuarios sin token
+FALLA HTTP 400 (7 ms) [401 sin token] POST /usuarios sin token
+PASA  HTTP 401 (4 ms) [401 sin token] GET /usuarios/{id} sin token
+FALLA HTTP 400 (4 ms) [401 sin token] PUT /usuarios/{id} sin token
+FALLA HTTP 404 (4 ms) [401 sin token] DELETE /usuarios/{id} sin token
+PASA  HTTP 401 (4 ms) [401 sin token] GET /pacientes sin token
+FALLA HTTP 400 (4 ms) [401 sin token] POST /pacientes sin token
+PASA  HTTP 401 (4 ms) [401 sin token] GET /pacientes/{id} sin token
+FALLA HTTP 400 (5 ms) [401 sin token] PUT /pacientes/{id} sin token
+PASA  HTTP 401 (5 ms) [401 sin token] DELETE /pacientes/{id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /examenes sin token
+FALLA HTTP 400 (4 ms) [401 sin token] POST /examenes sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /examenes/{id} sin token
+FALLA HTTP 400 (3 ms) [401 sin token] PUT /examenes/{id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] DELETE /examenes/{id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /examenes/paciente/{paciente_id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] POST /documentos sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /documentos/examen/{examen_id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /documentos/{id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] DELETE /documentos/{id} sin token
+PASA  HTTP 401 (3 ms) [401 sin token] GET /auditoria sin token
+PASA  HTTP 200 (8 ms) [critico] login positivo
+PASA  HTTP 401 (3 ms) [critico] login negativo (contrasena incorrecta)
+PASA  HTTP 201 (8 ms) [critico] registro positivo
+PASA  HTTP 400 (2 ms) [critico] registro negativo (usuario repetido)
+PASA  HTTP 200 (4 ms) [critico] usuarios GET positivo (ADM)
+PASA  HTTP 403 (4 ms) [critico] usuarios GET negativo (MED1)
+PASA  HTTP 201 (6 ms) [critico] usuarios POST positivo (ADM)
+PASA  HTTP 200 (6 ms) [critico] pacientes GET positivo (MED1)
+PASA  HTTP 403 (3 ms) [critico] pacientes GET negativo (PAC_A)
+PASA  HTTP 201 (6 ms) [critico] pacientes POST positivo (MED1)
+PASA  HTTP 403 (3 ms) [critico] pacientes POST negativo (PAC_A)
+PASA  HTTP 200 (6 ms) [critico] examenes GET positivo (PAC_A)
+PASA  HTTP 201 (5 ms) [critico] examenes POST positivo (MED1)
+PASA  HTTP 403 (4 ms) [critico] examenes POST negativo (PAC_A)
+PASA  HTTP 200 (116 ms) [critico] documentos GET positivo (MED1)
+PASA  HTTP 403 (23 ms) [critico] documentos GET negativo (PAC_A documento ajeno)
+PASA  HTTP 201 (17 ms) [critico] documentos POST positivo (MED1)
+PASA  HTTP 403 (6 ms) [critico] documentos POST negativo (PAC_A)
+PASA  HTTP 200 (4 ms) [critico] auditoria GET positivo (ADM)
+PASA  HTTP 403 (3 ms) [critico] auditoria GET negativo (MED1)
+PASA  HTTP 400 (3 ms) [vector] V1 login con {}
+PASA  HTTP 400 (2 ms) [vector] V2 registro con correo invalido
+PASA  HTTP 400 (2 ms) [vector] V3 POST /usuarios nombre_usuario de 2 caracteres
+PASA  HTTP 400 (3 ms) [vector] V4 PUT /usuarios/{qa_borrar} con {}
+PASA  HTTP 400 (3 ms) [vector] V5 POST /pacientes sin rut
+PASA  HTTP 400 (3 ms) [vector] V6 PUT /pacientes/{Nuevo5} con sexo X
+PASA  HTTP 400 (3 ms) [vector] V7 POST /examenes paciente_id abc
+PASA  HTTP 400 (3 ms) [vector] V8 POST /examenes paciente_id -1
+PASA  HTTP 400 (5 ms) [vector] V9 POST /documentos sin archivo
+FALLA HTTP 500 (4 ms) [vector] V10 POST /roles con {} (ADM)
+FALLA HTTP 500 (10 ms) [vector] V11 GET /examenes/abc
+PASA  HTTP 400 (4 ms) [vector] V12 POST /pacientes con JSON mal formado
+FALLA HTTP 500 (8 ms) [vector] V13 script_malicioso.exe (application/x-msdownload)
+FALLA HTTP 201 (17 ms) [vector] V14 resultado_falso.pdf (MZ como application/pdf)
+FALLA HTTP 500 (4 ms) [vector] V15 foto_falsa.jpg (HTML/JS como image/jpeg)
+FALLA HTTP 500 (5 ms) [vector] V16 GET /pacientes/abc
+FALLA HTTP 500 (127 ms) [vector] V17 resultado_grande.pdf 11 MB
+FALLA HTTP 201 (14 ms) [vector] V18 POST /documentos con paciente_id distinto al del examen
+
+Solicitudes: 59 | pasan: 44 | fallan: 15
+Aserciones: 118 | fallidas: 21
+
+
+### Paso 5: vector 13 desde la interfaz (Subir Documento, MED1, EX_A3)
+  respuesta UI: 400 POST http://localhost:4445/documentos {"error":"Error de validación","glosa":"Debe subir al menos un documento"}
+toasts: [] | texto del diálogo: Subir Documentos | Arrastra archivos aquí |  | o haz clic para seleccionar archivos |  | Solo se permiten archivos PDF (máximo 10MB por archivo) | Cancelar
+
+### Paso 7: cantidades finales
+usuarios | pacientes | examenes | documentos 
+----------+-----------+----------+------------
+       16 |        22 |        9 |         10
+(1 row) (iniciales: 14, 21, 8, 7)
+id | examen_medico_id | paciente_id |     nombre_archivo      | length  
+----+------------------+-------------+-------------------------+---------
+  4 |                5 |          11 | resultado_examen.pdf    | 2097152
+ 10 |                4 |           1 | resultado_falso.pdf     |     130
+ 11 |                4 |          11 | resultado_examen_v1.pdf |     579
+(3 rows)

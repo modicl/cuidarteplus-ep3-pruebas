@@ -1,0 +1,11 @@
+CP-10 complemento (ETB) 2026-12-07 21:12
+
+### Paso 1: abrir detalle /examenes/EX_A1 como paciente y registrar respuestas de la API
+URL final: http://localhost:3334/examenes
+respuestas: [(200, 'GET', 'http://localhost:3334/examenes/2'), (500, 'GET', 'http://localhost:4445/examenes/2'), (200, 'GET', 'http://localhost:4445/documentos/examen/2'), (200, 'GET', 'http://localhost:4445/examenes')]
+toasts: []
+
+### Paso 2: descarga desde Mis Resultados (acordeón)
+tarjetas: 8
+tarjeta 2: descarga documento-8.pdf SHA-256 cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99 | original cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+¿descarga posible desde Mis Resultados? True

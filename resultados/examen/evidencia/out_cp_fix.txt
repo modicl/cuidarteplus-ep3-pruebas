@@ -1,0 +1,73 @@
+CP-01 paso 4 repetido 2026-12-07 21:15
+1) Con sesión, /pacientes muestra datos de pacientes (RUT visibles): False | URL: http://localhost:3334/pacientes
+2) /examenes con sesión: URL http://localhost:3334/examenes
+3) Tras 'Cerrar sesión': URL http://localhost:3334/login | localStorage: []
+4.1) Botón Atrás #1: URL http://localhost:3334/login | muestra datos clínicos: False | localStorage: [] | texto: 'Iniciar Sesión\nNombre de usuario\nContraseña\nEntrar\n\n¿No tienes cuenta? Regístrate\n\n Guía i'
+4.2) Botón Atrás #2: URL http://localhost:3334/login | muestra datos clínicos: False | localStorage: [] | texto: 'Iniciar Sesión\nNombre de usuario\nContraseña\nEntrar\n\n¿No tienes cuenta? Regístrate\n\n Guía i'
+4.3) Botón Atrás #3: URL about:blank | muestra datos clínicos: False | localStorage: (about:blank, sin acceso) | texto: ''
+5) Abrir /pacientes directamente sin sesión: URL http://localhost:3334/login
+CP-10 paso 2 repetido 2026-12-07 21:15
+Exámenes de PAC_A (API): ['9', '8', '7', '6', '4', '3', '2'] N = 7
+Examen 2 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 3 (Glicemia), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 4 (Hemograma completo), documentos API 0: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': True} -> REVISAR
+Examen 6 (Glicemia), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 7 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 8 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 9 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Detalles completos y correctos: 0 de 7
+CP-13 paso 3 repetido 2026-12-07 21:15
+URL: http://localhost:3334/politica-privacidad | caracteres: 3450
+  menciona 'finalidad': False
+  menciona 'responsable': False
+  menciona 'derechos': True
+  menciona 'datos personales': True
+  menciona 'consentimiento': True
+  menciona 'Ley': True
+  menciona 'acceso': True
+  menciona 'rectific': False
+  menciona 'supresi': False
+  menciona 'oposici': False
+  menciona 'portabilidad': False
+  menciona 'bloqueo': False
+Texto de la política (primeros 1500 caracteres):
+Exámenes Médicos
+Mis Resultados
+
+paciente
+
+Paciente
+Volver
+Política de Privacidad
+
+Última actualización: 07-12-2026
+
+1. Introducción
+
+cuidarteplus ("nosotros", "nuestro" o "la plataforma") se compromete a proteger la privacidad y seguridad de la información personal de nuestros usuarios. Esta Política de Privacidad describe cómo recopilamos, usamos, almacenamos y protegemos su información cuando utiliza nuestro sistema de gestión de exámenes médicos.
+
+2. Información que Recopilamos
+
+Recopilamos la siguiente información:
+
+Información de cuenta: nombre de usuario, correo electrónico y contraseña.
+Datos de pacientes: información personal, médica y de contacto de los pacientes registrados en el sistema.
+Datos de exámenes médicos: resultados, diagnósticos, tratamientos y documentos asociados.
+Datos de uso: registros de acceso, acciones realizadas y actividad en el sistema (auditoría).
+3. Uso de la Información
+
+Utilizamos la información recopilada para:
+
+Proporcionar y mejorar nuestros servicios de gestión médica.
+Gestionar cuentas de usuario y autenticación.
+Mantener registros médicos seguros y accesibles.
+Cumplir con obligaciones legales y regulatorias.
+Realizar auditorías y mantener la seguridad del sistema.
+4. Protección de Datos
+
+Implementamos medidas de seguridad técnicas y organizativas para proteger su información:
+
+Encriptación de datos sensibles en tránsito y en reposo.
+Control de acceso basado en roles y permisos.
+Registros de auditoría para rastrear el acceso a informac
+Consentimiento en la BD: tablas/columnas con 'consent': 0 (ver CP-13.txt)

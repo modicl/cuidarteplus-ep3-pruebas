@@ -1,0 +1,43 @@
+CP-26 (parte automática), resumen de 3 corridas, 2026-12-07 21:41
+
+### Paso 1: versiones
+Playwright ['1.57.0']
+Chromium ['143.0.7499.4']
+Edge ['158.0.4370.61']
+Firefox ['144.0.2']
+
+### Paso 2: tiempo total por corrida y mediana
+Corrida 1 (inicio 2026-12-07 21:33:48): 2 min 30,2 s (150,2 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+Corrida 2 (inicio 2026-12-07 21:36:22): 2 min 30,8 s (150,8 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+Corrida 3 (inicio 2026-12-07 21:38:58): 2 min 31,5 s (151,5 s) | verificaciones 255 de 255 previstas | fallidas 0 | base restaurada: True
+MEDIANA (valor oficial): 2 min 30,8 s (150,8 s)
+Incidentes al cerrar navegadores en estas corridas: 0
+
+### Paso 3: tiempo por navegador y por tamaño (corridas, mediana)
+Chromium: 47.3 / 48.8 / 48.9 | mediana 0 min 48,8 s (48,8 s)
+Edge: 50.6 / 50.5 / 50.5 | mediana 0 min 50,5 s (50,5 s)
+Firefox: 52.2 / 51.6 / 52.1 | mediana 0 min 52,1 s (52,1 s)
+
+### Paso 4: resultado por navegador y tamaño
+Chromium 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 10.7 / 10.7 / 10.6 (mediana 10.7)
+Chromium 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 3.1 / 3.1 / 3.0 (mediana 3.1)
+Chromium 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 10.8 / 10.9 / 11.4 (mediana 10.9)
+Chromium 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 11.4 / 12.0 / 11.9 (mediana 11.9)
+Chromium 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 11.3 / 12.0 / 11.9 (mediana 11.9)
+Edge 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 11.3 / 11.4 / 11.4 (mediana 11.4)
+Edge 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 3.5 / 3.5 / 3.5 (mediana 3.5)
+Edge 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 10.9 / 10.8 / 10.8 (mediana 10.8)
+Edge 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 12.2 / 12.4 / 12.3 (mediana 12.3)
+Edge 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 12.3 / 12.1 / 12.2 (mediana 12.2)
+Firefox 1920x1080 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 11.8 / 11.7 / 11.7 (mediana 11.7)
+Firefox 768x1024 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 3.7 / 3.6 / 3.6 (mediana 3.6)
+Firefox 1024x768 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 11.0 / 10.9 / 10.9 (mediana 10.9)
+Firefox 375x812 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 12.6 / 12.4 / 12.7 (mediana 12.6)
+Firefox 360x800 | verificaciones 17/17/17 | fallidas 0/0/0 | segundos 12.5 / 12.4 / 12.6 (mediana 12.5)
+
+### Paso 5: errores de consola por navegador (suma de las corridas)
+Chromium: 0 error(es)
+Edge: 0 error(es)
+Firefox: 0 error(es)
+
+La parte de Safari y de dispositivos reales (tablet y smartphone) no se ejecutó y sigue manual.

@@ -1,0 +1,2 @@
+C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\cp09.py:25: SyntaxWarning: invalid escape sequence '\|'
+  e.w("mimetypes aceptados por el código:", subprocess.run(["grep","-n","mimetype\|allowed\|application/","../../CodigoFuenteETB/BACKEND/src/routes/documentos.js"],capture_output=True,text=True).stdout[:600])

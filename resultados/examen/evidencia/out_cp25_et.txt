@@ -1,0 +1,10 @@
+inicio 2026-12-07 21:47:53
+cuidarteplus-backend-et
+cuidarteplus-postgres-et
+cuidarteplus-frontend-et
+== parte base 21:47:54
+restore 0 | antes: 215 |    7 |       34
+base_1usuario k6 salió con 0 en 62 s
+después: 215 |    7 |       34
+   duración 67 s
+== parte A 1 21:49:01

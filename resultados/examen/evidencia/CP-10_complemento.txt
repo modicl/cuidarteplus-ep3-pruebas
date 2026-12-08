@@ -1,0 +1,10 @@
+CP-10 paso 2 repetido 2026-12-07 21:15
+Exámenes de PAC_A (API): ['9', '8', '7', '6', '4', '3', '2'] N = 7
+Examen 2 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 3 (Glicemia), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 4 (Hemograma completo), documentos API 0: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': True} -> REVISAR
+Examen 6 (Glicemia), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 7 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 8 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Examen 9 (Hemograma completo), documentos API 1: {'tipo': True, 'fecha': True, 'diagnóstico': True, 'tratamiento': False, 'observaciones': False, 'documentos': False} -> REVISAR
+Detalles completos y correctos: 0 de 7

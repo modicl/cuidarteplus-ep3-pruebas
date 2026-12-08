@@ -1,0 +1,2 @@
+C:\Users\Villa\Downloads\CodigoFuenteB\CodigoFuenteB\resultados\examen\cp06.py:9: SyntaxWarning: invalid escape sequence '\d'
+  e.w("texto del pie de tabla:", pg.locator("text=/\d+[-–]\d+ de \d+|of \d+/").all_inner_texts())

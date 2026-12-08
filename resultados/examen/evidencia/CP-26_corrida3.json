@@ -1,0 +1,1444 @@
+{
+ "corrida": "3",
+ "inicio": "2026-12-07 21:38:58",
+ "playwright": "1.57.0",
+ "navegadores": {
+  "Chromium": {
+   "version": "143.0.7499.4",
+   "segundos": 48.86923020001268
+  },
+  "Edge": {
+   "version": "158.0.4370.61",
+   "segundos": 50.466236700012814
+  },
+  "Firefox": {
+   "version": "144.0.2",
+   "segundos": 52.12110469996696
+  }
+ },
+ "combinaciones": [
+  {
+   "navegador": "Chromium",
+   "tamano": "1920x1080",
+   "segundos": 10.580214400019031,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Chromium",
+   "tamano": "768x1024",
+   "segundos": 3.0155406999983825,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Chromium",
+   "tamano": "1024x768",
+   "segundos": 11.351502000004984,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Chromium",
+   "tamano": "375x812",
+   "segundos": 11.94991399999708,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Chromium",
+   "tamano": "360x800",
+   "segundos": 11.884958899987396,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Edge",
+   "tamano": "1920x1080",
+   "segundos": 11.369682999968063,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Edge",
+   "tamano": "768x1024",
+   "segundos": 3.4819307000143453,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Edge",
+   "tamano": "1024x768",
+   "segundos": 10.840936900000088,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Edge",
+   "tamano": "375x812",
+   "segundos": 12.292411200003698,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Edge",
+   "tamano": "360x800",
+   "segundos": 12.181884000019636,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Firefox",
+   "tamano": "1920x1080",
+   "segundos": 11.705878400010988,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1920 innerWidth=1920 clientWidth=1920"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Firefox",
+   "tamano": "768x1024",
+   "segundos": 3.5756858000531793,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=768 innerWidth=768 clientWidth=768"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Firefox",
+   "tamano": "1024x768",
+   "segundos": 10.91706410003826,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por la barra superior"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=1024 innerWidth=1024 clientWidth=1024"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Firefox",
+   "tamano": "375x812",
+   "segundos": 12.669810099992901,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=375 innerWidth=375 clientWidth=375"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  },
+  {
+   "navegador": "Firefox",
+   "tamano": "360x800",
+   "segundos": 12.56334120000247,
+   "verificaciones": [
+    {
+     "nombre": "PAC_A: abrir /login",
+     "ok": true,
+     "detalle": ""
+    },
+    {
+     "nombre": "sin scroll horizontal en login",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: abrir Mis Resultados",
+     "ok": true,
+     "detalle": "7 exámenes listados (BD: 7), por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en mis_resultados",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: ver un examen",
+     "ok": true,
+     "detalle": "se ven el diagnóstico y el documento resultado_examen.pdf"
+    },
+    {
+     "nombre": "sin scroll horizontal en examen_abierto",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "PAC_A: descargar un documento",
+     "ok": true,
+     "detalle": "documento-8.pdf, 2097152 bytes, SHA-256 igual al original"
+    },
+    {
+     "nombre": "PAC_A: cerrar sesión",
+     "ok": true,
+     "detalle": "volvió a /login sin token en localStorage"
+    },
+    {
+     "nombre": "MED1: iniciar sesión",
+     "ok": true,
+     "detalle": "llegó a /home"
+    },
+    {
+     "nombre": "sin scroll horizontal en home_medico",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir Pacientes",
+     "ok": true,
+     "detalle": "búsqueda por RUT 11.111.111-1 muestra la ficha del paciente, por el menú lateral"
+    },
+    {
+     "nombre": "sin scroll horizontal en pacientes",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "MED1: abrir el formulario de registro de paciente",
+     "ok": true,
+     "detalle": "RUT y Primer Nombre editables, botón de envío visible (no se envió)"
+    },
+    {
+     "nombre": "sin scroll horizontal en registro_paciente",
+     "ok": true,
+     "detalle": "scrollWidth=360 innerWidth=360 clientWidth=360"
+    },
+    {
+     "nombre": "sin errores de consola ni excepciones no capturadas",
+     "ok": true,
+     "detalle": "0 registrado(s)"
+    }
+   ],
+   "consola": [],
+   "http": []
+  }
+ ],
+ "no_medidos": [],
+ "incidentes": [],
+ "verificaciones": 255,
+ "fallidas": 0,
+ "previstas": 255,
+ "segundos": 151.45678429998225,
+ "cambios_bd": {
+  "auditoria": [
+   32,
+   62
+  ]
+ },
+ "bd_restaurada": true
+}

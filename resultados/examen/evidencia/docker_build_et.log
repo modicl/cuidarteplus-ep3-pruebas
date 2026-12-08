@@ -1,0 +1,540 @@
+ Image cuidarteplus-et-cuidarteplus-backend-et Building 
+ Image cuidarteplus-et-cuidarteplus-frontend-et Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.40kB 0.0s done
+#1 DONE 0.0s
+
+#2 [cuidarteplus-frontend-et internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 1.47kB 0.0s done
+#2 DONE 0.0s
+
+#3 [cuidarteplus-backend-et internal] load build definition from Dockerfile
+#3 transferring dockerfile: 477B done
+#3 DONE 0.0s
+
+#4 [cuidarteplus-backend-et internal] load metadata for docker.io/library/node:18-alpine
+#4 DONE 0.0s
+
+#5 [cuidarteplus-backend-et internal] load .dockerignore
+#5 transferring context: 180B done
+#5 DONE 0.0s
+
+#6 [cuidarteplus-backend-et internal] load build context
+#6 DONE 0.0s
+
+#7 [cuidarteplus-backend-et 1/8] FROM docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e
+#7 resolve docker.io/library/node:18-alpine@sha256:8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e 0.0s done
+#7 DONE 0.0s
+
+#6 [cuidarteplus-backend-et internal] load build context
+#6 transferring context: 220.49kB 0.0s done
+#6 DONE 0.1s
+
+#8 [cuidarteplus-backend-et 3/8] COPY package*.json ./
+#8 CACHED
+
+#9 [cuidarteplus-backend-et 2/8] WORKDIR /app
+#9 CACHED
+
+#10 [cuidarteplus-backend-et 4/8] RUN npm ci --only=production
+#10 CACHED
+
+#11 [cuidarteplus-backend-et 5/8] COPY src/ ./src/
+#11 DONE 0.0s
+
+#12 [cuidarteplus-backend-et 6/8] COPY sql/ ./sql/
+#12 DONE 0.0s
+
+#13 [cuidarteplus-frontend-et internal] load metadata for docker.io/library/nginx:alpine
+#13 ...
+
+#14 [cuidarteplus-backend-et 7/8] COPY uploads/ ./uploads/
+#14 DONE 0.0s
+
+#15 [cuidarteplus-backend-et 8/8] RUN mkdir -p uploads/contracts
+#15 DONE 0.2s
+
+#16 [cuidarteplus-frontend-et internal] load metadata for docker.io/library/node:20
+#16 ...
+
+#17 [auth] library/nginx:pull token for registry-1.docker.io
+#17 DONE 0.0s
+
+#18 [auth] library/node:pull token for registry-1.docker.io
+#18 DONE 0.0s
+
+#19 [cuidarteplus-backend-et] exporting to image
+#19 exporting layers 0.2s done
+#19 exporting manifest sha256:0ad40b0920b5b823330421a037b80d89757fbeb2dd3813e02d6e789f36c2a3a0 0.0s done
+#19 exporting config sha256:e1ccf1b4bcdf9c9dacfaef1ada0292fa59f0af51af3090ccd12db3b81c4e4026 0.0s done
+#19 exporting attestation manifest sha256:d1b2f9edb9bb5109862dccff8b2dbfc72cbe44a5b90f543ab6c828906c1b7403 0.0s done
+#19 exporting manifest list sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331 0.0s done
+#19 naming to docker.io/library/cuidarteplus-et-cuidarteplus-backend-et:latest done
+#19 unpacking to docker.io/library/cuidarteplus-et-cuidarteplus-backend-et:latest 0.1s done
+#19 DONE 0.3s
+
+#20 [cuidarteplus-backend-et] resolving provenance for metadata file
+#20 DONE 0.0s
+
+#13 [cuidarteplus-frontend-et internal] load metadata for docker.io/library/nginx:alpine
+#13 ...
+
+#16 [cuidarteplus-frontend-et internal] load metadata for docker.io/library/node:20
+#16 DONE 1.1s
+
+#13 [cuidarteplus-frontend-et internal] load metadata for docker.io/library/nginx:alpine
+#13 DONE 1.1s
+
+#21 [cuidarteplus-frontend-et internal] load .dockerignore
+#21 transferring context: 92B done
+#21 DONE 0.0s
+
+#22 [cuidarteplus-frontend-et builder 1/6] FROM docker.io/library/node:20@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5
+#22 resolve docker.io/library/node:20@sha256:8f693eaa7e0a8e71560c9a82b55fd54c2ae920a2ba5d2cde28bac7d1c01c9ba5 0.0s done
+#22 DONE 0.0s
+
+#23 [cuidarteplus-frontend-et builder 2/6] WORKDIR /app
+#23 CACHED
+
+#24 [cuidarteplus-frontend-et stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#24 resolve docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae 0.0s done
+#24 DONE 0.0s
+
+#25 [cuidarteplus-frontend-et internal] load build context
+#25 transferring context: 968.70kB 0.1s done
+#25 DONE 0.1s
+
+#26 [cuidarteplus-frontend-et builder 3/6] COPY package.json package-lock.json ./
+#26 DONE 0.0s
+
+#27 [cuidarteplus-frontend-et builder 4/6] RUN npm ci --no-audit --no-fund --progress=false --loglevel info
+#27 0.453 npm info using npm@10.8.2
+#27 0.454 npm info using node@v20.20.2
+#27 1.900 npm http fetch GET 200 https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz 823ms (cache miss)
+#27 1.901 npm http fetch GET 200 https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz 824ms (cache miss)
+#27 1.902 npm http fetch GET 200 https://registry.npmjs.org/readdirp/-/readdirp-3.6.0.tgz 819ms (cache miss)
+#27 1.903 npm http fetch GET 200 https://registry.npmjs.org/read-cache/-/read-cache-1.0.0.tgz 819ms (cache miss)
+#27 1.922 npm http fetch GET 200 https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz 851ms (cache miss)
+#27 1.923 npm http fetch GET 200 https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz 851ms (cache miss)
+#27 1.923 npm http fetch GET 200 https://registry.npmjs.org/thenify/-/thenify-3.3.1.tgz 854ms (cache miss)
+#27 1.924 npm http fetch GET 200 https://registry.npmjs.org/run-parallel/-/run-parallel-1.2.0.tgz 846ms (cache miss)
+#27 1.925 npm http fetch GET 200 https://registry.npmjs.org/react-fast-compare/-/react-fast-compare-2.0.4.tgz 837ms (cache miss)
+#27 1.928 npm http fetch GET 200 https://registry.npmjs.org/tiny-case/-/tiny-case-1.0.3.tgz 858ms (cache miss)
+#27 1.929 npm http fetch GET 200 https://registry.npmjs.org/type-check/-/type-check-0.4.0.tgz 862ms (cache miss)
+#27 1.929 npm http fetch GET 200 https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz 867ms (cache miss)
+#27 1.946 npm http fetch GET 200 https://registry.npmjs.org/which/-/which-2.0.2.tgz 883ms (cache miss)
+#27 1.947 npm http fetch GET 200 https://registry.npmjs.org/thenify-all/-/thenify-all-1.6.0.tgz 877ms (cache miss)
+#27 1.948 npm http fetch GET 200 https://registry.npmjs.org/strip-json-comments/-/strip-json-comments-3.1.1.tgz 875ms (cache miss)
+#27 1.949 npm http fetch GET 200 https://registry.npmjs.org/resolve-from/-/resolve-from-4.0.0.tgz 869ms (cache miss)
+#27 1.950 npm http fetch GET 200 https://registry.npmjs.org/react-is/-/react-is-19.2.0.tgz 864ms (cache miss)
+#27 1.967 npm http fetch GET 200 https://registry.npmjs.org/tiny-warning/-/tiny-warning-1.0.3.tgz 898ms (cache miss)
+#27 1.968 npm http fetch GET 200 https://registry.npmjs.org/yallist/-/yallist-3.1.1.tgz 904ms (cache miss)
+#27 1.968 npm http fetch GET 200 https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz 903ms (cache miss)
+#27 1.969 npm http fetch GET 200 https://registry.npmjs.org/toposort/-/toposort-2.0.2.tgz 901ms (cache miss)
+#27 1.969 npm http fetch GET 200 https://registry.npmjs.org/update-browserslist-db/-/update-browserslist-db-1.1.4.tgz 903ms (cache miss)
+#27 1.970 npm http fetch GET 200 https://registry.npmjs.org/remove-accents/-/remove-accents-0.5.0.tgz 888ms (cache miss)
+#27 1.970 npm http fetch GET 200 https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.15.tgz 902ms (cache miss)
+#27 1.973 npm http fetch GET 200 https://registry.npmjs.org/postcss-nested/-/postcss-nested-6.2.0.tgz 878ms (cache miss)
+#27 1.993 npm http fetch GET 200 https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz 929ms (cache miss)
+#27 1.995 npm http fetch GET 200 https://registry.npmjs.org/react-refresh/-/react-refresh-0.18.0.tgz 910ms (cache miss)
+#27 1.998 npm http fetch GET 200 https://registry.npmjs.org/p-limit/-/p-limit-3.1.0.tgz 896ms (cache miss)
+#27 2.016 npm http fetch GET 200 https://registry.npmjs.org/to-regex-range/-/to-regex-range-5.0.1.tgz 948ms (cache miss)
+#27 2.017 npm http fetch GET 200 https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.6.0.tgz 953ms (cache miss)
+#27 2.018 npm http fetch GET 200 https://registry.npmjs.org/queue-microtask/-/queue-microtask-1.2.3.tgz 928ms (cache miss)
+#27 2.019 npm http fetch GET 200 https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz 919ms (cache miss)
+#27 2.019 npm http fetch GET 200 https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz 928ms (cache miss)
+#27 2.020 npm http fetch GET 200 https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz 929ms (cache miss)
+#27 2.021 npm http fetch GET 200 https://registry.npmjs.org/pify/-/pify-2.3.0.tgz 922ms (cache miss)
+#27 2.021 npm http fetch GET 200 https://registry.npmjs.org/pirates/-/pirates-4.0.7.tgz 924ms (cache miss)
+#27 2.040 npm http fetch GET 200 https://registry.npmjs.org/semver/-/semver-6.3.1.tgz 962ms (cache miss)
+#27 2.040 npm http fetch GET 200 https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.2.tgz 962ms (cache miss)
+#27 2.040 npm http fetch GET 200 https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz 961ms (cache miss)
+#27 2.042 npm http fetch GET 200 https://registry.npmjs.org/path-type/-/path-type-4.0.0.tgz 942ms (cache miss)
+#27 2.042 npm http fetch GET 200 https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz 944ms (cache miss)
+#27 2.043 npm http fetch GET 200 https://registry.npmjs.org/p-locate/-/p-locate-5.0.0.tgz 941ms (cache miss)
+#27 2.043 npm http fetch GET 200 https://registry.npmjs.org/path-exists/-/path-exists-4.0.0.tgz 943ms (cache miss)
+#27 2.044 npm http fetch GET 200 https://registry.npmjs.org/parse-json/-/parse-json-5.2.0.tgz 944ms (cache miss)
+#27 2.067 npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-2.3.1.tgz 969ms (cache miss)
+#27 2.068 npm http fetch GET 200 https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.2.1.tgz 975ms (cache miss)
+#27 2.068 npm http fetch GET 200 https://registry.npmjs.org/postcss-value-parser/-/postcss-value-parser-4.2.0.tgz 976ms (cache miss)
+#27 2.068 npm http fetch GET 200 https://registry.npmjs.org/object-hash/-/object-hash-3.0.0.tgz 966ms (cache miss)
+#27 2.069 npm http fetch GET 200 https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz 964ms (cache miss)
+#27 2.093 npm http fetch GET 200 https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz 994ms (cache miss)
+#27 2.094 npm http fetch GET 200 https://registry.npmjs.org/postcss-js/-/postcss-js-4.1.0.tgz 997ms (cache miss)
+#27 2.094 npm http fetch GET 200 https://registry.npmjs.org/property-expr/-/property-expr-2.0.6.tgz 993ms (cache miss)
+#27 2.094 npm http fetch GET 200 https://registry.npmjs.org/natural-compare/-/natural-compare-1.4.0.tgz 991ms (cache miss)
+#27 2.095 npm http fetch GET 200 https://registry.npmjs.org/parent-module/-/parent-module-1.0.1.tgz 994ms (cache miss)
+#27 2.114 npm http fetch GET 200 https://registry.npmjs.org/node-releases/-/node-releases-2.0.27.tgz 1011ms (cache miss)
+#27 2.115 npm http fetch GET 200 https://registry.npmjs.org/mz/-/mz-2.7.0.tgz 1009ms (cache miss)
+#27 2.116 npm http fetch GET 200 https://registry.npmjs.org/lines-and-columns/-/lines-and-columns-1.2.4.tgz 1003ms (cache miss)
+#27 2.135 npm http fetch GET 200 https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz 1045ms (cache miss)
+#27 2.137 npm http fetch GET 200 https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz 1033ms (cache miss)
+#27 2.137 npm http fetch GET 200 https://registry.npmjs.org/normalize-range/-/normalize-range-0.1.2.tgz 1034ms (cache miss)
+#27 2.137 npm http fetch GET 200 https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 1033ms (cache miss)
+#27 2.138 npm http fetch GET 200 https://registry.npmjs.org/merge2/-/merge2-1.4.1.tgz 1027ms (cache miss)
+#27 2.138 npm http fetch GET 200 https://registry.npmjs.org/lodash.merge/-/lodash.merge-4.6.2.tgz 1026ms (cache miss)
+#27 2.139 npm http fetch GET 200 https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz 1027ms (cache miss)
+#27 2.159 npm http fetch GET 200 https://registry.npmjs.org/minimatch/-/minimatch-3.1.2.tgz 1054ms (cache miss)
+#27 2.160 npm http fetch GET 200 https://registry.npmjs.org/locate-path/-/locate-path-6.0.0.tgz 1047ms (cache miss)
+#27 2.182 npm http fetch GET 200 https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz 1076ms (cache miss)
+#27 2.182 npm http fetch GET 200 https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz 1076ms (cache miss)
+#27 2.182 npm http fetch GET 200 https://registry.npmjs.org/lru-cache/-/lru-cache-5.1.1.tgz 1071ms (cache miss)
+#27 2.183 npm http fetch GET 200 https://registry.npmjs.org/lilconfig/-/lilconfig-3.1.3.tgz 1069ms (cache miss)
+#27 2.183 npm http fetch GET 200 https://registry.npmjs.org/levn/-/levn-0.4.1.tgz 1069ms (cache miss)
+#27 2.184 npm http fetch GET 200 https://registry.npmjs.org/json-buffer/-/json-buffer-3.0.1.tgz 1067ms (cache miss)
+#27 2.184 npm http fetch GET 200 https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz 1069ms (cache miss)
+#27 2.207 npm http fetch GET 200 https://registry.npmjs.org/micromatch/-/micromatch-4.0.8.tgz 1097ms (cache miss)
+#27 2.209 npm http fetch GET 200 https://registry.npmjs.org/keyv/-/keyv-4.5.4.tgz 1094ms (cache miss)
+#27 2.209 npm http fetch GET 200 https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz 1093ms (cache miss)
+#27 2.233 npm http fetch GET 200 https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz 1154ms (cache miss)
+#27 2.235 npm http fetch GET 200 https://registry.npmjs.org/ts-interface-checker/-/ts-interface-checker-0.1.13.tgz 1168ms (cache miss)
+#27 2.235 npm http fetch GET 200 https://registry.npmjs.org/optionator/-/optionator-0.9.4.tgz 1133ms (cache miss)
+#27 2.237 npm http fetch GET 200 https://registry.npmjs.org/json-parse-even-better-errors/-/json-parse-even-better-errors-2.3.1.tgz 1120ms (cache miss)
+#27 2.237 npm http fetch GET 200 https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz 1119ms (cache miss)
+#27 2.237 npm http fetch GET 200 https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz 1116ms (cache miss)
+#27 2.238 npm http fetch GET 200 https://registry.npmjs.org/is-glob/-/is-glob-4.0.3.tgz 1116ms (cache miss)
+#27 2.238 npm http fetch GET 200 https://registry.npmjs.org/internmap/-/internmap-1.0.1.tgz 1114ms (cache miss)
+#27 2.238 npm http fetch GET 200 https://registry.npmjs.org/import-fresh/-/import-fresh-3.3.1.tgz 1114ms (cache miss)
+#27 2.239 npm http fetch GET 200 https://registry.npmjs.org/is-binary-path/-/is-binary-path-2.1.0.tgz 1116ms (cache miss)
+#27 2.239 npm http fetch GET 200 https://registry.npmjs.org/is-arrayish/-/is-arrayish-0.2.1.tgz 1115ms (cache miss)
+#27 2.263 npm http fetch GET 200 https://registry.npmjs.org/jwt-decode/-/jwt-decode-4.0.0.tgz 1149ms (cache miss)
+#27 2.265 npm http fetch GET 200 https://registry.npmjs.org/is-extglob/-/is-extglob-2.1.1.tgz 1143ms (cache miss)
+#27 2.290 npm http fetch GET 200 https://registry.npmjs.org/json-stable-stringify-without-jsonify/-/json-stable-stringify-without-jsonify-1.0.1.tgz 1174ms (cache miss)
+#27 2.290 npm http fetch GET 200 https://registry.npmjs.org/is-core-module/-/is-core-module-2.16.1.tgz 1168ms (cache miss)
+#27 2.291 npm http fetch GET 200 https://registry.npmjs.org/hasown/-/hasown-2.0.2.tgz 1165ms (cache miss)
+#27 2.291 npm http fetch GET 200 https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz 1166ms (cache miss)
+#27 2.292 npm http fetch GET 200 https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz 1165ms (cache miss)
+#27 2.316 npm http fetch GET 200 https://registry.npmjs.org/hoist-non-react-statics/-/hoist-non-react-statics-3.3.2.tgz 1192ms (cache miss)
+#27 2.316 npm http fetch GET 200 https://registry.npmjs.org/highlight-words/-/highlight-words-2.0.0.tgz 1191ms (cache miss)
+#27 2.343 npm http fetch GET 200 https://registry.npmjs.org/imurmurhash/-/imurmurhash-0.1.4.tgz 1219ms (cache miss)
+#27 2.343 npm http fetch GET 200 https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz 1217ms (cache miss)
+#27 2.343 npm http fetch GET 200 https://registry.npmjs.org/is-number/-/is-number-7.0.0.tgz 1217ms (cache miss)
+#27 2.345 npm http fetch GET 200 https://registry.npmjs.org/flatted/-/flatted-3.3.3.tgz 1214ms (cache miss)
+#27 2.345 npm http fetch GET 200 https://registry.npmjs.org/flatqueue/-/flatqueue-3.0.0.tgz 1215ms (cache miss)
+#27 2.346 npm http fetch GET 200 https://registry.npmjs.org/find-up/-/find-up-5.0.0.tgz 1214ms (cache miss)
+#27 2.346 npm http fetch GET 200 https://registry.npmjs.org/normalize-path/-/normalize-path-3.0.0.tgz 1213ms (cache miss)
+#27 2.364 npm http fetch GET 200 https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz 1297ms (cache miss)
+#27 2.369 npm http fetch GET 200 https://registry.npmjs.org/form-data/-/form-data-4.0.5.tgz 1239ms (cache miss)
+#27 2.388 npm http fetch GET 200 https://registry.npmjs.org/postcss-import/-/postcss-import-15.1.0.tgz 1291ms (cache miss)
+#27 2.390 npm http fetch GET 200 https://registry.npmjs.org/gensync/-/gensync-1.0.0-beta.2.tgz 1261ms (cache miss)
+#27 2.391 npm http fetch GET 200 https://registry.npmjs.org/glob-parent/-/glob-parent-6.0.2.tgz 1263ms (cache miss)
+#27 2.392 npm http fetch GET 200 https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz 1254ms (cache miss)
+#27 2.412 npm http fetch GET 200 https://registry.npmjs.org/ignore/-/ignore-5.3.2.tgz 1287ms (cache miss)
+#27 2.412 npm http fetch GET 200 https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz 1284ms (cache miss)
+#27 2.413 npm http fetch GET 200 https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz 1285ms (cache miss)
+#27 2.413 npm http fetch GET 200 https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz 1286ms (cache miss)
+#27 2.436 npm http fetch GET 200 https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz 1307ms (cache miss)
+#27 2.436 npm http fetch GET 200 https://registry.npmjs.org/globals/-/globals-16.5.0.tgz 1307ms (cache miss)
+#27 2.437 npm http fetch GET 200 https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz 1299ms (cache miss)
+#27 2.437 npm http fetch GET 200 https://registry.npmjs.org/fastq/-/fastq-1.19.1.tgz 1301ms (cache miss)
+#27 2.438 npm http fetch GET 200 https://registry.npmjs.org/fill-range/-/fill-range-7.1.1.tgz 1305ms (cache miss)
+#27 2.439 npm http fetch GET 200 https://registry.npmjs.org/eslint-plugin-react-refresh/-/eslint-plugin-react-refresh-0.4.24.tgz 1298ms (cache miss)
+#27 2.440 npm http fetch GET 200 https://registry.npmjs.org/error-ex/-/error-ex-1.3.4.tgz 1296ms (cache miss)
+#27 2.457 npm http fetch GET 200 https://registry.npmjs.org/follow-redirects/-/follow-redirects-1.15.11.tgz 1326ms (cache miss)
+#27 2.458 npm http fetch GET 200 https://registry.npmjs.org/flat-cache/-/flat-cache-4.0.1.tgz 1326ms (cache miss)
+#27 2.458 npm http fetch GET 200 https://registry.npmjs.org/find-root/-/find-root-1.1.0.tgz 1322ms (cache miss)
+#27 2.458 npm http fetch GET 200 https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz 1320ms (cache miss)
+#27 2.459 npm http fetch GET 200 https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz 1320ms (cache miss)
+#27 2.459 npm http fetch GET 200 https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz 1319ms (cache miss)
+#27 2.459 npm http fetch GET 200 https://registry.npmjs.org/esrecurse/-/esrecurse-4.3.0.tgz 1320ms (cache miss)
+#27 2.460 npm http fetch GET 200 https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz 1318ms (cache miss)
+#27 2.461 npm http fetch GET 200 https://registry.npmjs.org/dlv/-/dlv-1.1.3.tgz 1316ms (cache miss)
+#27 2.478 npm http fetch GET 200 https://registry.npmjs.org/file-entry-cache/-/file-entry-cache-8.0.0.tgz 1340ms (cache miss)
+#27 2.480 npm http fetch GET 200 https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz 1336ms (cache miss)
+#27 2.498 npm http fetch GET 200 https://registry.npmjs.org/didyoumean/-/didyoumean-1.2.2.tgz 1348ms (cache miss)
+#27 2.499 npm http fetch GET 200 https://registry.npmjs.org/debug/-/debug-4.4.3.tgz 1347ms (cache miss)
+#27 2.513 npm http fetch GET 200 https://registry.npmjs.org/espree/-/espree-10.4.0.tgz 1372ms (cache miss)
+#27 2.513 npm http fetch GET 200 https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz 1370ms (cache miss)
+#27 2.513 npm http fetch GET 200 https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz 1370ms (cache miss)
+#27 2.514 npm http fetch GET 200 https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.1.tgz 1370ms (cache miss)
+#27 2.514 npm http fetch GET 200 https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz 1363ms (cache miss)
+#27 2.528 npm http fetch GET 200 https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-4.2.1.tgz 1386ms (cache miss)
+#27 2.529 npm http fetch GET 200 https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz 1378ms (cache miss)
+#27 2.531 npm http fetch GET 200 https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz 1373ms (cache miss)
+#27 2.546 npm http fetch GET 200 https://registry.npmjs.org/d3-timer/-/d3-timer-3.0.1.tgz 1395ms (cache miss)
+#27 2.548 npm http fetch GET 200 https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz 1392ms (cache miss)
+#27 2.549 npm http fetch GET 200 https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 1390ms (cache miss)
+#27 2.561 npm http fetch GET 200 https://registry.npmjs.org/deepmerge/-/deepmerge-2.2.1.tgz 1410ms (cache miss)
+#27 2.562 npm http fetch GET 200 https://registry.npmjs.org/d3-sankey/-/d3-sankey-0.12.3.tgz 1408ms (cache miss)
+#27 2.563 npm http fetch GET 200 https://registry.npmjs.org/d3-color/-/d3-color-3.1.0.tgz 1407ms (cache miss)
+#27 2.570 npm http fetch GET 200 https://registry.npmjs.org/d3-path/-/d3-path-3.1.0.tgz 1416ms (cache miss)
+#27 2.571 npm http fetch GET 200 https://registry.npmjs.org/cssesc/-/cssesc-3.0.0.tgz 1414ms (cache miss)
+#27 2.571 npm http fetch GET 200 https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.9.6.tgz 1487ms (cache miss)
+#27 2.572 npm http fetch GET 200 https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz 1412ms (cache miss)
+#27 2.572 npm http fetch GET 200 https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz 1406ms (cache miss)
+#27 2.581 npm http fetch GET 200 https://registry.npmjs.org/d3-time/-/d3-time-3.1.0.tgz 1429ms (cache miss)
+#27 2.583 npm http fetch GET 200 https://registry.npmjs.org/cookie/-/cookie-1.0.2.tgz 1425ms (cache miss)
+#27 2.583 npm http fetch GET 200 https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz 1423ms (cache miss)
+#27 2.584 npm http fetch GET 200 https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 1425ms (cache miss)
+#27 2.585 npm http fetch GET 200 https://registry.npmjs.org/arg/-/arg-5.0.2.tgz 1416ms (cache miss)
+#27 2.595 npm http fetch GET 200 https://registry.npmjs.org/convert-source-map/-/convert-source-map-1.9.0.tgz 1438ms (cache miss)
+#27 2.596 npm http fetch GET 200 https://registry.npmjs.org/commander/-/commander-4.1.1.tgz 1437ms (cache miss)
+#27 2.596 npm http fetch GET 200 https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz 1437ms (cache miss)
+#27 2.597 npm http fetch GET 200 https://registry.npmjs.org/chokidar/-/chokidar-3.6.0.tgz 1437ms (cache miss)
+#27 2.608 npm http fetch GET 200 https://registry.npmjs.org/callsites/-/callsites-3.1.0.tgz 1447ms (cache miss)
+#27 2.609 npm http fetch GET 200 https://registry.npmjs.org/camelcase-css/-/camelcase-css-2.0.1.tgz 1448ms (cache miss)
+#27 2.609 npm http fetch GET 200 https://registry.npmjs.org/browserslist/-/browserslist-4.28.0.tgz 1444ms (cache miss)
+#27 2.609 npm http fetch GET 200 https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz 1441ms (cache miss)
+#27 2.609 npm http fetch GET 200 https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.12.tgz 1444ms (cache miss)
+#27 2.614 npm http fetch GET 200 https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz 1538ms (cache miss)
+#27 2.617 npm http fetch GET 200 https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz 1474ms (cache miss)
+#27 2.618 npm http fetch GET 200 https://registry.npmjs.org/electron-to-chromium/-/electron-to-chromium-1.5.260.tgz 1473ms (cache miss)
+#27 2.620 npm http fetch GET 200 https://registry.npmjs.org/braces/-/braces-3.0.3.tgz 1454ms (cache miss)
+#27 2.620 npm http fetch GET 200 https://registry.npmjs.org/binary-extensions/-/binary-extensions-2.3.0.tgz 1454ms (cache miss)
+#27 2.621 npm http fetch GET 200 https://registry.npmjs.org/attr-accept/-/attr-accept-2.2.5.tgz 1452ms (cache miss)
+#27 2.621 npm http fetch GET 200 https://registry.npmjs.org/babel-plugin-macros/-/babel-plugin-macros-3.1.0.tgz 1453ms (cache miss)
+#27 2.621 npm http fetch GET 200 https://registry.npmjs.org/any-promise/-/any-promise-1.3.0.tgz 1452ms (cache miss)
+#27 2.621 npm http fetch GET 200 https://registry.npmjs.org/anymatch/-/anymatch-3.1.3.tgz 1452ms (cache miss)
+#27 2.623 npm http fetch GET 200 https://registry.npmjs.org/@types/react-transition-group/-/react-transition-group-4.4.12.tgz 1450ms (cache miss)
+#27 2.625 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-timer/-/d3-timer-3.0.2.tgz 1444ms (cache miss)
+#27 2.632 npm http fetch GET 200 https://registry.npmjs.org/bezier-easing/-/bezier-easing-2.1.0.tgz 1465ms (cache miss)
+#27 2.637 npm http fetch GET 200 https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz 1526ms (cache miss)
+#27 2.638 npm http fetch GET 200 https://registry.npmjs.org/esbuild/-/esbuild-0.25.12.tgz 1496ms (cache miss)
+#27 2.639 npm http fetch GET 200 https://registry.npmjs.org/eslint-scope/-/eslint-scope-8.4.0.tgz 1499ms (cache miss)
+#27 2.639 npm http fetch GET 200 https://registry.npmjs.org/eslint-plugin-react-hooks/-/eslint-plugin-react-hooks-5.2.0.tgz 1498ms (cache miss)
+#27 2.642 npm http fetch GET 200 https://registry.npmjs.org/acorn-jsx/-/acorn-jsx-5.3.2.tgz 1471ms (cache miss)
+#27 2.651 npm http fetch GET 200 https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 1480ms (cache miss)
+#27 2.651 npm http fetch GET 200 https://registry.npmjs.org/@types/estree/-/estree-1.0.8.tgz 1472ms (cache miss)
+#27 2.652 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-time/-/d3-time-3.0.4.tgz 1470ms (cache miss)
+#27 2.654 npm http fetch GET 200 https://registry.npmjs.org/react/-/react-19.2.0.tgz 1565ms (cache miss)
+#27 2.660 npm http fetch GET 200 https://registry.npmjs.org/@types/json-schema/-/json-schema-7.0.15.tgz 1487ms (cache miss)
+#27 2.661 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-color/-/d3-color-3.1.3.tgz 1477ms (cache miss)
+#27 2.668 npm http fetch GET 200 https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz 1500ms (cache miss)
+#27 2.677 npm http fetch GET 200 https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz 1513ms (cache miss)
+#27 2.680 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-interpolate/-/d3-interpolate-3.0.4.tgz 1495ms (cache miss)
+#27 2.680 npm http fetch GET 200 https://registry.npmjs.org/@types/babel__generator/-/babel__generator-7.27.0.tgz 1493ms (cache miss)
+#27 2.680 npm http fetch GET 200 https://registry.npmjs.org/@types/babel__core/-/babel__core-7.20.5.tgz 1494ms (cache miss)
+#27 2.686 npm http fetch GET 200 https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-5.1.1.tgz 1514ms (cache miss)
+#27 2.693 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-path/-/d3-path-3.1.1.tgz 1510ms (cache miss)
+#27 2.695 npm http fetch GET 200 https://registry.npmjs.org/@types/babel__traverse/-/babel__traverse-7.28.0.tgz 1509ms (cache miss)
+#27 2.696 npm http fetch GET 200 https://registry.npmjs.org/yup/-/yup-1.7.1.tgz 1635ms (cache miss)
+#27 2.703 npm http fetch GET 200 https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz 1530ms (cache miss)
+#27 2.703 npm http fetch GET 200 https://registry.npmjs.org/@types/babel__template/-/babel__template-7.4.4.tgz 1518ms (cache miss)
+#27 2.717 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-scale/-/d3-scale-4.0.9.tgz 1535ms (cache miss)
+#27 2.719 npm http fetch GET 200 https://registry.npmjs.org/@types/hoist-non-react-statics/-/hoist-non-react-statics-3.3.7.tgz 1545ms (cache miss)
+#27 2.727 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-sankey/-/d3-sankey-0.12.5.tgz 1543ms (cache miss)
+#27 2.729 npm http fetch GET 200 https://registry.npmjs.org/postcss-selector-parser/-/postcss-selector-parser-6.1.2.tgz 1635ms (cache miss)
+#27 2.735 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-shape/-/d3-shape-3.1.7.tgz 1553ms (cache miss)
+#27 2.738 npm http fetch GET 200 https://registry.npmjs.org/json5/-/json5-2.2.3.tgz 1622ms (cache miss)
+#27 2.744 npm http fetch GET 200 https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz 1571ms (cache miss)
+#27 2.744 npm http fetch GET 200 https://registry.npmjs.org/sonner/-/sonner-1.7.4.tgz 1669ms (cache miss)
+#27 2.770 npm http fetch GET 200 https://registry.npmjs.org/@types/parse-json/-/parse-json-4.0.2.tgz 1596ms (cache miss)
+#27 2.777 npm http fetch GET 200 https://registry.npmjs.org/stylis/-/stylis-4.2.0.tgz 1704ms (cache miss)
+#27 2.793 npm http fetch GET 200 https://registry.npmjs.org/fraction.js/-/fraction.js-5.3.4.tgz 1664ms (cache miss)
+#27 2.801 npm http fetch GET 200 https://registry.npmjs.org/d3-scale/-/d3-scale-4.0.2.tgz 1647ms (cache miss)
+#27 2.821 npm http fetch GET 200 https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.8.31.tgz 1655ms (cache miss)
+#27 2.841 npm http fetch GET 200 https://registry.npmjs.org/d3-interpolate/-/d3-interpolate-3.0.1.tgz 1686ms (cache miss)
+#27 2.861 npm http fetch GET 200 https://registry.npmjs.org/cosmiconfig/-/cosmiconfig-7.1.0.tgz 1704ms (cache miss)
+#27 2.866 npm http fetch GET 200 https://registry.npmjs.org/d3-time-format/-/d3-time-format-4.1.0.tgz 1714ms (cache miss)
+#27 2.869 npm http fetch GET 200 https://registry.npmjs.org/@nodelib/fs.stat/-/fs.stat-2.0.5.tgz 1676ms (cache miss)
+#27 2.875 npm http fetch GET 200 https://registry.npmjs.org/postcss/-/postcss-8.5.6.tgz 1778ms (cache miss)
+#27 2.877 npm http fetch GET 200 https://registry.npmjs.org/formik/-/formik-2.4.9.tgz 1747ms (cache miss)
+#27 2.896 npm http fetch GET 200 https://registry.npmjs.org/@tanstack/react-virtual/-/react-virtual-3.11.2.tgz 1708ms (cache miss)
+#27 2.901 npm http fetch GET 200 https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz 1728ms (cache miss)
+#27 2.901 npm http fetch GET 200 https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-beta.47.tgz 1710ms (cache miss)
+#27 2.917 npm http fetch GET 200 https://registry.npmjs.org/@tanstack/virtual-core/-/virtual-core-3.11.2.tgz 1730ms (cache miss)
+#27 2.919 npm http fetch GET 200 https://registry.npmjs.org/react-transition-group/-/react-transition-group-4.4.5.tgz 1835ms (cache miss)
+#27 2.927 npm http fetch GET 200 https://registry.npmjs.org/@nodelib/fs.scandir/-/fs.scandir-2.1.5.tgz 1733ms (cache miss)
+#27 2.928 npm http fetch GET 200 https://registry.npmjs.org/acorn/-/acorn-8.15.0.tgz 1756ms (cache miss)
+#27 2.931 npm http fetch GET 200 https://registry.npmjs.org/js-yaml/-/js-yaml-4.1.1.tgz 1813ms (cache miss)
+#27 2.963 npm http fetch GET 200 https://registry.npmjs.org/file-selector/-/file-selector-2.1.2.tgz 1831ms (cache miss)
+#27 2.972 npm http fetch GET 200 https://registry.npmjs.org/@nodelib/fs.walk/-/fs.walk-1.2.8.tgz 1780ms (cache miss)
+#27 2.980 npm http fetch GET 200 https://registry.npmjs.org/d3-array/-/d3-array-2.12.1.tgz 1824ms (cache miss)
+#27 2.984 npm http fetch GET 200 https://registry.npmjs.org/fast-glob/-/fast-glob-3.3.3.tgz 1846ms (cache miss)
+#27 3.001 npm http fetch GET 200 https://registry.npmjs.org/esquery/-/esquery-1.6.0.tgz 1862ms (cache miss)
+#27 3.002 npm http fetch GET 200 https://registry.npmjs.org/escape-string-regexp/-/escape-string-regexp-4.0.0.tgz 1800ms (cache miss)
+#27 3.023 npm http fetch GET 200 https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz 1868ms (cache miss)
+#27 3.032 npm http fetch GET 200 https://registry.npmjs.org/d3-format/-/d3-format-3.1.0.tgz 1877ms (cache miss)
+#27 3.045 npm http fetch GET 200 https://registry.npmjs.org/d3-shape/-/d3-shape-3.2.0.tgz 1892ms (cache miss)
+#27 3.057 npm http fetch GET 200 https://registry.npmjs.org/source-map/-/source-map-0.5.7.tgz 1981ms (cache miss)
+#27 3.066 npm http fetch GET 200 https://registry.npmjs.org/reselect/-/reselect-5.1.1.tgz 1984ms (cache miss)
+#27 3.067 npm http fetch GET 200 https://registry.npmjs.org/react-dropzone/-/react-dropzone-14.3.8.tgz 1978ms (cache miss)
+#27 3.079 npm http fetch GET 200 https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz 2014ms (cache miss)
+#27 3.088 npm http fetch GET 200 https://registry.npmjs.org/type-fest/-/type-fest-2.19.0.tgz 2022ms (cache miss)
+#27 3.098 npm http fetch GET 200 https://registry.npmjs.org/@tanstack/match-sorter-utils/-/match-sorter-utils-8.19.4.tgz 1908ms (cache miss)
+#27 3.124 npm http fetch GET 200 https://registry.npmjs.org/@tanstack/react-table/-/react-table-8.20.6.tgz 1936ms (cache miss)
+#27 3.181 npm http fetch GET 200 https://registry.npmjs.org/autoprefixer/-/autoprefixer-10.4.22.tgz 2014ms (cache miss)
+#27 3.184 npm http fetch GET 200 https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz 1978ms (cache miss)
+#27 3.189 npm http fetch GET 200 https://registry.npmjs.org/@mui/types/-/types-7.4.8.tgz 1993ms (cache miss)
+#27 3.241 npm http fetch GET 200 https://registry.npmjs.org/@humanfs/core/-/core-0.19.1.tgz 2033ms (cache miss)
+#27 3.251 npm http fetch GET 200 https://registry.npmjs.org/@humanwhocodes/module-importer/-/module-importer-1.0.1.tgz 2044ms (cache miss)
+#27 3.268 npm http fetch GET 200 https://registry.npmjs.org/@humanfs/node/-/node-0.16.7.tgz 2061ms (cache miss)
+#27 3.294 npm http fetch GET 200 https://registry.npmjs.org/@eslint/object-schema/-/object-schema-2.1.7.tgz 2086ms (cache miss)
+#27 3.295 npm http fetch GET 200 https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz 2085ms (cache miss)
+#27 3.319 npm http fetch GET 200 https://registry.npmjs.org/jiti/-/jiti-1.21.7.tgz 2202ms (cache miss)
+#27 3.333 npm http fetch GET 200 https://registry.npmjs.org/@eslint/plugin-kit/-/plugin-kit-0.4.1.tgz 2124ms (cache miss)
+#27 3.348 npm http fetch GET 200 https://registry.npmjs.org/@emotion/unitless/-/unitless-0.10.0.tgz 2134ms (cache miss)
+#27 3.354 npm http fetch GET 200 https://registry.npmjs.org/@humanwhocodes/retry/-/retry-0.4.3.tgz 2147ms (cache miss)
+#27 3.380 npm http fetch GET 200 https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz 2174ms (cache miss)
+#27 3.394 npm http fetch GET 200 https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz 2191ms (cache miss)
+#27 3.406 npm http fetch GET 200 https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz 2201ms (cache miss)
+#27 3.407 npm http fetch GET 200 https://registry.npmjs.org/@mui/core-downloads-tracker/-/core-downloads-tracker-7.3.5.tgz 2203ms (cache miss)
+#27 3.423 npm http fetch GET 200 https://registry.npmjs.org/@mui/styled-engine/-/styled-engine-7.3.5.tgz 2223ms (cache miss)
+#27 3.465 npm http fetch GET 200 https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz 2261ms (cache miss)
+#27 3.488 npm http fetch GET 200 https://registry.npmjs.org/@eslint-community/regexpp/-/regexpp-4.12.2.tgz 2275ms (cache miss)
+#27 3.489 npm http fetch GET 200 https://registry.npmjs.org/@emotion/hash/-/hash-0.9.2.tgz 2269ms (cache miss)
+#27 3.501 npm http fetch GET 200 https://registry.npmjs.org/@emotion/is-prop-valid/-/is-prop-valid-1.4.0.tgz 2281ms (cache miss)
+#27 3.515 npm http fetch GET 200 https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.1.tgz 2303ms (cache miss)
+#27 3.536 npm http fetch GET 200 https://registry.npmjs.org/@emotion/sheet/-/sheet-1.4.0.tgz 2318ms (cache miss)
+#27 3.546 npm http fetch GET 200 https://registry.npmjs.org/resolve/-/resolve-1.22.11.tgz 2465ms (cache miss)
+#27 3.588 npm http fetch GET 200 https://registry.npmjs.org/@emotion/serialize/-/serialize-1.3.3.tgz 2370ms (cache miss)
+#27 3.600 npm http fetch GET 200 https://registry.npmjs.org/ajv/-/ajv-6.12.6.tgz 2430ms (cache miss)
+#27 3.606 npm http fetch GET 200 https://registry.npmjs.org/@eslint-community/eslint-utils/-/eslint-utils-4.9.0.tgz 2394ms (cache miss)
+#27 3.615 npm http fetch GET 200 https://registry.npmjs.org/@emotion/weak-memoize/-/weak-memoize-0.4.0.tgz 2403ms (cache miss)
+#27 3.623 npm http fetch GET 200 https://registry.npmjs.org/@eslint/js/-/js-9.39.1.tgz 2412ms (cache miss)
+#27 3.635 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-validator-option/-/helper-validator-option-7.27.1.tgz 2409ms (cache miss)
+#27 3.647 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz 2421ms (cache miss)
+#27 3.652 npm http fetch GET 200 https://registry.npmjs.org/@babel/template/-/template-7.27.2.tgz 2430ms (cache miss)
+#27 3.667 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz 2442ms (cache miss)
+#27 3.688 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-plugin-utils/-/helper-plugin-utils-7.27.1.tgz 2461ms (cache miss)
+#27 3.688 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-module-imports/-/helper-module-imports-7.27.1.tgz 2461ms (cache miss)
+#27 3.688 npm http fetch GET 200 https://registry.npmjs.org/@fdograph/rut-utilities/-/rut-utilities-1.4.0.tgz 2481ms (cache miss)
+#27 3.699 npm http fetch GET 200 https://registry.npmjs.org/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-4.53.3.tgz 2508ms (cache miss)
+#27 3.703 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-globals/-/helper-globals-7.28.0.tgz 2475ms (cache miss)
+#27 3.748 npm http fetch GET 200 https://registry.npmjs.org/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-4.53.3.tgz 2559ms (cache miss)
+#27 3.756 npm http fetch GET 200 https://registry.npmjs.org/@eslint/eslintrc/-/eslintrc-3.3.1.tgz 2546ms (cache miss)
+#27 3.765 npm http fetch GET 200 https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.27.1.tgz 2535ms (cache miss)
+#27 3.778 npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-4.0.3.tgz 2547ms (cache miss)
+#27 3.778 npm http fetch GET 200 https://registry.npmjs.org/@emotion/use-insertion-effect-with-fallbacks/-/use-insertion-effect-with-fallbacks-1.2.0.tgz 2560ms (cache miss)
+#27 3.779 npm http fetch GET 200 https://registry.npmjs.org/@babel/plugin-transform-react-jsx-source/-/plugin-transform-react-jsx-source-7.27.1.tgz 2556ms (cache miss)
+#27 3.787 npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz 2555ms (cache miss)
+#27 3.793 npm http fetch GET 200 https://registry.npmjs.org/@mui/private-theming/-/private-theming-7.3.5.tgz 2592ms (cache miss)
+#27 3.797 npm http fetch GET 200 https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz 2558ms (cache miss)
+#27 3.803 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-compilation-targets/-/helper-compilation-targets-7.27.2.tgz 2575ms (cache miss)
+#27 3.810 npm http fetch GET 200 https://registry.npmjs.org/picomatch/-/picomatch-4.0.3.tgz 2572ms (cache miss)
+#27 3.810 npm http fetch GET 200 https://registry.npmjs.org/postcss-load-config/-/postcss-load-config-6.0.1.tgz 2573ms (cache miss)
+#27 3.816 npm http fetch GET 200 https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz 2578ms (cache miss)
+#27 3.818 npm http fetch GET 200 https://registry.npmjs.org/@babel/helper-module-transforms/-/helper-module-transforms-7.28.3.tgz 2591ms (cache miss)
+#27 3.822 npm http fetch GET 200 https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz 2584ms (cache miss)
+#27 3.845 npm http fetch GET 200 https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz 2605ms (cache miss)
+#27 3.845 npm http fetch GET 200 https://registry.npmjs.org/d3-path/-/d3-path-1.0.9.tgz 2606ms (cache miss)
+#27 3.852 npm http fetch GET 200 https://registry.npmjs.org/vite/-/vite-7.2.4.tgz 2789ms (cache miss)
+#27 3.859 npm http fetch GET 200 https://registry.npmjs.org/@emotion/babel-plugin/-/babel-plugin-11.13.5.tgz 2638ms (cache miss)
+#27 3.860 npm http fetch GET 200 https://registry.npmjs.org/@emotion/memoize/-/memoize-0.9.0.tgz 2639ms (cache miss)
+#27 3.865 npm http fetch GET 200 https://registry.npmjs.org/glob-parent/-/glob-parent-5.1.2.tgz 2626ms (cache miss)
+#27 3.866 npm http fetch GET 200 https://registry.npmjs.org/convert-source-map/-/convert-source-map-2.0.0.tgz 2625ms (cache miss)
+#27 3.871 npm http fetch GET 200 https://registry.npmjs.org/globals/-/globals-14.0.0.tgz 2631ms (cache miss)
+#27 3.872 npm http fetch GET 200 https://registry.npmjs.org/eslint-visitor-keys/-/eslint-visitor-keys-3.4.3.tgz 2630ms (cache miss)
+#27 3.881 npm http fetch GET 200 https://registry.npmjs.org/@babel/compat-data/-/compat-data-7.28.5.tgz 2651ms (cache miss)
+#27 3.898 npm http fetch GET 200 https://registry.npmjs.org/rollup/-/rollup-4.53.3.tgz 2818ms (cache miss)
+#27 3.911 npm http fetch GET 200 https://registry.npmjs.org/@emotion/utils/-/utils-1.4.2.tgz 2697ms (cache miss)
+#27 3.979 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-shape/-/d3-shape-1.3.12.tgz 2739ms (cache miss)
+#27 4.012 npm http fetch GET 200 https://registry.npmjs.org/@types/d3-path/-/d3-path-1.0.11.tgz 2771ms (cache miss)
+#27 4.017 npm http fetch GET 200 https://registry.npmjs.org/@babel/plugin-transform-react-jsx-self/-/plugin-transform-react-jsx-self-7.27.1.tgz 2793ms (cache miss)
+#27 4.075 npm http fetch GET 200 https://registry.npmjs.org/@emotion/styled/-/styled-11.14.1.tgz 2858ms (cache miss)
+#27 4.090 npm http fetch GET 200 https://registry.npmjs.org/@alloc/quick-lru/-/quick-lru-5.2.0.tgz 2860ms (cache miss)
+#27 4.109 npm http fetch GET 200 https://registry.npmjs.org/d3-shape/-/d3-shape-1.3.7.tgz 2870ms (cache miss)
+#27 4.135 npm http fetch GET 200 https://registry.npmjs.org/axios/-/axios-1.13.2.tgz 2967ms (cache miss)
+#27 4.135 npm http fetch GET 200 https://registry.npmjs.org/@emotion/cache/-/cache-11.14.0.tgz 2893ms (cache miss)
+#27 4.170 npm http fetch GET 200 https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.66.1.tgz 3083ms (cache miss)
+#27 4.201 npm http fetch GET 200 https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz 2991ms (cache miss)
+#27 4.225 npm http fetch GET 200 https://registry.npmjs.org/@babel/generator/-/generator-7.28.5.tgz 2997ms (cache miss)
+#27 4.235 npm http fetch GET 200 https://registry.npmjs.org/yaml/-/yaml-1.10.2.tgz 2995ms (cache miss)
+#27 4.291 npm http fetch GET 200 https://registry.npmjs.org/@babel/traverse/-/traverse-7.28.5.tgz 3069ms (cache miss)
+#27 4.330 npm http fetch GET 200 https://registry.npmjs.org/dom-helpers/-/dom-helpers-5.2.1.tgz 3185ms (cache miss)
+#27 4.368 npm http fetch GET 200 https://registry.npmjs.org/sucrase/-/sucrase-3.35.1.tgz 3297ms (cache miss)
+#27 4.373 npm http fetch GET 200 https://registry.npmjs.org/@babel/parser/-/parser-7.28.5.tgz 3149ms (cache miss)
+#27 4.512 npm http fetch GET 200 https://registry.npmjs.org/@emotion/react/-/react-11.14.0.tgz 3292ms (cache miss)
+#27 4.640 npm http fetch GET 200 https://registry.npmjs.org/@babel/runtime/-/runtime-7.28.4.tgz 3417ms (cache miss)
+#27 4.667 npm http fetch GET 200 https://registry.npmjs.org/@babel/core/-/core-7.28.5.tgz 3437ms (cache miss)
+#27 4.726 npm http fetch GET 200 https://registry.npmjs.org/@popperjs/core/-/core-2.11.8.tgz 3536ms (cache miss)
+#27 4.772 npm http fetch GET 200 https://registry.npmjs.org/@mui/x-internals/-/x-internals-8.19.0.tgz 3579ms (cache miss)
+#27 4.795 npm http fetch GET 200 https://registry.npmjs.org/@tanstack/table-core/-/table-core-8.20.5.tgz 3607ms (cache miss)
+#27 4.816 npm http fetch GET 200 https://registry.npmjs.org/@mui/x-internal-gestures/-/x-internal-gestures-0.3.6.tgz 3621ms (cache miss)
+#27 4.867 npm http fetch GET 200 https://registry.npmjs.org/@babel/helpers/-/helpers-7.28.4.tgz 3643ms (cache miss)
+#27 4.914 npm http fetch GET 200 https://registry.npmjs.org/react-dom/-/react-dom-19.2.0.tgz 3826ms (cache miss)
+#27 4.992 npm http fetch GET 200 https://registry.npmjs.org/@mui/x-charts-vendor/-/x-charts-vendor-8.19.0.tgz 3796ms (cache miss)
+#27 4.996 npm http fetch GET 200 https://registry.npmjs.org/@babel/types/-/types-7.28.5.tgz 3774ms (cache miss)
+#27 5.049 npm http fetch GET 200 https://registry.npmjs.org/material-react-table/-/material-react-table-3.2.1.tgz 3938ms (cache miss)
+#27 5.150 npm http fetch GET 200 https://registry.npmjs.org/lodash-es/-/lodash-es-4.17.21.tgz 4037ms (cache miss)
+#27 5.165 npm http fetch GET 200 https://registry.npmjs.org/@mui/utils/-/utils-7.3.5.tgz 3969ms (cache miss)
+#27 5.201 npm http fetch GET 200 https://registry.npmjs.org/tailwindcss/-/tailwindcss-3.4.18.tgz 4132ms (cache miss)
+#27 5.242 npm http fetch GET 200 https://registry.npmjs.org/@mui/system/-/system-7.3.5.tgz 4042ms (cache miss)
+#27 5.268 npm http fetch GET 200 https://registry.npmjs.org/eslint/-/eslint-9.39.1.tgz 4126ms (cache miss)
+#27 5.401 npm http fetch GET 200 https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.25.12.tgz 4189ms (cache miss)
+#27 5.571 npm http fetch GET 200 https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001757.tgz 4411ms (cache miss)
+#27 5.595 npm http fetch GET 200 https://registry.npmjs.org/lodash/-/lodash-4.17.21.tgz 4482ms (cache miss)
+#27 6.253 npm http fetch GET 200 https://registry.npmjs.org/@mui/x-date-pickers/-/x-date-pickers-8.19.0.tgz 5058ms (cache miss)
+#27 6.721 npm http fetch GET 200 https://registry.npmjs.org/@mui/x-charts/-/x-charts-8.19.0.tgz 5525ms (cache miss)
+#27 6.940 npm http fetch GET 200 https://registry.npmjs.org/@mui/material/-/material-7.3.5.tgz 5739ms (cache miss)
+#27 13.77 npm http fetch GET 200 https://registry.npmjs.org/@mui/icons-material/-/icons-material-7.3.5.tgz 12568ms (cache miss)
+#27 17.90 npm http fetch GET 200 https://registry.npmjs.org/react-router/-/react-router-7.9.6.tgz 16812ms (cache miss)
+#27 17.92 npm info run esbuild@0.25.12 postinstall node_modules/esbuild node install.js
+#27 17.95 npm info run esbuild@0.25.12 postinstall { code: 0, signal: null }
+#27 17.99 
+#27 17.99 added 349 packages in 18s
+#27 17.99 npm info ok
+#27 DONE 18.3s
+
+#28 [cuidarteplus-frontend-et builder 5/6] COPY . .
+#28 DONE 0.2s
+
+#29 [cuidarteplus-frontend-et builder 6/6] RUN npm run build
+#29 0.216 
+#29 0.216 > cuidarteplus-frontend@0.0.0 build
+#29 0.216 > vite build
+#29 0.216 
+#29 0.347 vite v7.2.4 building client environment for production...
+#29 0.432 [baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+#29 0.496 transforming...
+#29 0.808 Browserslist: browsers data (caniuse-lite) is 13 months old. Please run:
+#29 0.808   npx update-browserslist-db@latest
+#29 0.808   Why you should do it regularly: https://github.com/browserslist/update-db#readme
+#29 3.008 ✓ 1421 modules transformed.
+#29 3.465 rendering chunks...
+#29 3.479 computing gzip size...
+#29 3.506 dist/index.html                           1.01 kB │ gzip:   0.51 kB
+#29 3.506 dist/assets/logo-jewhTedI.svg             9.37 kB │ gzip:   3.16 kB
+#29 3.506 dist/assets/logo-duoc-De4w_Kc5.svg      176.29 kB │ gzip:  54.34 kB
+#29 3.507 dist/assets/bg-registro-B4WOSE2g.jpg    263.26 kB
+#29 3.507 dist/assets/index-BHB-TfmS.css           12.54 kB │ gzip:   3.28 kB
+#29 3.507 dist/assets/index-CaI91oL_.js         1,404.18 kB │ gzip: 415.41 kB
+#29 3.507 
+#29 3.507 (!) Some chunks are larger than 500 kB after minification. Consider:
+#29 3.507 - Using dynamic import() to code-split the application
+#29 3.507 - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+#29 3.507 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+#29 3.507 ✓ built in 3.15s
+#29 DONE 3.6s
+
+#24 [cuidarteplus-frontend-et stage-1 1/3] FROM docker.io/library/nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+#24 CACHED
+
+#30 [cuidarteplus-frontend-et stage-1 2/3] COPY --from=builder /app/dist /usr/share/nginx/html
+#30 DONE 0.0s
+
+#31 [cuidarteplus-frontend-et stage-1 3/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#31 DONE 0.0s
+
+#32 [cuidarteplus-frontend-et] exporting to image
+#32 exporting layers 0.1s done
+#32 exporting manifest sha256:995e5ddb6811c9b82fda725ccb760390cf7e072d295360cd515daf8e77920f52 0.0s done
+#32 exporting config sha256:d918e92d406a08b5f66778a5018951507fa2a6e8328e115be6fed673b34fad89 0.0s done
+#32 exporting attestation manifest sha256:deecfc909b6c60ac880b95720e7df09e88213048e6b8b3bd94604f7c4cd088e3 0.0s done
+#32 exporting manifest list sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518 0.0s done
+#32 naming to docker.io/library/cuidarteplus-et-cuidarteplus-frontend-et:latest done
+#32 unpacking to docker.io/library/cuidarteplus-et-cuidarteplus-frontend-et:latest 0.0s done
+#32 DONE 0.2s
+
+#33 [cuidarteplus-frontend-et] resolving provenance for metadata file
+#33 DONE 0.0s
+ Image cuidarteplus-et-cuidarteplus-backend-et Built 
+ Image cuidarteplus-et-cuidarteplus-frontend-et Built 
+time="2026-12-07T21:03:06-03:00" level=warning msg="a network with name cuidarteplus-network exists but was not created for project \"cuidarteplus-et\".\nSet `external: true` to use an existing network"
+ Volume cuidarteplus-et_postgres_data Creating 
+ Volume cuidarteplus-et_postgres_data Created 
+ Container cuidarteplus-postgres-et Creating 
+ Container cuidarteplus-postgres-et Created 
+ Container cuidarteplus-backend-et Creating 
+ Container cuidarteplus-backend-et Created 
+ Container cuidarteplus-frontend-et Creating 
+ Container cuidarteplus-frontend-et Created 
+ Container cuidarteplus-postgres-et Starting 
+ Container cuidarteplus-postgres-et Started 
+ Container cuidarteplus-postgres-et Waiting 
+ Container cuidarteplus-postgres-et Healthy 
+ Container cuidarteplus-backend-et Starting 
+ Container cuidarteplus-backend-et Started 
+ Container cuidarteplus-frontend-et Starting 
+ Container cuidarteplus-frontend-et Started 
