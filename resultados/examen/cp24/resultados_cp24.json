@@ -1,0 +1,947 @@
+{
+ "ensayo": false,
+ "inicio_script": "2026-12-07T22:51:03.160-03:00",
+ "intervalo_s": 60,
+ "duracion_prevista_s": 10800,
+ "agenda_s": {
+  "actualizar": 900,
+  "volver": 2700,
+  "api": 3600,
+  "bd": 7200
+ },
+ "fotos": {
+  "linea_base": {
+   "titulo": "Linea base",
+   "hora": "2026-12-07T22:52:08.923-03:00",
+   "acceso": {
+    "hora": "2026-12-07T22:52:08.923-03:00",
+    "login_http": 200,
+    "descarga_http": 200,
+    "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+    "bytes": 2097152
+   },
+   "columnas": {
+    "auditoria": [
+     "id",
+     "usuario_id",
+     "accion",
+     "fecha_hora"
+    ],
+    "documentos_examen": [
+     "id",
+     "examen_medico_id",
+     "paciente_id",
+     "documento",
+     "nombre_archivo",
+     "created_at"
+    ],
+    "examen_medico": [
+     "id",
+     "tipo_examen_medico_id",
+     "paciente_id",
+     "diagnosis",
+     "tratamiento",
+     "observaciones",
+     "notas",
+     "created_at"
+    ],
+    "pacientes": [
+     "id",
+     "rut",
+     "primer_nombre",
+     "apellido_paterno",
+     "apellido_materno",
+     "fecha_nacimiento",
+     "sexo",
+     "nacionalidad",
+     "estado_civil",
+     "email",
+     "telefono",
+     "direccion",
+     "contacto_emergencia_nombre",
+     "contacto_emergencia_telefono",
+     "contacto_emergencia_relacion",
+     "tipo_prevision",
+     "tiene_convenio",
+     "grupo_sanguineo",
+     "alergias",
+     "enfermedades_cronicas",
+     "discapacidades",
+     "observaciones_medicas_generales",
+     "usuario_id",
+     "created_at"
+    ],
+    "roles": [
+     "id",
+     "nombre"
+    ],
+    "tipo_examen_medico": [
+     "id",
+     "nombre"
+    ],
+    "usuario_roles": [
+     "id",
+     "usuario_id",
+     "rol_id",
+     "created_at"
+    ],
+    "usuarios": [
+     "id",
+     "nombre_usuario",
+     "contrasena",
+     "correo",
+     "created_at"
+    ]
+   },
+   "filas": {
+    "auditoria": 34,
+    "documentos_examen": 7,
+    "examen_medico": 8,
+    "pacientes": 21,
+    "roles": 5,
+    "tipo_examen_medico": 86,
+    "usuario_roles": 12,
+    "usuarios": 14
+   },
+   "huella": {
+    "auditoria": "7f4e48ee3df700af440f398cb175be33",
+    "documentos_examen": "eeb6d0272ea90a57ef52bfa62cddfa21",
+    "examen_medico": "11f113c0f7d6b7f807f647d9ab0763ec",
+    "pacientes": "f709fd085f66b16641d119e438ddca65",
+    "roles": "359fd90fa7f36fb789cf7c8d9cfb7ba0",
+    "tipo_examen_medico": "25970d8610f1e38186cc9196fedd3fe7",
+    "usuario_roles": "bfbea34a7faff18518310a6b3946354c",
+    "usuarios": "2088da2cc92fa6c1e0ef9709b87ecd00"
+   },
+   "sha256_bd": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+   "columna_eliminado_en": false,
+   "hora_conteo": "2026-12-07T22:52:10.967-03:00"
+  },
+  "despues_actualizar": {
+   "titulo": "Despues de actualizar",
+   "hora": "2026-12-07T23:07:43.088-03:00",
+   "columnas": {
+    "auditoria": [
+     "id",
+     "usuario_id",
+     "accion",
+     "fecha_hora"
+    ],
+    "documentos_examen": [
+     "id",
+     "examen_medico_id",
+     "paciente_id",
+     "documento",
+     "nombre_archivo",
+     "created_at"
+    ],
+    "examen_medico": [
+     "id",
+     "tipo_examen_medico_id",
+     "paciente_id",
+     "diagnosis",
+     "tratamiento",
+     "observaciones",
+     "notas",
+     "created_at",
+     "eliminado_en"
+    ],
+    "pacientes": [
+     "id",
+     "rut",
+     "primer_nombre",
+     "apellido_paterno",
+     "apellido_materno",
+     "fecha_nacimiento",
+     "sexo",
+     "nacionalidad",
+     "estado_civil",
+     "email",
+     "telefono",
+     "direccion",
+     "contacto_emergencia_nombre",
+     "contacto_emergencia_telefono",
+     "contacto_emergencia_relacion",
+     "tipo_prevision",
+     "tiene_convenio",
+     "grupo_sanguineo",
+     "alergias",
+     "enfermedades_cronicas",
+     "discapacidades",
+     "observaciones_medicas_generales",
+     "usuario_id",
+     "created_at"
+    ],
+    "roles": [
+     "id",
+     "nombre"
+    ],
+    "tipo_examen_medico": [
+     "id",
+     "nombre"
+    ],
+    "usuario_roles": [
+     "id",
+     "usuario_id",
+     "rol_id",
+     "created_at"
+    ],
+    "usuarios": [
+     "id",
+     "nombre_usuario",
+     "contrasena",
+     "correo",
+     "created_at"
+    ]
+   },
+   "filas": {
+    "auditoria": 34,
+    "documentos_examen": 7,
+    "examen_medico": 8,
+    "pacientes": 21,
+    "roles": 5,
+    "tipo_examen_medico": 86,
+    "usuario_roles": 12,
+    "usuarios": 14
+   },
+   "huella": {
+    "auditoria": "7f4e48ee3df700af440f398cb175be33",
+    "documentos_examen": "eeb6d0272ea90a57ef52bfa62cddfa21",
+    "examen_medico": "11f113c0f7d6b7f807f647d9ab0763ec",
+    "pacientes": "f709fd085f66b16641d119e438ddca65",
+    "roles": "359fd90fa7f36fb789cf7c8d9cfb7ba0",
+    "tipo_examen_medico": "25970d8610f1e38186cc9196fedd3fe7",
+    "usuario_roles": "bfbea34a7faff18518310a6b3946354c",
+    "usuarios": "2088da2cc92fa6c1e0ef9709b87ecd00"
+   },
+   "sha256_bd": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+   "columna_eliminado_en": true,
+   "eliminado_en_no_nulos": 0,
+   "hora_conteo": "2026-12-07T23:07:45.071-03:00",
+   "acceso": {
+    "hora": "2026-12-07T23:07:45.071-03:00",
+    "login_http": 200,
+    "descarga_http": 200,
+    "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+    "bytes": 2097152
+   }
+  },
+  "despues_volver_atras": {
+   "titulo": "Despues de volver atras",
+   "hora": "2026-12-07T23:37:21.416-03:00",
+   "columnas": {
+    "auditoria": [
+     "id",
+     "usuario_id",
+     "accion",
+     "fecha_hora"
+    ],
+    "documentos_examen": [
+     "id",
+     "examen_medico_id",
+     "paciente_id",
+     "documento",
+     "nombre_archivo",
+     "created_at"
+    ],
+    "examen_medico": [
+     "id",
+     "tipo_examen_medico_id",
+     "paciente_id",
+     "diagnosis",
+     "tratamiento",
+     "observaciones",
+     "notas",
+     "created_at"
+    ],
+    "pacientes": [
+     "id",
+     "rut",
+     "primer_nombre",
+     "apellido_paterno",
+     "apellido_materno",
+     "fecha_nacimiento",
+     "sexo",
+     "nacionalidad",
+     "estado_civil",
+     "email",
+     "telefono",
+     "direccion",
+     "contacto_emergencia_nombre",
+     "contacto_emergencia_telefono",
+     "contacto_emergencia_relacion",
+     "tipo_prevision",
+     "tiene_convenio",
+     "grupo_sanguineo",
+     "alergias",
+     "enfermedades_cronicas",
+     "discapacidades",
+     "observaciones_medicas_generales",
+     "usuario_id",
+     "created_at"
+    ],
+    "roles": [
+     "id",
+     "nombre"
+    ],
+    "tipo_examen_medico": [
+     "id",
+     "nombre"
+    ],
+    "usuario_roles": [
+     "id",
+     "usuario_id",
+     "rol_id",
+     "created_at"
+    ],
+    "usuarios": [
+     "id",
+     "nombre_usuario",
+     "contrasena",
+     "correo",
+     "created_at"
+    ]
+   },
+   "filas": {
+    "auditoria": 34,
+    "documentos_examen": 7,
+    "examen_medico": 8,
+    "pacientes": 21,
+    "roles": 5,
+    "tipo_examen_medico": 86,
+    "usuario_roles": 12,
+    "usuarios": 14
+   },
+   "huella": {
+    "auditoria": "7f4e48ee3df700af440f398cb175be33",
+    "documentos_examen": "eeb6d0272ea90a57ef52bfa62cddfa21",
+    "examen_medico": "11f113c0f7d6b7f807f647d9ab0763ec",
+    "pacientes": "f709fd085f66b16641d119e438ddca65",
+    "roles": "359fd90fa7f36fb789cf7c8d9cfb7ba0",
+    "tipo_examen_medico": "25970d8610f1e38186cc9196fedd3fe7",
+    "usuario_roles": "bfbea34a7faff18518310a6b3946354c",
+    "usuarios": "2088da2cc92fa6c1e0ef9709b87ecd00"
+   },
+   "sha256_bd": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+   "columna_eliminado_en": false,
+   "hora_conteo": "2026-12-07T23:37:23.530-03:00",
+   "acceso": {
+    "hora": "2026-12-07T23:37:23.530-03:00",
+    "login_http": 200,
+    "descarga_http": 200,
+    "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+    "bytes": 2097152
+   }
+  },
+  "despues_caida_api": {
+   "titulo": "Despues de la caida provocada de la API",
+   "hora": "2026-12-07T23:52:33.186-03:00",
+   "columnas": {
+    "auditoria": [
+     "id",
+     "usuario_id",
+     "accion",
+     "fecha_hora"
+    ],
+    "documentos_examen": [
+     "id",
+     "examen_medico_id",
+     "paciente_id",
+     "documento",
+     "nombre_archivo",
+     "created_at"
+    ],
+    "examen_medico": [
+     "id",
+     "tipo_examen_medico_id",
+     "paciente_id",
+     "diagnosis",
+     "tratamiento",
+     "observaciones",
+     "notas",
+     "created_at"
+    ],
+    "pacientes": [
+     "id",
+     "rut",
+     "primer_nombre",
+     "apellido_paterno",
+     "apellido_materno",
+     "fecha_nacimiento",
+     "sexo",
+     "nacionalidad",
+     "estado_civil",
+     "email",
+     "telefono",
+     "direccion",
+     "contacto_emergencia_nombre",
+     "contacto_emergencia_telefono",
+     "contacto_emergencia_relacion",
+     "tipo_prevision",
+     "tiene_convenio",
+     "grupo_sanguineo",
+     "alergias",
+     "enfermedades_cronicas",
+     "discapacidades",
+     "observaciones_medicas_generales",
+     "usuario_id",
+     "created_at"
+    ],
+    "roles": [
+     "id",
+     "nombre"
+    ],
+    "tipo_examen_medico": [
+     "id",
+     "nombre"
+    ],
+    "usuario_roles": [
+     "id",
+     "usuario_id",
+     "rol_id",
+     "created_at"
+    ],
+    "usuarios": [
+     "id",
+     "nombre_usuario",
+     "contrasena",
+     "correo",
+     "created_at"
+    ]
+   },
+   "filas": {
+    "auditoria": 35,
+    "documentos_examen": 7,
+    "examen_medico": 8,
+    "pacientes": 21,
+    "roles": 5,
+    "tipo_examen_medico": 86,
+    "usuario_roles": 12,
+    "usuarios": 14
+   },
+   "huella": {
+    "auditoria": "42c75d52057129266cbe1c8f1bacac22",
+    "documentos_examen": "eeb6d0272ea90a57ef52bfa62cddfa21",
+    "examen_medico": "11f113c0f7d6b7f807f647d9ab0763ec",
+    "pacientes": "f709fd085f66b16641d119e438ddca65",
+    "roles": "359fd90fa7f36fb789cf7c8d9cfb7ba0",
+    "tipo_examen_medico": "25970d8610f1e38186cc9196fedd3fe7",
+    "usuario_roles": "bfbea34a7faff18518310a6b3946354c",
+    "usuarios": "2088da2cc92fa6c1e0ef9709b87ecd00"
+   },
+   "sha256_bd": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+   "columna_eliminado_en": false,
+   "hora_conteo": "2026-12-07T23:52:34.946-03:00",
+   "acceso": {
+    "hora": "2026-12-07T23:52:34.946-03:00",
+    "login_http": 200,
+    "descarga_http": 200,
+    "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+    "bytes": 2097152
+   }
+  },
+  "despues_caida_bd": {
+   "titulo": "Despues de la caida provocada de la base de datos",
+   "hora": "2026-12-08T00:52:33.220-03:00",
+   "columnas": {
+    "auditoria": [
+     "id",
+     "usuario_id",
+     "accion",
+     "fecha_hora"
+    ],
+    "documentos_examen": [
+     "id",
+     "examen_medico_id",
+     "paciente_id",
+     "documento",
+     "nombre_archivo",
+     "created_at"
+    ],
+    "examen_medico": [
+     "id",
+     "tipo_examen_medico_id",
+     "paciente_id",
+     "diagnosis",
+     "tratamiento",
+     "observaciones",
+     "notas",
+     "created_at"
+    ],
+    "pacientes": [
+     "id",
+     "rut",
+     "primer_nombre",
+     "apellido_paterno",
+     "apellido_materno",
+     "fecha_nacimiento",
+     "sexo",
+     "nacionalidad",
+     "estado_civil",
+     "email",
+     "telefono",
+     "direccion",
+     "contacto_emergencia_nombre",
+     "contacto_emergencia_telefono",
+     "contacto_emergencia_relacion",
+     "tipo_prevision",
+     "tiene_convenio",
+     "grupo_sanguineo",
+     "alergias",
+     "enfermedades_cronicas",
+     "discapacidades",
+     "observaciones_medicas_generales",
+     "usuario_id",
+     "created_at"
+    ],
+    "roles": [
+     "id",
+     "nombre"
+    ],
+    "tipo_examen_medico": [
+     "id",
+     "nombre"
+    ],
+    "usuario_roles": [
+     "id",
+     "usuario_id",
+     "rol_id",
+     "created_at"
+    ],
+    "usuarios": [
+     "id",
+     "nombre_usuario",
+     "contrasena",
+     "correo",
+     "created_at"
+    ]
+   },
+   "filas": {
+    "auditoria": 36,
+    "documentos_examen": 7,
+    "examen_medico": 8,
+    "pacientes": 21,
+    "roles": 5,
+    "tipo_examen_medico": 86,
+    "usuario_roles": 12,
+    "usuarios": 14
+   },
+   "huella": {
+    "auditoria": "9d0466b58285dacc6bbb716163cd9f85",
+    "documentos_examen": "eeb6d0272ea90a57ef52bfa62cddfa21",
+    "examen_medico": "11f113c0f7d6b7f807f647d9ab0763ec",
+    "pacientes": "f709fd085f66b16641d119e438ddca65",
+    "roles": "359fd90fa7f36fb789cf7c8d9cfb7ba0",
+    "tipo_examen_medico": "25970d8610f1e38186cc9196fedd3fe7",
+    "usuario_roles": "bfbea34a7faff18518310a6b3946354c",
+    "usuarios": "2088da2cc92fa6c1e0ef9709b87ecd00"
+   },
+   "sha256_bd": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+   "columna_eliminado_en": false,
+   "hora_conteo": "2026-12-08T00:52:35.264-03:00",
+   "acceso": {
+    "hora": "2026-12-08T00:52:35.265-03:00",
+    "login_http": 200,
+    "descarga_http": 200,
+    "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+    "bytes": 2097152
+   }
+  }
+ },
+ "errores": [],
+ "sin_suspension": "Windows: SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED) durante la prueba",
+ "compose_unless_stopped": 3,
+ "restart_policy": {
+  "cuidarteplus-backend-et": "unless-stopped",
+  "cuidarteplus-frontend-et": "unless-stopped",
+  "cuidarteplus-postgres-et": "unless-stopped"
+ },
+ "verificacion_previa": {
+  "hora": "2026-12-07T22:51:03.966-03:00",
+  "login_http": 200,
+  "descarga_http": 200,
+  "sha256": "cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99",
+  "bytes": 2097152
+ },
+ "demo_kill": {
+  "docker_kill": {
+   "corriendo_10s_despues": false,
+   "reinicios": 0
+  },
+  "kill_proceso": {
+   "corriendo_10s_despues": true,
+   "reinicios": 1
+  }
+ },
+ "versiones": {
+  "Sistema operativo": "Microsoft Windows 11 Education 10.0.26300",
+  "Docker Engine": "29.6.1 (Docker Desktop 4.81.0 (232925))",
+  "Docker Compose": "5.2.0",
+  "Uptime Kuma": "1.23.17",
+  "Imagen de Uptime Kuma": "louislam/uptime-kuma@sha256:70233f4acb5163fd2a59a49909cf01e44415cecff13dba69e3a86647a2919f83",
+  "PostgreSQL": "psql (PostgreSQL) 15.19",
+  "Python": "3.13.11",
+  "uptime-kuma-api": "1.2.1"
+ },
+ "desfase_reloj": [
+  {
+   "hora": "2026-12-07T22:52:03.095-03:00",
+   "segundos_contenedor_menos_equipo": -0.075,
+   "incertidumbre_s": 0.047
+  },
+  {
+   "hora": "2026-12-08T01:52:32.359-03:00",
+   "segundos_contenedor_menos_equipo": -0.046,
+   "incertidumbre_s": 0.06
+  }
+ ],
+ "inicio_prueba": "2026-12-07T22:52:08.097-03:00",
+ "monitores": {
+  "API": 1,
+  "WEB": 2
+ },
+ "monitoreo_activado": "2026-12-07T22:52:08.922-03:00",
+ "actualizacion": {
+  "inicio_ventana": "2026-12-07T23:07:08.098-03:00",
+  "completada": true,
+  "imagenes_antes": {
+   "cuidarteplus-backend-et": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331",
+   "cuidarteplus-frontend-et": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+  },
+  "volumen_antes": "2026-12-08T00:03:06Z",
+  "respaldo": {
+   "hora": "2026-12-07T23:07:08.654-03:00",
+   "ruta": "../resultados/examen/cp24/respaldo_cp24_previo.dump",
+   "bytes": 44761,
+   "sha256": "5640e22230cf45a3391dd1272c48247901d5c458694a427c0e3f490d49128018",
+   "tablas_con_datos": 8
+  },
+  "inicio_sin_servicio": "2026-12-07T23:07:08.659-03:00",
+  "servicio_detenido": "2026-12-07T23:07:19.411-03:00",
+  "construccion_s": 21.64,
+  "construccion_pasos_en_cache": 3,
+  "migracion_aplicada": "2026-12-07T23:07:41.258-03:00",
+  "servicio_de_vuelta": {
+   "API": "2026-12-07T23:07:42.212-03:00",
+   "WEB": "2026-12-07T23:07:42.675-03:00"
+  },
+  "sin_servicio_s": {
+   "API": 33.55,
+   "WEB": 34.02
+  },
+  "sin_servicio_total_s": 34.02,
+  "fin_ventana": "2026-12-07T23:07:42.675-03:00",
+  "imagenes_despues": {
+   "cuidarteplus-backend-et": "sha256:ab44694db3246ad016b19ec8a85bcc68ff76b5d93f83e6a9e69e2a44cc29d5fe",
+   "cuidarteplus-frontend-et": "sha256:79691521d9c6b73062c9f2384ec0c2c3e1b75b133d5f4bded1135b2c937cf05f"
+  },
+  "volumen_despues": "2026-12-08T00:03:06Z",
+  "comparacion": {
+   "filas_distintas": {},
+   "huellas_distintas": [],
+   "sha_bd_igual": true,
+   "sha_descarga_igual": true
+  }
+ },
+ "volver_atras": {
+  "inicio_ventana": "2026-12-07T23:37:08.098-03:00",
+  "completado": true,
+  "auditoria_antes_de_restaurar": 35,
+  "inicio_sin_servicio": "2026-12-07T23:37:08.224-03:00",
+  "pg_restore_s": 0.32,
+  "servicio_de_vuelta": {
+   "API": "2026-12-07T23:37:20.974-03:00",
+   "WEB": "2026-12-07T23:37:20.997-03:00"
+  },
+  "sin_servicio_s": {
+   "API": 12.75,
+   "WEB": 12.77
+  },
+  "duracion_s": 12.77,
+  "fin_ventana": "2026-12-07T23:37:20.997-03:00",
+  "imagenes_despues": {
+   "cuidarteplus-backend-et": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331",
+   "cuidarteplus-frontend-et": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+  },
+  "comparacion": {
+   "filas_distintas": {},
+   "huellas_distintas": [],
+   "sha_bd_igual": true,
+   "sha_descarga_igual": true
+  }
+ },
+ "caida_api": {
+  "contenedor": "cuidarteplus-backend-et",
+  "antes": {
+   "cuidarteplus-backend-et": {
+    "running": true,
+    "pid": 208975,
+    "started_at": "2026-12-08T02:37:20.186945487Z",
+    "finished_at": "0001-01-01T00:00:00Z",
+    "restart_count": 0,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331"
+   },
+   "cuidarteplus-postgres-et": {
+    "running": true,
+    "pid": 192320,
+    "started_at": "2026-12-08T01:48:30.410278872Z",
+    "finished_at": "2026-12-08T01:48:30.061477555Z",
+    "restart_count": 1,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+   },
+   "cuidarteplus-frontend-et": {
+    "running": true,
+    "pid": 209043,
+    "started_at": "2026-12-08T02:37:20.423668511Z",
+    "finished_at": "0001-01-01T00:00:00Z",
+    "restart_count": 0,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+   }
+  },
+  "comando": "docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 208975",
+  "hora": "2026-12-07T23:52:12.199-03:00",
+  "comando_termino": "2026-12-07T23:52:12.780-03:00",
+  "automatica": true,
+  "servicios": {
+   "API /": {
+    "fallo_observado": true,
+    "primer_fallo": "2026-12-07T23:52:12.550-03:00",
+    "vuelve": "2026-12-07T23:52:13.855-03:00",
+    "segundos_desde_comando": 1.66,
+    "detalles_de_fallo": [
+     "ConnectionError"
+    ]
+   },
+   "API datos (GET /tipo-examen)": {
+    "fallo_observado": true,
+    "primer_fallo": "2026-12-07T23:52:12.565-03:00",
+    "vuelve": "2026-12-07T23:52:13.868-03:00",
+    "segundos_desde_comando": 1.67,
+    "detalles_de_fallo": [
+     "ConnectionError"
+    ]
+   },
+   "WEB": {
+    "fallo_observado": false,
+    "primer_fallo": null,
+    "vuelve": null,
+    "segundos_desde_comando": null,
+    "detalles_de_fallo": []
+   },
+   "BD (select 1)": {
+    "fallo_observado": false,
+    "primer_fallo": null,
+    "vuelve": null,
+    "segundos_desde_comando": null,
+    "detalles_de_fallo": []
+   }
+  },
+  "despues": {
+   "cuidarteplus-backend-et": {
+    "running": true,
+    "pid": 213772,
+    "started_at": "2026-12-08T02:52:12.903567522Z",
+    "finished_at": "2026-12-08T02:52:12.55125118Z",
+    "restart_count": 1,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331"
+   },
+   "cuidarteplus-postgres-et": {
+    "running": true,
+    "pid": 192320,
+    "started_at": "2026-12-08T01:48:30.410278872Z",
+    "finished_at": "2026-12-08T01:48:30.061477555Z",
+    "restart_count": 1,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+   },
+   "cuidarteplus-frontend-et": {
+    "running": true,
+    "pid": 209043,
+    "started_at": "2026-12-08T02:37:20.423668511Z",
+    "finished_at": "0001-01-01T00:00:00Z",
+    "restart_count": 0,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+   }
+  },
+  "reinicios": {
+   "cuidarteplus-backend-et": 1,
+   "cuidarteplus-postgres-et": 0,
+   "cuidarteplus-frontend-et": 0
+  },
+  "fin": "2026-12-07T23:52:13.868-03:00",
+  "eventos_docker": [
+   {
+    "hora": "2026-12-07T23:52:12.887-03:00",
+    "accion": "die",
+    "contenedor": "cuidarteplus-backend-et",
+    "detalle": "exit=137"
+   },
+   {
+    "hora": "2026-12-07T23:52:13.048-03:00",
+    "accion": "start",
+    "contenedor": "cuidarteplus-backend-et",
+    "detalle": "exit=<no value>"
+   }
+  ]
+ },
+ "caida_bd": {
+  "contenedor": "cuidarteplus-postgres-et",
+  "antes": {
+   "cuidarteplus-backend-et": {
+    "running": true,
+    "pid": 213772,
+    "started_at": "2026-12-08T02:52:12.903567522Z",
+    "finished_at": "2026-12-08T02:52:12.55125118Z",
+    "restart_count": 1,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331"
+   },
+   "cuidarteplus-postgres-et": {
+    "running": true,
+    "pid": 192320,
+    "started_at": "2026-12-08T01:48:30.410278872Z",
+    "finished_at": "2026-12-08T01:48:30.061477555Z",
+    "restart_count": 1,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+   },
+   "cuidarteplus-frontend-et": {
+    "running": true,
+    "pid": 209043,
+    "started_at": "2026-12-08T02:37:20.423668511Z",
+    "finished_at": "0001-01-01T00:00:00Z",
+    "restart_count": 0,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+   }
+  },
+  "comando": "docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 192320",
+  "hora": "2026-12-08T00:52:12.210-03:00",
+  "comando_termino": "2026-12-08T00:52:12.870-03:00",
+  "automatica": true,
+  "servicios": {
+   "API /": {
+    "fallo_observado": true,
+    "primer_fallo": "2026-12-08T00:52:12.816-03:00",
+    "vuelve": "2026-12-08T00:52:13.877-03:00",
+    "segundos_desde_comando": 1.67,
+    "detalles_de_fallo": [
+     "ConnectionError"
+    ]
+   },
+   "API datos (GET /tipo-examen)": {
+    "fallo_observado": true,
+    "primer_fallo": "2026-12-08T00:52:12.801-03:00",
+    "vuelve": "2026-12-08T00:52:14.129-03:00",
+    "segundos_desde_comando": 1.92,
+    "detalles_de_fallo": [
+     "ConnectionError"
+    ]
+   },
+   "WEB": {
+    "fallo_observado": false,
+    "primer_fallo": null,
+    "vuelve": null,
+    "segundos_desde_comando": null,
+    "detalles_de_fallo": []
+   },
+   "BD (select 1)": {
+    "fallo_observado": true,
+    "primer_fallo": "2026-12-08T00:52:12.537-03:00",
+    "vuelve": "2026-12-08T00:52:13.968-03:00",
+    "segundos_desde_comando": 1.76,
+    "detalles_de_fallo": [
+     "codigo 128",
+     "codigo 2"
+    ]
+   }
+  },
+  "despues": {
+   "cuidarteplus-backend-et": {
+    "running": true,
+    "pid": 231615,
+    "started_at": "2026-12-08T03:52:13.088920449Z",
+    "finished_at": "2026-12-08T03:52:12.630714164Z",
+    "restart_count": 2,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:1a24bb28dc663f9940b7e8a8fb9f26afb9e313b4ecd13aa0a46bfa0db20fe331"
+   },
+   "cuidarteplus-postgres-et": {
+    "running": true,
+    "pid": 231557,
+    "started_at": "2026-12-08T03:52:12.915691983Z",
+    "finished_at": "2026-12-08T03:52:12.552466701Z",
+    "restart_count": 2,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:f7d23353e1b15400d22ebe31189f4d314b87a4c129cc400c8c2d8d4ca127bf81"
+   },
+   "cuidarteplus-frontend-et": {
+    "running": true,
+    "pid": 209043,
+    "started_at": "2026-12-08T02:37:20.423668511Z",
+    "finished_at": "0001-01-01T00:00:00Z",
+    "restart_count": 0,
+    "exit_code": 0,
+    "restart_policy": "unless-stopped",
+    "image": "sha256:6699b1589e00a79b8d227d773d2213c3dcc433d7106d43d63b36aa5750c68518"
+   }
+  },
+  "reinicios": {
+   "cuidarteplus-backend-et": 1,
+   "cuidarteplus-postgres-et": 1,
+   "cuidarteplus-frontend-et": 0
+  },
+  "fin": "2026-12-08T00:52:14.129-03:00",
+  "eventos_docker": [
+   {
+    "hora": "2026-12-08T00:52:12.890-03:00",
+    "accion": "die",
+    "contenedor": "cuidarteplus-postgres-et",
+    "detalle": "exit=137"
+   },
+   {
+    "hora": "2026-12-08T00:52:13.073-03:00",
+    "accion": "die",
+    "contenedor": "cuidarteplus-backend-et",
+    "detalle": "exit=1"
+   },
+   {
+    "hora": "2026-12-08T00:52:13.153-03:00",
+    "accion": "start",
+    "contenedor": "cuidarteplus-postgres-et",
+    "detalle": "exit=<no value>"
+   },
+   {
+    "hora": "2026-12-08T00:52:13.283-03:00",
+    "accion": "start",
+    "contenedor": "cuidarteplus-backend-et",
+    "detalle": "exit=<no value>"
+   }
+  ]
+ },
+ "fin_prueba": "2026-12-08T01:52:08.097-03:00",
+ "monitoreo_detenido": "2026-12-08T01:52:12.325-03:00",
+ "capturas": [
+  "kuma_panel_eventos.png",
+  "kuma_monitor_api.png",
+  "kuma_monitor_web.png"
+ ],
+ "eventos_energia": [],
+ "fin_script": "2026-12-08T01:52:32.588-03:00"
+}

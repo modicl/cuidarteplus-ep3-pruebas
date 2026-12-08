@@ -1,0 +1,20 @@
+2026-12-08T00:52:08.098-03:00 | EVENTO inicio: caida provocada de la base de datos
+2026-12-08T00:52:12.869-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 192320 -> codigo 0 en 0.66 s
+2026-12-08T00:52:32.995-03:00 | $ docker events --since 1796701927 --until 1796701953 --filter container=cuidarteplus-backend-et --filter container=cuidarteplus-postgres-et --filter event=die --filter event=start --filter event=kill --filter event=stop --format {{.TimeNano}} {{.Action}} {{.Actor.Attributes.name}} exit={{.Actor.Attributes.exitCode}} -> codigo 0 en 0.62 s
+2026-12-08T00:52:32.996-03:00 |   1796701932890284978 die cuidarteplus-postgres-et exit=137
+  1796701933073399447 die cuidarteplus-backend-et exit=1
+  1796701933153157695 start cuidarteplus-postgres-et exit=<no value>
+  1796701933283315200 start cuidarteplus-backend-et exit=<no value>
+2026-12-08T00:52:33.102-03:00 | caida provocada de la base de datos | API /: fallo observado True, responde de nuevo 1.67 s despues del comando
+2026-12-08T00:52:33.102-03:00 | caida provocada de la base de datos | API datos (GET /tipo-examen): fallo observado True, responde de nuevo 1.92 s despues del comando
+2026-12-08T00:52:33.103-03:00 | caida provocada de la base de datos | WEB: fallo observado False, responde de nuevo None s despues del comando
+2026-12-08T00:52:33.103-03:00 | caida provocada de la base de datos | BD (select 1): fallo observado True, responde de nuevo 1.76 s despues del comando
+2026-12-08T00:52:33.103-03:00 | caida provocada de la base de datos: automatica True, reinicios {'cuidarteplus-backend-et': 1, 'cuidarteplus-postgres-et': 1, 'cuidarteplus-frontend-et': 0}
+2026-12-08T00:52:35.388-03:00 | Despues de la caida provocada de la base de datos: filas {'auditoria': 36, 'documentos_examen': 7, 'examen_medico': 8, 'pacientes': 21, 'roles': 5, 'tipo_examen_medico': 86, 'usuario_roles': 12, 'usuarios': 14}
+2026-12-08T00:52:35.391-03:00 | Despues de la caida provocada de la base de datos: SHA-256 DOC_A1 en BD cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-12-08T00:52:35.391-03:00 | Despues de la caida provocada de la base de datos: login HTTP 200, descarga HTTP 200, SHA-256 descargado cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99
+2026-12-08T00:52:35.392-03:00 | Despues de la caida provocada de la base de datos: columna eliminado_en presente: False
+2026-12-08T00:52:35.397-03:00 | AVANCE 120 de 180 min | no se pudo leer el estado: [Errno 2] No such file or directory: 'C:\\Users\\Villa\\Downloads\\CodigoFuenteB\\CodigoFuenteB\\resultados\\examen\\cp24\\sondeo.csv'
+2026-12-08T01:07:08.696-03:00 | AVANCE 135 de 180 min | no se pudo leer el estado: [Errno 2] No such file or directory: 'C:\\Users\\Villa\\Downloads\\CodigoFuenteB\\CodigoFuenteB\\resultados\\examen\\cp24\\sondeo.csv'
+2026-12-08T01:22:08.977-03:00 | AVANCE 150 de 180 min | no se pudo leer el estado: [Errno 2] No such file or directory: 'C:\\Users\\Villa\\Downloads\\CodigoFuenteB\\CodigoFuenteB\\resultados\\examen\\cp24\\sondeo.csv'
+2026-12-08T01:37:08.266-03:00 | AVANCE 165 de 180 min | no se pudo leer el estado: [Errno 2] No such file or directory: 'C:\\Users\\Villa\\Downloads\\CodigoFuenteB\\CodigoFuenteB\\resultados\\examen\\cp24\\sondeo.csv'

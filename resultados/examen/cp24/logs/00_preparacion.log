@@ -1,0 +1,26 @@
+2026-12-07T22:51:03.193-03:00 | EVENTO inicio: precondiciones
+2026-12-07T22:51:03.305-03:00 | docker-compose.yml: 3 servicios con restart: unless-stopped; politica efectiva {'cuidarteplus-backend-et': 'unless-stopped', 'cuidarteplus-frontend-et': 'unless-stopped', 'cuidarteplus-postgres-et': 'unless-stopped'}
+2026-12-07T22:51:03.831-03:00 | Estado base restaurado desde base.dump (sha256 badbebf5e270c8db62503ec6e4a6ea6a074b810f5b12345e67de4c55d4c00d9a)
+2026-12-07T22:51:04.006-03:00 | Verificacion previa: login HTTP 200, descarga DOC_A1 HTTP 200, SHA-256 cdfc0a08e62c80dce3e644171e9fb5eb6a7d4d3ad7c5404aed73ab7e70aeaa99, igual al archivo original: True
+2026-12-07T22:51:04.065-03:00 | $ docker tag cuidarteplus-et-cuidarteplus-backend-et:latest cuidarteplus-et-cuidarteplus-backend-et:cp24-previa -> codigo 0 en 0.06 s
+2026-12-07T22:51:04.167-03:00 | $ docker tag cuidarteplus-et-cuidarteplus-frontend-et:latest cuidarteplus-et-cuidarteplus-frontend-et:cp24-previa -> codigo 0 en 0.10 s
+2026-12-07T22:51:04.226-03:00 | $ docker rm -f cp24-demo -> codigo 0 en 0.06 s
+2026-12-07T22:51:04.227-03:00 |   Error response from daemon: No such container: cp24-demo
+2026-12-07T22:51:04.518-03:00 | $ docker run -d --name cp24-demo --restart unless-stopped postgres:15-alpine sleep 900 -> codigo 0 en 0.29 s
+2026-12-07T22:51:04.518-03:00 |   9c1d9a5c15083daa5a40209d6d5f96ee09cf5bf2b75d9531b62824b9a54553e6
+2026-12-07T22:51:16.737-03:00 | $ docker kill cp24-demo -> codigo 0 en 0.22 s
+2026-12-07T22:51:16.737-03:00 |   cp24-demo
+2026-12-07T22:51:26.966-03:00 | $ docker start cp24-demo -> codigo 0 en 0.19 s
+2026-12-07T22:51:26.967-03:00 |   cp24-demo
+2026-12-07T22:51:39.643-03:00 | $ docker run --rm --pid=host --entrypoint kill postgres:15-alpine -9 195230 -> codigo 0 en 0.64 s
+2026-12-07T22:51:49.962-03:00 | $ docker rm -f cp24-demo -> codigo 0 en 0.28 s
+2026-12-07T22:51:49.963-03:00 |   cp24-demo
+2026-12-07T22:51:49.964-03:00 | Demostracion de metodo: {'docker_kill': {'corriendo_10s_despues': False, 'reinicios': 0}, 'kill_proceso': {'corriendo_10s_despues': True, 'reinicios': 1}}
+2026-12-07T22:51:50.040-03:00 | $ docker rm -f cp24-kuma -> codigo 0 en 0.08 s
+2026-12-07T22:51:50.040-03:00 |   cp24-kuma
+2026-12-07T22:51:50.088-03:00 | $ docker volume rm cp24_kuma_data -> codigo 0 en 0.05 s
+2026-12-07T22:51:50.089-03:00 |   cp24_kuma_data
+2026-12-07T22:51:50.440-03:00 | $ docker run -d --name cp24-kuma --restart unless-stopped --network cuidarteplus-network -p 127.0.0.1:3001:3001 -v cp24_kuma_data:/app/data louislam/uptime-kuma:1 -> codigo 0 en 0.35 s
+2026-12-07T22:51:50.440-03:00 |   596a899b27b85278173ecebceaea961a89b55e5d470d6c35924386993beebc86
+2026-12-07T22:52:01.921-03:00 | Uptime Kuma operativo en http://localhost:3001, cuenta de prueba creada
+2026-12-07T22:52:03.095-03:00 | Versiones: {'Sistema operativo': 'Microsoft Windows 11 Education 10.0.26300', 'Docker Engine': '29.6.1 (Docker Desktop 4.81.0 (232925))', 'Docker Compose': '5.2.0', 'Uptime Kuma': '1.23.17', 'Imagen de Uptime Kuma': 'louislam/uptime-kuma@sha256:70233f4acb5163fd2a59a49909cf01e44415cecff13dba69e3a86647a2919f83', 'PostgreSQL': 'psql (PostgreSQL) 15.19', 'Python': '3.13.11', 'uptime-kuma-api': '1.2.1'}

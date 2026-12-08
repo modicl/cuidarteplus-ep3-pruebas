@@ -1,0 +1,75 @@
+{
+ "exportado": "2026-12-08T01:52:15.325-03:00",
+ "monitores": {
+  "API": {
+   "id": 1,
+   "nombre": "API GET /",
+   "url": "http://host.docker.internal:4445/",
+   "intervalo_s": 60,
+   "reintentos": 0,
+   "disponibilidad_segun_kuma": {
+    "24": 1,
+    "720": 1
+   },
+   "latencia_media_ms": 6
+  },
+  "WEB": {
+   "id": 2,
+   "nombre": "WEB GET /",
+   "url": "http://host.docker.internal:3334/",
+   "intervalo_s": 60,
+   "reintentos": 0,
+   "disponibilidad_segun_kuma": {
+    "24": 0.994413407821229,
+    "720": 0.994413407821229
+   },
+   "latencia_media_ms": 5
+  }
+ },
+ "eventos_importantes": [
+  {
+   "id": "1",
+   "monitor_id": "1",
+   "name": "API GET /",
+   "time": "2026-12-08 01:52:08.318",
+   "status": "1",
+   "ping": "8",
+   "important": "1",
+   "duration": "0",
+   "msg": "200 - OK"
+  },
+  {
+   "id": "2",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-12-08 01:52:08.724",
+   "status": "1",
+   "ping": "4",
+   "important": "1",
+   "duration": "0",
+   "msg": "200 - OK"
+  },
+  {
+   "id": "32",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-12-08 02:07:14.553",
+   "status": "0",
+   "ping": "",
+   "important": "1",
+   "duration": "60",
+   "msg": "connect ECONNREFUSED 192.168.65.254:3334"
+  },
+  {
+   "id": "34",
+   "monitor_id": "2",
+   "name": "WEB GET /",
+   "time": "2026-12-08 02:08:14.909",
+   "status": "1",
+   "ping": "4",
+   "important": "1",
+   "duration": "60",
+   "msg": "200 - OK"
+  }
+ ]
+}

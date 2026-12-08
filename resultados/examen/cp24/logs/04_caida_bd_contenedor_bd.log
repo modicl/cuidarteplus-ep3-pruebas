@@ -1,0 +1,17 @@
+2026-12-08T03:52:13.202419237Z 
+2026-12-08T03:52:13.202724330Z PostgreSQL Database directory appears to contain a database; Skipping initialization
+2026-12-08T03:52:13.202736865Z 
+2026-12-08T03:52:13.276835189Z 2026-12-08 03:52:13.276 UTC [1] LOG:  starting PostgreSQL 15.19 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+2026-12-08T03:52:13.277067907Z 2026-12-08 03:52:13.276 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-08T03:52:13.277079443Z 2026-12-08 03:52:13.276 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-08T03:52:13.282059799Z 2026-12-08 03:52:13.281 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-08T03:52:13.288888356Z 2026-12-08 03:52:13.288 UTC [36] LOG:  database system was interrupted; last known up at 2026-12-08 02:53:57 UTC
+2026-12-08T03:52:13.341698897Z 2026-12-08 03:52:13.341 UTC [43] FATAL:  the database system is starting up
+2026-12-08T03:52:13.613066418Z 2026-12-08 03:52:13.612 UTC [50] FATAL:  the database system is starting up
+2026-12-08T03:52:13.617145705Z 2026-12-08 03:52:13.617 UTC [36] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-08T03:52:13.621310453Z 2026-12-08 03:52:13.621 UTC [36] LOG:  redo starts at 0/14AFCE88
+2026-12-08T03:52:13.621324432Z 2026-12-08 03:52:13.621 UTC [36] LOG:  invalid record length at 0/14AFCF70: wanted 24, got 0
+2026-12-08T03:52:13.621392558Z 2026-12-08 03:52:13.621 UTC [36] LOG:  redo done at 0/14AFCF38 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-08T03:52:13.628549236Z 2026-12-08 03:52:13.628 UTC [34] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-08T03:52:13.641470210Z 2026-12-08 03:52:13.641 UTC [34] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.002 s, total=0.015 s; sync files=3, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB
+2026-12-08T03:52:13.644848687Z 2026-12-08 03:52:13.644 UTC [1] LOG:  database system is ready to accept connections
