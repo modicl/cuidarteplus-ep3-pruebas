@@ -1,0 +1,122 @@
+{
+ "resultado": "NO CONCLUYENTE (hay criterios no medidos)",
+ "criterios": [
+  {
+   "criterio": "1. No se pierde ni altera ninguna fila en la actualización",
+   "evaluacion": "Cumple",
+   "dato": "8 tablas, 187 filas en la línea base; tablas con distinta cantidad: 0; tablas con distinta huella md5: 0; SHA-256 de DOC_A1 igual: sí"
+  },
+  {
+   "criterio": "2. Tiempo sin servicio de la actualización de 30 min o menos",
+   "evaluacion": "Cumple",
+   "dato": "34,02 s sin servicio (0,57 min)"
+  },
+  {
+   "criterio": "3. Volver atrás funciona",
+   "evaluacion": "Cumple",
+   "dato": "Filas y huellas iguales a la línea base: sí; columna eliminado_en presente: no; esquema igual: sí; imágenes de la versión anterior: sí; login HTTP 200; descarga HTTP 200; SHA-256 igual: sí"
+  },
+  {
+   "criterio": "4. Disponibilidad de 99,5 % o más (0,9 min de caída como máximo en 3 h), sin actualización, volver atrás ni caídas provocadas",
+   "evaluacion": "no medido",
+   "dato": "Uptime Kuma API: 100,00 % (0 fallidos de 179, 0,00 min); Uptime Kuma WEB: 100,00 % (0 fallidos de 179, 0,00 min); Sondeo API: no medido; Sondeo WEB: no medido"
+  },
+  {
+   "criterio": "5. Recuperación automática en 60 s o menos después de cada caída",
+   "evaluacion": "Cumple",
+   "dato": "API: API / 1,66 s, API datos (GET /tipo-examen) 1,67 s (automática) [Cumple]. Base de datos: BD (select 1) 1,76 s, API datos (GET /tipo-examen) 1,92 s (automática) [Cumple]"
+  }
+ ],
+ "estadisticas": {
+  "Uptime Kuma": {
+   "API": {
+    "esperados": 180,
+    "registrados": 180,
+    "fallidos": 0,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      0
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 179,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 100.0,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 0.0,
+    "caidas": [],
+    "huecos": []
+   },
+   "WEB": {
+    "esperados": 180,
+    "registrados": 180,
+    "fallidos": 1,
+    "excluidos": {
+     "ventana de actualización": [
+      1,
+      1
+     ]
+    },
+    "n_excluidos": 1,
+    "incluidos": 179,
+    "fallidos_incluidos": 0,
+    "con": 100.0,
+    "sin": 99.44444444444444,
+    "caida_min_con": 0.0,
+    "caida_min_sin": 1.0,
+    "caidas": [
+     {
+      "inicio": 1796695634.553,
+      "chequeos": 1,
+      "detalle": "connect ECONNREFUSED 192.168.65.254:3334",
+      "motivo": "ventana de actualización",
+      "fin": 1796695694.909,
+      "duracion": 60.35599994659424
+     }
+    ],
+    "huecos": []
+   }
+  },
+  "Sondeo": {
+   "API": {
+    "esperados": 180,
+    "registrados": 0,
+    "fallidos": 0,
+    "excluidos": {},
+    "n_excluidos": 0,
+    "incluidos": 0,
+    "fallidos_incluidos": 0,
+    "con": null,
+    "sin": null,
+    "caida_min_con": null,
+    "caida_min_sin": null,
+    "caidas": [],
+    "huecos": []
+   },
+   "WEB": {
+    "esperados": 180,
+    "registrados": 0,
+    "fallidos": 0,
+    "excluidos": {},
+    "n_excluidos": 0,
+    "incluidos": 0,
+    "fallidos_incluidos": 0,
+    "con": null,
+    "sin": null,
+    "caida_min_con": null,
+    "caida_min_sin": null,
+    "caidas": [],
+    "huecos": []
+   }
+  }
+ },
+ "hallazgos": [
+  "Al caer la base de datos, el proceso de la API terminó por un error no controlado y Docker lo reinició (reinicios: 1). La recuperación dependió de la política de reinicio: sin ella la API habría quedado detenida. Línea de error en su log: `2026-12-08T03:52:12.542985717Z Error: Connection terminated unexpectedly`.",
+  "Ni Uptime Kuma ni el sondeo registraron chequeos fallidos durante la caída de la base de datos, aunque en el muestreo de 0,25 s fallaron GET /tipo-examen y GET /. El corte fue más corto que el intervalo de 60 s; además, GET / responde sin consultar la base, así que una falla de la base que no derribe la API no se vería en estos monitores.",
+  "Volver atrás con pg_restore descarta lo escrito después del respaldo. Filas de auditoría perdidas: 1 (login de verificación posterior a la actualización). En un uso real se perderían también los datos clínicos ingresados en ese intervalo.",
+  "Reconstruir sin cambios de código produce imágenes distintas. El Dockerfile del frontend borra package-lock.json y ejecuta npm install, por lo que cada construcción sin caché puede resolver otras versiones de las dependencias. Para volver atrás fue necesario conservar las imágenes anteriores con otra etiqueta.",
+  "`docker kill` no activa restart unless-stopped: en la demostración el contenedor seguía detenido 10 s después (0 reinicios). Docker lo trata como una detención manual."
+ ]
+}
