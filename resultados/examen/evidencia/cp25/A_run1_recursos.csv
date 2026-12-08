@@ -35,3 +35,5 @@ hora,contenedor,cpu,memoria
 21:51:44,cuidarteplus-postgres-et,10.49%,71.96MiB / 1GiB
 21:51:54,cuidarteplus-backend-et,16.56%,65.15MiB / 512MiB
 21:51:54,cuidarteplus-postgres-et,9.90%,74.34MiB / 1GiB
+21:52:04,cuidarteplus-backend-et,18.76%,65.42MiB / 512MiB
+21:52:04,cuidarteplus-postgres-et,10.09%,74.62MiB / 1GiB

@@ -197,6 +197,14 @@ Ya están hechos; esta lista sirve para repetir la ejecución.
   (mismo esquema y mismos datos, para comparar).
 - `npm ci` en `CodigoFuenteETB/BACKEND` (CP-14 y CP-16 levantan la API fuera de Docker).
 - Informe por caso: `resultados/examen/informe/CP-xx.md`.
+- Casos nuevos por la ERS v2.0 (se pueden correr en paralelo con CP-25; crean sus propios datos y
+  recrean la ficha si CP-25 recarga su base):
+  - `cp28.py`: CP-28, buscar paciente por RUT (RF-2.2), con 20 usuarios simultáneos y prueba de
+    enumeración.
+  - `cp29.py`: CP-29, carga de múltiples archivos (§2.2, RF-4.3, RF-4.4), con subidas concurrentes. Los
+    PDF de prueba se generan en `datos/cp29/` (excluidos de git).
+  - `cp30.py`: CP-30, navegación desde la ficha del paciente (§2.2, NFR-USAB-4), con 6 sesiones de
+    navegador simultáneas.
 
 ---
 

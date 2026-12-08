@@ -1,0 +1,65 @@
+CP-28 buscar paciente por RUT (RF-2.2, ERS v2.0) 2026-12-07 21:55:11
+Ejecución concurrente con CP-25 (k6 en curso): los tiempos incluyen esa carga de fondo.
+
+### Paso 1: precondición: paciente propio con RUT único
+alta: HTTP 201 (0.01s) {"id": "30", "rut": "30957769-8", "primer_nombre": "Busqueda", "apellido_paterno": "Prueba", "apellido_materno": "Rf", "fecha_nacimiento": "1975-06-15T00:00:00.000Z", "sexo": "F", "nacionalidad": null
+examen del paciente: HTTP 201 (0.01s) {"id": "7049", "tipo_examen_medico_id": "1", "paciente_id": "30", "diagnosis": "Dato CP-28", "tratamiento": null, "observaciones": null, "notas": null
+
+### Paso 2: búsqueda funcional por API
+OK   MED1, existente, con puntos (30.957.769-8): esperado 200 -> HTTP 200 (0.01s) {"id": "30", "rut": "30957769-8", "primer_nombre": "Busqueda", "apellido_paterno": "Prueba", "apellido_materno": "Rf", "fecha_nacimiento": "1975-06-15T00:00:00.
+OK   MED1, existente, sin puntos (30957769-8): esperado 200 -> HTTP 200 (0.0s) {"id": "30", "rut": "30957769-8", "primer_nombre": "Busqueda", "apellido_paterno": "Prueba", "apellido_materno": "Rf", "fecha_nacimiento": "1975-06-15T00:00:00.
+OK   ADM, existente, con puntos (30.957.769-8): esperado 200 -> HTTP 200 (0.0s) {"id": "30", "rut": "30957769-8", "primer_nombre": "Busqueda", "apellido_paterno": "Prueba", "apellido_materno": "Rf", "fecha_nacimiento": "1975-06-15T00:00:00.
+OK   MED1, paciente semilla 11.111.111-1 (11.111.111-1): esperado 200 -> HTTP 200 (0.02s) {"id": "1", "rut": "11111111-1", "primer_nombre": "Juan", "apellido_paterno": "Pérez", "apellido_materno": "Gómez", "fecha_nacimiento": "1985-03-14T00:00:00.000
+OK   MED1, inexistente con DV válido (30.957.770-1): esperado 404 -> HTTP 404 (0.01s) {"error": "No encontrado"}
+OK   MED1, mismo número con DV incorrecto (30957769-1): esperado 404 -> HTTP 404 (0.0s) {"error": "No encontrado"}
+OK   PAC, existente (30.957.769-8): esperado 403 -> HTTP 403 (0.01s) {"error": "No autorizado", "glosa": "No tiene permisos para realizar esta acción"}
+OK   sin token, existente (30.957.769-8): esperado 401 -> HTTP 401 (0.02s) {"error": "No autorizado", "glosa": "No tiene permisos para realizar esta acción"}
+OK   token alterado, existente (30.957.769-8): esperado 401 -> HTTP 401 (0.0s) {"error": "No autorizado", "glosa": "No tiene permisos para realizar esta acción"}
+casos funcionales que cumplen: 9 de 9
+campos devueltos por la búsqueda: ['alergias', 'apellido_materno', 'apellido_paterno', 'contacto_emergencia_nombre', 'contacto_emergencia_relacion', 'contacto_emergencia_telefono', 'created_at', 'direccion', 'discapacidades', 'email', 'enfermedades_cronicas', 'estado_civil', 'fecha_nacimiento', 'grupo_sanguineo', 'id', 'nacionalidad', 'nombre_usuario', 'observaciones_medicas_generales', 'primer_nombre', 'rut', 'sexo', 'telefono', 'tiene_convenio', 'tipo_prevision', 'usuario_id']
+¿incluye exámenes o diagnósticos?  False
+
+### Paso 3: validación de entrada (esperado 400, o al menos 404 sin error interno)
+  vacío: HTTP 404 (0.0s) {"error": "No encontrado"}
+  letras: HTTP 404 (0.0s) {"error": "No encontrado"}
+  solo número: HTTP 404 (0.02s) {"error": "No encontrado"}
+  SQL: HTTP 404 (0.0s) {"error": "No encontrado"}
+  XSS: HTTP 404 (0.03s) {"error": "No encontrado"}
+  recorrido de ruta: HTTP 404 (0.0s) {"error": "No encontrado"}
+  muy largo (2000): HTTP 404 (0.0s) {"error": "No encontrado"}
+  unicode: HTTP 404 (0.02s) {"error": "No encontrado"}
+  comodín: HTTP 404 (0.0s) {"error": "No encontrado"}
+entradas inválidas con 400: 0 de 9; con 5xx: 0
+
+### Paso 4: auditoría de las búsquedas
+id   | usuario_id |                            accion                             
+-------+------------+---------------------------------------------------------------
+ 20794 |         15 | EXAMENES_CREAR: creó examen médico ID 7056 para paciente ID 1
+ 20795 |         15 | EXAMENES_ACTUALIZAR: actualizó examen médico ID 7056
+ 20796 |         15 | EXAMENES_ELIMINAR: eliminó examen médico ID 7056
+(3 rows)
+registros de búsqueda en la auditoría: 0
+
+### Paso 5: UI: médico, administrador y paciente
+qa_medico1: sin ficha | alertas: ['El paciente con RUT 30.957.769-8 no se encuentra registrado en el sistema.'] | toasts: []
+  respuestas de la API: [(404, 'http://localhost:4445/pacientes/buscar/rut/30957769-8')]
+  qa_medico1, RUT inexistente 30.957.770-1: ['El paciente con RUT 30.957.770-1 no se encuentra registrado en el sistema.']
+  'Registrar Nuevo Paciente' abre el formulario con RUT precargado: 30.957.770-1
+  qa_medico1, RUT inválido 'ABC': alertas ['El paciente con RUT ABC no se encuentra registrado en el sistema.'] toasts ['No encontrado']
+admin: sin ficha | alertas: ['El paciente con RUT 30.957.769-8 no se encuentra registrado en el sistema.'] | toasts: []
+  respuestas de la API: [(404, 'http://localhost:4445/pacientes/buscar/rut/30957769-8')]
+  admin, RUT inexistente 30.957.770-1: ['El paciente con RUT 30.957.770-1 no se encuentra registrado en el sistema.']
+  'Registrar Nuevo Paciente' abre el formulario con RUT precargado: 30.957.770-1
+  admin, RUT inválido 'ABC': alertas ['El paciente con RUT ABC no se encuentra registrado en el sistema.'] toasts ['No encontrado']
+paciente: sin ficha | alertas: ['El paciente con RUT 30.957.769-8 no se encuentra registrado en el sistema.'] | toasts: []
+  respuestas de la API: [(403, 'http://localhost:4445/pacientes/buscar/rut/30957769-8')]
+
+### Paso 6: carga concurrente: 20 usuarios simultáneos, 25 búsquedas cada uno (médicos y admin; existentes e inexistentes)
+500 búsquedas en 0.5 s (935/s) | p50 18 ms | p95 28 ms | máx 105 ms
+respuestas con código distinto del esperado: 125 [('30.957.769-8', 404, 5.413500010035932), ('30.957.769-8', 404, 20.407899981364608), ('30.957.769-8', 404, 21.273399994242936), ('30.957.769-8', 404, 15.228600008413196), ('30.957.769-8', 404, 18.476400000508875)]
+códigos: {200: 125, 404: 375}
+
+### Paso 7: enumeración: 300 RUT consecutivos sin límite de intentos (un usuario médico)
+300 consultas en 0.8 s | 429 recibidos: 0 | encontrados (200): ['11111111-1']
+Retry-After / RateLimit en la última respuesta: {}
+fin 21:56:11

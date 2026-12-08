@@ -8,3 +8,18 @@ base_1usuario k6 salió con 0 en 62 s
 después: 215 |    7 |       34
    duración 67 s
 == parte A 1 21:49:01
+restore 0 | antes: 215 |    7 |       34
+A_run1 k6 salió con 0 en 183 s
+después: 215 |    7 |       34
+   duración 187 s
+== parte A 2 21:52:08
+restore 0 | antes: 215 |    7 |       34
+A_run2 k6 salió con 0 en 183 s
+después: 216 |    7 |       34
+   duración 188 s
+== parte A 3 21:55:16
+restore 0 | antes: 215 |    7 |       34
+A_run3 k6 salió con 0 en 183 s
+después: 242 |  147 |       34
+   duración 188 s
+== parte B 1 21:58:24
