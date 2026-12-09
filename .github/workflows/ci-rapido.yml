@@ -1,0 +1,86 @@
+name: CI etapa rápida
+
+# Ejecuta los casos de prueba que solo usan la API (CP-14, 15, 16, 20 y 22) contra las dos iteraciones
+# del sistema y falla si algún resultado cambia respecto de resultados/ci/esperado/iterN.json.
+# Documentación: README.md, sección "Integración continua".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-rapido-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  casos-api:
+    name: Iteración ${{ matrix.iteracion }} (${{ matrix.sistema }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - iteracion: 1
+            sistema: CodigoFuenteB
+            compose_dir: .
+            backend_dir: BACKEND
+            servicios: cuidarteplus-postgres-ev cuidarteplus-backend-ev
+          - iteracion: 2
+            sistema: CodigoFuenteETB
+            compose_dir: CodigoFuenteETB
+            backend_dir: CodigoFuenteETB/BACKEND
+            servicios: cuidarteplus-postgres-et cuidarteplus-backend-et
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: npm
+          cache-dependency-path: ${{ matrix.backend_dir }}/package-lock.json
+
+      # CP-14 y CP-16 firman tokens de prueba con jsonwebtoken, que viene con las dependencias del backend.
+      - name: Instalar dependencias
+        run: |
+          pip install requests
+          npm ci --prefix ${{ matrix.backend_dir }}
+
+      # Git no guarda carpetas vacías y el Dockerfile hace COPY uploads/ (que además usa CP-16): sin esto
+      # la construcción falla en un checkout limpio.
+      - name: Crear carpeta de documentos
+        run: mkdir -p ${{ matrix.backend_dir }}/uploads/documentos
+
+      # Solo la base de datos y la API: estos casos no usan el navegador, así que no se construye el frontend.
+      # Los puertos y el nombre del proyecto salen del .env de cada carpeta (4444 o 4445).
+      - name: Levantar base de datos y API
+        working-directory: ${{ matrix.compose_dir }}
+        run: docker compose up -d --build ${{ matrix.servicios }}
+
+      - name: Ejecutar casos y comparar con lo esperado
+        run: python resultados/ci/run_ci.py --iteracion ${{ matrix.iteracion }}
+
+      - name: Registros de los contenedores (solo si falló)
+        if: failure()
+        working-directory: ${{ matrix.compose_dir }}
+        run: docker compose logs --no-color --tail 200
+
+      - name: Subir evidencia y resumen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-rapido-iteracion-${{ matrix.iteracion }}
+          path: resultados/ci/salida/iter${{ matrix.iteracion }}
+          if-no-files-found: warn
+          retention-days: 30
