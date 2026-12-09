@@ -2,3 +2,7 @@ BACKEND/node_modules
 FRONTEND/node_modules
 # PDF de prueba generados por cp29.py
 resultados/examen/datos/cp29/
+
+# Salida local del runner de CI (en GitHub se sube como artefacto)
+resultados/ci/salida/
+CodigoFuenteETB/BACKEND/node_modules

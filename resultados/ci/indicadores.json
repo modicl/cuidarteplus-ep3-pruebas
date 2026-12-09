@@ -1,0 +1,90 @@
+{
+  "_comentario": "Cada indicador es una expresión regular cuyo primer grupo se compara con el valor de esperado/iterN.json. Se aplica al archivo de evidencia que escribe el script del caso (evidencia/CP-XX.txt). Solo se comparan resultados funcionales (códigos HTTP, conteos, verdadero o falso); nunca tiempos, ids ni fechas.",
+  "casos": {
+    "CP-14": {
+      "nombre": "Intentos fallidos y tokens inválidos",
+      "script": "cp14.py",
+      "indicadores": {
+        "secreto_env_igual_a_readme": "JWT_SECRET de \\.env == publicado en README\\.md: (\\w+)",
+        "contrasena_vacia_http": "Paso 1: contraseña vacía\\nHTTP (\\d+)",
+        "bloqueo_en_intento": "primer intento con bloqueo/limitación: (\\w+)",
+        "login_correcto_tras_15_intentos_http": "Paso 3: [^\\n]*\\nHTTP (\\d+)",
+        "token1_payload_alterado_http": "token 1 [^\\n]*: HTTP (\\d+)",
+        "token2_clave_equivocada_http": "token 2 [^\\n]*: HTTP (\\d+)",
+        "token3_alg_none_http": "token 3 [^\\n]*: HTTP (\\d+)",
+        "token4_vencido_http": "token 4 [^\\n]*: HTTP (\\d+)",
+        "token5_clave_inseguro_http": "token 5 [^\\n]*: HTTP (\\d+)",
+        "token6_clave_del_readme_http": "token 6 [^\\n]*: HTTP (\\d+)",
+        "token7a_esquema_token_http": "token 7a [^\\n]*: HTTP (\\d+)",
+        "token7b_sin_cabecera_http": "token 7b [^\\n]*: HTTP (\\d+)",
+        "api_arranca_sin_jwt_secret": "proceso vivo \\(arrancó sin JWT_SECRET\\): (\\w+)",
+        "api_sin_secreto_acepta_token_inseguro_http": "5b[\\s\\S]*?token firmado con 'inseguro': HTTP (\\d+)"
+      }
+    },
+    "CP-15": {
+      "nombre": "Modificación y apropiación de fichas",
+      "script": "cp15.py",
+      "indicadores": {
+        "put_ficha_ajena_http": "PUT /pacientes/11: HTTP (\\d+)",
+        "put_usuario_ajeno_http": "PUT /usuarios/14: HTTP (\\d+)",
+        "put_examen_ajeno_http": "PUT /examenes/5: HTTP (\\d+)",
+        "datos_sin_cambios": "sin cambios: (\\w+)",
+        "registro_con_rut_ajeno_http": "Paso 5: registro con RUT ajeno[\\s\\S]*?\\nHTTP (\\d+)",
+        "ficha_19_queda_asociada_al_intruso": "ficha 19 después:[\\s\\S]*?\\n\\s*19 \\| \\S+ \\| [^|]*\\|\\s*(\\d*)\\s*\\n",
+        "intruso_inicia_sesion": "login: (\\w+)",
+        "intruso_lee_ficha_19_http": "GET /pacientes/19: HTTP (\\d+)"
+      }
+    },
+    "CP-16": {
+      "nombre": "Escalamiento de privilegios y acceso sin autenticación",
+      "script": "cp16.py",
+      "indicadores": {
+        "escalamientos_rechazados_403_de_9": "escalamientos rechazados con 403: (\\d+) de 9",
+        "sin_token_rechazadas_401_de_11": "Paso 2[\\s\\S]*?rechazadas con 401: (\\d+) de 11",
+        "no_documentadas_rechazadas_401_de_6": "Paso 3[\\s\\S]*?rechazadas con 401: (\\d+) de 6",
+        "token_vencido_rechazadas_401": "rechazadas con 401 \\(13 operaciones[^)]*\\): (\\d+)",
+        "usuario_sin_rol_lee_usuario_3_http": "  GET /usuarios/3: HTTP (\\d+)",
+        "usuario_sin_rol_examenes_http": "  GET /examenes: HTTP (\\d+) \\([\\d.]+s\\) \\{\"error\": \"No autorizado\"",
+        "publico_tipo_examen_http": "  GET /tipo-examen: HTTP (\\d+)",
+        "publico_roles_http": "  GET /roles: HTTP (\\d+)",
+        "publico_docs_http": "  GET /docs/: HTTP (\\d+)",
+        "usuario_roles_igual_al_inicial": "usuario_roles igual al inicial: (\\w+)",
+        "admin_sigue_pudiendo_iniciar_sesion": "admin sigue existiendo y puede iniciar sesión: (\\w+)"
+      }
+    },
+    "CP-20": {
+      "nombre": "Integridad de auditoría y logs",
+      "script": "cp20.py",
+      "indicadores": {
+        "get_auditoria_paciente_http": "T_PAC_A HTTP (\\d+)",
+        "get_auditoria_medico_http": "T_MED1 HTTP (\\d+)",
+        "get_auditoria_sin_token_http": "sin token HTTP (\\d+)",
+        "post_auditoria_falso_paciente_http": "POST con T_PAC_A: HTTP (\\d+)",
+        "put_auditoria_http": "PUT /auditoria/\\d+ con T_ADM: HTTP (\\d+)",
+        "delete_auditoria_http": "DELETE /auditoria/\\d+ con T_ADM: HTTP (\\d+)",
+        "log_contiene_contrasena": "¿aparece la contraseña\\? (\\w+)",
+        "log_contiene_token_completo": "¿aparece el token completo\\? (\\w+)",
+        "log_contiene_rut_en_claro": "texto claro\\? (\\w+)",
+        "log_contiene_diagnostico": "¿aparece el diagnóstico\\? (\\w+)",
+        "auditoria_con_contrasena_o_diagnostico": "filas_con_contrasena_o_diagnostico\\s*\\n-+\\n\\s*(\\d+)",
+        "error_examen_abc_http": "GET /examenes/abc: HTTP (\\d+)",
+        "error_rut_repetido_http": "POST /pacientes con RUT repetido: HTTP (\\d+)",
+        "error_rol_inexistente_http": "rol_id inexistente \\(\\+correo\\): HTTP (\\d+)",
+        "error_subida_exe_http": "POST /documentos con \\.exe: HTTP (\\d+)"
+      }
+    },
+    "CP-22": {
+      "nombre": "Almacenamiento seguro de contraseñas y datos",
+      "script": "cp22.py",
+      "indicadores": {
+        "registro_hash01_http": "qa_hash01 HTTP (\\d+)",
+        "registro_hash02_http": "qa_hash02 HTTP (\\d+)",
+        "contrasenas_no_conformes": "no_conformes\\s*\\n-+\\n\\s*(\\d+)",
+        "login_hash01_http": "Paso 4: [^\\n]*\\nHTTP (\\d+)",
+        "datos_clinicos_en_claro_en_bd": "alergias\\s*\\|[^\\n]*\\n[-+]+\\n\\s*(Penicilina QA-MARKER-7391)",
+        "documento_en_claro_en_bd": "primeros_bytes\\s*\\n-+\\n\\s*(%PDF-1\\.4)",
+        "marcador_visible_en_respaldo": "apariciones del marcador de texto: (\\d+)"
+      }
+    }
+  }
+}
